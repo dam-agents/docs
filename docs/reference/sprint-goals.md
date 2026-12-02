@@ -10,17 +10,17 @@ Each sprint ends with a release. When a sprint ends, its goals come off this pag
 
 ### 1. Owners stay in control of what their agent can do and share
 
-When an agent is shared, or answers people in a Slack channel, the owner decides what it can reach and who can act through it. This sprint we're working on:
+When an agent is shared, or answers people in a Slack channel, its owner should decide what it can reach and who can act through it. This sprint we're working on:
 
 - Giving each agent only the access it needs, set per agent for each connection, including a connection's MCP tools, GitHub and DAM itself.
-- Making sure that people who talk to an agent in Slack can't use the owner's connections or change who sees the owner's artifacts just by asking.
+- Working out what people other than the owner can do through an agent they talk to in Slack, such as using the owner's connections or changing who sees the owner's artifacts.
 - Letting an owner tell whether an agent is safe to trust with sensitive data.
 
-Part of the roadmap items *Every approval reaches the right person the same way, wherever they work* (Now) and *Agents that handle confidential data get limits the platform enforces* (Next).
+Part of the roadmap item *Agents that handle confidential data get limits the platform enforces* (Next).
 
 ### 2. Everything works from Slack, without leaving it
 
-Slack is one of the main places people use DAM. This sprint we're working on letting a new user create their DAM account and their first agent without leaving Slack, plus smaller fixes to how agents behave in threads.
+Slack is one of the main places people use DAM. This sprint we're working on letting a new user create their DAM account and their first agent without leaving Slack. If there's time, smaller fixes to how agents behave in threads follow.
 
 Part of the roadmap item *Slack is a first-class place to work with DAM* (Now).
 
@@ -30,7 +30,7 @@ This sprint we're working on:
 
 - A short welcome for new users that says what DAM is, what data they may use with it, and what it costs.
 - Sessions that open quickly and in full, even long ones.
-- Fixing a session that drops right after a new agent starts.
-- Polishing the web app, such as the starter kits page and an agent's landing page.
+
+If there's time, we'll also fix a session that drops right after a new agent starts and polish the web app, such as the starter kits page and an agent's landing page.
 
 Part of the roadmap item *A new user gets a first useful result in their first session* (Now).
