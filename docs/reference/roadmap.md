@@ -16,7 +16,9 @@ For what we're working on in the current two-week sprint, see [Sprint goals](spr
 
 - **Every approval reaches the right person the same way, wherever they work**: When an agent needs a yes, the request reaches the person who must decide, in the web app, a Slack DM or the CLI, and waits until they answer. An answer in one place clears it everywhere, every gate uses the same words, and in a shared channel only the agent's owner and its editors can approve. Tracked in [#6828](https://github.com/dam-agents/dam/issues/6828){:target="_blank"}.
 
-- **Internal deployment (IBM hosted)**: A second IBM hosted deployment of DAM that can reach systems inside IBM's network, GitHub Enterprise included. It runs alongside the current hosted deployment, not instead of it. This is about IBM's own deployment; the open source platform can already be deployed wherever you need it.
+- **Each agent gets only the access it needs**: When you give an agent a connection, you can narrow what that agent gets, such as which GitHub repositories it can reach, whether it can post in Slack, which MCP tools it can use, and what it can do in DAM itself, without creating a second connection. DAM enforces the narrower access, and the connection stays one entry in your Connections list. Tracked in [#6591](https://github.com/dam-agents/dam/issues/6591){:target="_blank"}.
+
+- **DAM shows where agent spend is wasted and what each fix saves**: DAM finds waste on its own across agents, flags a sudden rise in spend when it starts, and shows what each fix saves in tokens and dollars. Spend can also be grouped by team. Tracked in [#6896](https://github.com/dam-agents/dam/issues/6896){:target="_blank"}.
 
 ## Next
 
@@ -24,13 +26,13 @@ For what we're working on in the current two-week sprint, see [Sprint goals](spr
 
 - **An agent can ask the owner's other agents and hand them work**: An agent can ask one of your existing agents a question, or hand it a task, and get the answer or the result back. The other agent keeps its own context and access, so you no longer copy setup between agents or carry requests from one to another yourself. You decide which agents may call which, and you see every call. Later, your everyday questions go to whichever of your agents owns that area, and you always see which agent answered. Tracked in [#4409](https://github.com/dam-agents/dam/issues/4409){:target="_blank"}.
 
-- **Users can't tell or control what keeps running after they leave**: Clear, predictable rules for what keeps running when you close the page or disconnect, and a way to see and control it. Tracked in [#4416](https://github.com/dam-agents/dam/issues/4416){:target="_blank"}.
-
 - **Owners see and edit what an agent is about to send before it goes out**: Before an agent sends something for you, such as a GitHub issue, a Slack post or a mail, you see it as it will appear. You can change it or ask the agent to rework it, then send it, right away or later from one place. Tracked in [#6868](https://github.com/dam-agents/dam/issues/6868){:target="_blank"}.
 
 - **Users know when to use artifacts, Environments or sub-agents**: An agent can publish a file, publish a page that talks back to it, run a sandbox you open by link, or start a sub-agent. Each was built separately, with its own name and its own sharing rules. Next, we're making them one clear set: you know which one to reach for, anyone who opens a shared link sees who made it and whose access it runs under, and all of them follow one set of sharing and security rules. Tracked in [#6628](https://github.com/dam-agents/dam/issues/6628){:target="_blank"}.
 
 - **Events from outside DAM start agent runs**: Agents that start work when something happens, not only on a schedule: a label on an issue, a review request, a failing check, or a message from GitHub, Slack or a webhook. A cheap check runs first, so a trigger that finds nothing costs no model time. You can also @-mention an agent in a GitHub issue or pull request and it replies there, the way it does in Slack today. Tracked in [#3623](https://github.com/dam-agents/dam/issues/3623){:target="_blank"} and [#3482](https://github.com/dam-agents/dam/issues/3482){:target="_blank"}.
+
+- **Errors tell users what failed, why, and what to do next**: Every error in DAM follows one pattern: what failed, why if we know, and the next step, in plain words. The errors users hit most are rewritten first, across the web app, chat, Slack and the CLI. Tracked in [#6670](https://github.com/dam-agents/dam/issues/6670){:target="_blank"}.
 
 ## Later
 
@@ -43,6 +45,8 @@ For what we're working on in the current two-week sprint, see [Sprint goals](spr
 - **Agents take part in a team's meetings**: A team's agent takes part in its meetings. It prepares an agenda from what it knows, follows the meeting, and afterwards records decisions and action items and follows up on them. The team decides when it joins and what it keeps. This is still exploratory. Tracked in [#6627](https://github.com/dam-agents/dam/issues/6627){:target="_blank"}.
 
 - **Users know whether their agent runs on the right model and harness for its work**: Ask whether your agent runs on the right model and harness for what it actually does, and get an answer backed by evidence: a cheaper setup that does the same job, or a stronger one where the work needs it. Nothing changes until you agree, and switching is easy. Still exploratory. Tracked in [#6525](https://github.com/dam-agents/dam/issues/6525){:target="_blank"}.
+
+- **Agent-written changes meet the behavior users approved**: You approve the behavior a change must deliver, let an agent build it, and see independent evidence that the change you're about to merge does what you approved, without the agent weakening the checks to make them pass. Still exploratory. Tracked in [#6558](https://github.com/dam-agents/dam/issues/6558){:target="_blank"}.
 
 ## Have a request?
 
