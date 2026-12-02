@@ -8,13 +8,7 @@
 
 </div>
 
-<div class="sprint-meta" markdown>
-<span markdown>:material-calendar-range: **Dec 2 – Dec 16**</span>
-<span markdown>:material-flag-checkered: **3 goals**</span>
-<span markdown>:material-rocket-launch: **Ships as the next release**</span>
-</div>
-
-## This sprint's goals
+## Current sprint: December 2 – December 16
 
 <div class="grid cards sprint-goals" markdown>
 
@@ -62,6 +56,10 @@
 
 </div>
 
+## Past sprints
+
+When a sprint ends, its goals move here, collapsed, with a link to the release that shipped them. Click one to open it. The first sprint tracked on this page ends on December 16.
+
 ## How sprint goals work
 
 <div class="grid cards sprint-how" markdown>
@@ -82,6 +80,6 @@
 
     ---
 
-    Each sprint ends with a release. When it does, its goals come off this page. See the [release notes](https://github.com/dam-agents/dam/releases){:target="_blank"} for what shipped.
+    Each sprint ends with a release. When it does, its goals move to **Past sprints** with a link to the [release notes](https://github.com/dam-agents/dam/releases){:target="_blank"}.
 
 </div>
