@@ -1,6 +1,6 @@
 <div class="welcome-hero" markdown>
 
-<p class="welcome-eyebrow">Current sprint · December 2 – December 16</p>
+<p class="welcome-eyebrow">Updated every two weeks</p>
 
 # Sprint goals
 
@@ -8,7 +8,16 @@
 
 </div>
 
-## Current sprint: December 2 – December 16
+<div class="sprint-picker">
+  <label for="sprint-select">Sprint</label>
+  <select id="sprint-select">
+    <option value="2026-12-02" selected>December 2 – December 16 (current)</option>
+  </select>
+</div>
+
+<div class="sprint" data-sprint="2026-12-02" markdown>
+
+<p class="sprint-status">In progress · ships as the next release</p>
 
 <div class="grid cards sprint-goals" markdown>
 
@@ -56,9 +65,7 @@
 
 </div>
 
-## Past sprints
-
-When a sprint ends, its goals move here, collapsed, with a link to the release that shipped them. Click one to open it. The first sprint tracked on this page ends on December 16.
+</div>
 
 ## How sprint goals work
 
@@ -80,6 +87,6 @@ When a sprint ends, its goals move here, collapsed, with a link to the release t
 
     ---
 
-    Each sprint ends with a release. When it does, its goals move to **Past sprints** with a link to the [release notes](https://github.com/dam-agents/dam/releases){:target="_blank"}.
+    Each sprint ends with a release. When it does, you can still pick it from the **Sprint** menu, with a link to the [release notes](https://github.com/dam-agents/dam/releases){:target="_blank"}.
 
 </div>
