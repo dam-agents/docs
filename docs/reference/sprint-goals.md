@@ -1,33 +1,87 @@
+<div class="welcome-hero" markdown>
+
+<p class="welcome-eyebrow">Current sprint · December 2 – December 16</p>
+
 # Sprint goals
 
-What the DAM team is trying to get done in the current two-week sprint.
+<p class="welcome-lead">What the DAM team is working on in the next two weeks, one level below the <a href="../roadmap/">roadmap</a>.</p>
 
-The [roadmap](roadmap.md) shows the broad direction: what we're working on now, next and later. This page goes one level down. Each sprint we pick two or three goals that move one or more roadmap items forward, and we list them here when the sprint starts. They're themes, not a promise of specific changes. We learn as we go, so a goal can carry over into the next sprint or change halfway through.
+</div>
 
-Each sprint ends with a release. When a sprint ends, its goals come off this page; to see what actually shipped, read the [release notes](https://github.com/dam-agents/dam/releases){:target="_blank"}.
+<div class="sprint-meta" markdown>
+<span markdown>:material-calendar-range: **Dec 2 – Dec 16**</span>
+<span markdown>:material-flag-checkered: **3 goals**</span>
+<span markdown>:material-rocket-launch: **Ships as the next release**</span>
+</div>
 
-## Current sprint: December 2 – December 16
+## This sprint's goals
 
-### 1. Owners stay in control of what their agent can do and share
+<div class="grid cards sprint-goals" markdown>
 
-When an agent is shared, or answers people in a Slack channel, its owner should decide what it can reach and who can act through it. This sprint we're working on:
+- :material-shield-account:{ .lg } **1. Owners stay in control of what their agent can do and share**
 
-- Giving each agent only the access it needs, set per agent for each connection, including a connection's MCP tools, GitHub and DAM itself.
-- Working out what people other than the owner can do through an agent they talk to in Slack, such as using the owner's connections or changing who sees the owner's artifacts.
-- Letting an owner tell whether an agent is safe to trust with sensitive data.
+    ---
 
-Part of the roadmap items *Each agent gets only the access it needs* and *Owners decide what other people can do through their agent in Slack* (Now).
+    When an agent is shared, or answers people in a Slack channel, its owner should decide what it can reach and who can act through it.
 
-### 2. Everything works from Slack, without leaving it
+    **Working on**
 
-Slack is one of the main places people use DAM. This sprint we're working on letting a new user create their DAM account and their first agent without leaving Slack. If there's time, smaller fixes to how agents behave in threads follow.
+    - Giving each agent **only the access it needs**, set per agent for each connection, including a connection's MCP tools, GitHub and DAM itself
+    - Working out **what people other than the owner can do** through an agent they talk to in Slack, such as using the owner's connections or changing who sees the owner's artifacts
+    - Letting an owner **tell whether an agent is safe** to trust with sensitive data
 
-Part of the roadmap item *Slack is a first-class place to work with DAM* (Now).
+    <span class="sprint-roadmap" markdown>:material-map-marker-path: Roadmap: *Each agent gets only the access it needs* · *Owners decide what other people can do through their agent in Slack*</span>
 
-### 3. New users understand DAM
+- :material-slack:{ .lg } **2. Everything works from Slack, without leaving it**
 
-This sprint we're working on a short welcome for new users that says what DAM is, what data they may use with it, and what it costs.
+    ---
 
-If there's time, we'll also polish the web app, such as the starter kits page and an agent's landing page.
+    Slack is one of the main places people use DAM.
 
-Part of the roadmap item *A new user gets a first useful result in their first session* (Now).
+    **Working on**
+
+    - Letting a new user **create their DAM account and first agent without leaving Slack**
+
+    <span class="sprint-extra" markdown>If there's time: smaller fixes to how agents behave in threads.</span>
+
+    <span class="sprint-roadmap" markdown>:material-map-marker-path: Roadmap: *Slack is a first-class place to work with DAM*</span>
+
+- :material-account-star:{ .lg } **3. New users understand DAM**
+
+    ---
+
+    New users, especially people who aren't technical, should know what DAM is for them from the first screen.
+
+    **Working on**
+
+    - A **short welcome** that says what DAM is, what data they may use with it, and what it costs
+
+    <span class="sprint-extra" markdown>If there's time: polish the starter kits page and an agent's landing page.</span>
+
+    <span class="sprint-roadmap" markdown>:material-map-marker-path: Roadmap: *A new user gets a first useful result in their first session*</span>
+
+</div>
+
+## How sprint goals work
+
+<div class="grid cards sprint-how" markdown>
+
+- :material-map-outline: **Roadmap vs. sprint**
+
+    ---
+
+    The [roadmap](roadmap.md) shows the broad direction, *Now, Next and Later*. Each sprint picks **two or three goals** that move those items forward.
+
+- :material-compass-outline: **Themes, not promises**
+
+    ---
+
+    Goals say what we're trying to get done, not exactly which changes ship. A goal can **carry over** or change halfway through as we learn.
+
+- :material-text-box-check-outline: **What actually shipped**
+
+    ---
+
+    Each sprint ends with a release. When it does, its goals come off this page. See the [release notes](https://github.com/dam-agents/dam/releases){:target="_blank"} for what shipped.
+
+</div>
