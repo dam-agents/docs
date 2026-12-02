@@ -4,6 +4,8 @@ What the DAM team is working on now, what comes next, and what's further out.
 
 DAM is a research project, and real users drive its direction. Much of what we build is exploratory: we try things, keep pushing on what works and gets traction, and change course or drop what doesn't. So expect this list to evolve as we learn.
 
+For what we're working on in the current two-week sprint, see [Sprint goals](sprint-goals.md).
+
 ## Now
 
 - **Slack is a first-class place to work with DAM**: Get started with DAM, talk to your agents and get work done entirely in Slack, without hidden commands or a trip to the web app. That means creating your account without leaving Slack, finding what DAM can do without remembering commands, knowing which agent you're talking to, messages that never go missing, an install that works for anyone in the workspace, and agent posts that look right and can ask you things the way the web chat does. Tracked in [#6573](https://github.com/dam-agents/dam/issues/6573){:target="_blank"}, [#5058](https://github.com/dam-agents/dam/issues/5058){:target="_blank"}.
