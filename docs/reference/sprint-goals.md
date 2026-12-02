@@ -16,7 +16,7 @@ When an agent is shared, or answers people in a Slack channel, its owner should 
 - Working out what people other than the owner can do through an agent they talk to in Slack, such as using the owner's connections or changing who sees the owner's artifacts.
 - Letting an owner tell whether an agent is safe to trust with sensitive data.
 
-Part of the roadmap item *Agents that handle confidential data get limits the platform enforces* (Next).
+Part of the roadmap item *Agents follow security rules that their owners can't turn off* (Next).
 
 ### 2. Everything works from Slack, without leaving it
 
