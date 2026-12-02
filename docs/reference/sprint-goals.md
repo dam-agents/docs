@@ -1,0 +1,33 @@
+# Sprint goals
+
+What the DAM team is trying to get done in the current two-week sprint.
+
+The [roadmap](roadmap.md) shows the broad direction: what we're working on now, next and later. This page goes one level down. Each sprint we pick two or three goals that move one or more roadmap items forward, and we list them here when the sprint starts. They're themes, not a promise of specific changes. We learn as we go, so a goal can carry over into the next sprint or change halfway through.
+
+Each sprint ends with a release. When a sprint ends, its goals come off this page; to see what actually shipped, read the [release notes](https://github.com/dam-agents/dam/releases){:target="_blank"}.
+
+## Current sprint: December 2 – December 16
+
+### 1. Owners stay in control of what their agent can do and share
+
+When an agent is shared, or answers people in a Slack channel, its owner should decide what it can reach and who can act through it. This sprint we're working on:
+
+- Giving each agent only the access it needs, set per agent for each connection, including a connection's MCP tools, GitHub and DAM itself.
+- Working out what people other than the owner can do through an agent they talk to in Slack, such as using the owner's connections or changing who sees the owner's artifacts.
+- Letting an owner tell whether an agent is safe to trust with sensitive data.
+
+Part of the roadmap items *Each agent gets only the access it needs* and *Owners decide what other people can do through their agent in Slack* (Now).
+
+### 2. Everything works from Slack, without leaving it
+
+Slack is one of the main places people use DAM. This sprint we're working on letting a new user create their DAM account and their first agent without leaving Slack. If there's time, smaller fixes to how agents behave in threads follow.
+
+Part of the roadmap item *Slack is a first-class place to work with DAM* (Now).
+
+### 3. New users understand DAM
+
+This sprint we're working on a short welcome for new users that says what DAM is, what data they may use with it, and what it costs.
+
+If there's time, we'll also polish the web app, such as the starter kits page and an agent's landing page.
+
+Part of the roadmap item *A new user gets a first useful result in their first session* (Now).
