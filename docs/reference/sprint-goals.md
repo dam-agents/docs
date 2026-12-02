@@ -24,13 +24,10 @@ Slack is one of the main places people use DAM. This sprint we're working on let
 
 Part of the roadmap item *Slack is a first-class place to work with DAM* (Now).
 
-### 3. New users understand DAM, and sessions open fast and stay up
+### 3. New users understand DAM
 
-This sprint we're working on:
+This sprint we're working on a short welcome for new users that says what DAM is, what data they may use with it, and what it costs.
 
-- A short welcome for new users that says what DAM is, what data they may use with it, and what it costs.
-- Sessions that open quickly and in full, even long ones.
-
-If there's time, we'll also fix a session that drops right after a new agent starts and polish the web app, such as the starter kits page and an agent's landing page.
+If there's time, we'll also polish the web app, such as the starter kits page and an agent's landing page.
 
 Part of the roadmap item *A new user gets a first useful result in their first session* (Now).
