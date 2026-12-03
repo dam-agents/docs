@@ -20,11 +20,12 @@ You start a satellite on the machine itself, with the `dam` CLI:
   offers them to agents as a single tool. The machine checks every call against those lines and refuses
   anything that matches none of them. The first word of each line has to be a fixed program, so an agent
   can never choose what runs, and the command is run directly rather than through a shell.
-- **One directory.** `dam satellite files --root <dir>` lets an agent list and inspect what's in that
-  directory and copy files, or slices of large ones, into its own workspace; `--upload` lets it write
-  back too. A folder comes down as one tar file. The file contents never enter the agent's context.
-  Paths stay inside `--root`, links are never followed, and `/` and your home directory are refused.
-  One transfer carries up to 5 GiB.
+- **One directory.** `dam satellite files --root <dir>` mounts that directory in each agent you add it
+  to, as `/mnt/sat/<name>`, and the agent works in it with its own tools — `ls`, `find`, `grep`, `git` —
+  as if it were local. It offers no tools. It's read-only unless you start it with `--write`, which lets
+  agents create, change, rename and delete anything there, with no trash and no undo. Paths stay inside
+  `--root`, a link may only point inside it, and `/` and your home directory are refused. While the
+  machine is offline, everything under the directory answers "Host is down".
 
 ```bash
 dam satellite shell --name gpu-box --cwd /srv --timeout 6h <<'EOF'
@@ -50,7 +51,8 @@ Once a satellite has connected, and not before, it shows up in a **Satellites** 
 To give an agent its tools, open the agent's **Connections** panel, click **Add connection**, go to the
 **MCP servers** tab, and click **Add to agent** on the satellite. The same catalogue is offered while
 you create an agent. From the command line, `dam satellite grant <satellite> <agent>` does the same. The
-agent picks up the tools the next time its harness starts.
+agent picks up the tools the next time its harness starts. A directory needs no restart: it appears
+under `/mnt/sat` shortly after you add it, and each session that starts after that is told it's there.
 
 ## What the agent can do
 

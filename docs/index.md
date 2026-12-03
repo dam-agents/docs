@@ -30,7 +30,8 @@ channels, and keeps going after you close your laptop.
 - **Developers:** review pull requests, fix issues, and run long coding tasks.
 
 **Your first agent is already there.** The first time you sign in, you meet **Dammy**, the personal
-agent everyone gets. Tell it what you do, and it helps you find a first task worth handing over. See
+agent everyone gets. Tell it what you do, and it helps you find a first task worth handing over. It
+can also create agents and schedules for you, and find out why one of your agents failed. See
 the [new user tour](getting-started/tour.md#meet-dammy-your-first-agent).
 
 ## Is DAM for me?

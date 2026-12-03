@@ -43,9 +43,9 @@ rely on a deny rule to carve out a path.
 
 ### How Rules Are Created
 
-1. **From connections** — granting GitHub to an agent allows `api.github.com`, `github.com`, and `raw.githubusercontent.com` there. Granting GitHub Enterprise allows the host you specify plus its `api.<host>`. Creating the connection under Settings writes no rules on its own; they arrive with the grant, and are withdrawn when you remove it.
+1. **From connections** — granting GitHub to an agent allows `api.github.com`, `github.com`, `raw.githubusercontent.com` and `uploads.github.com` there. Granting GitHub Enterprise allows the host you specify plus its `api.<host>`. Creating the connection under Settings writes no rules on its own; they arrive with the grant, and are withdrawn when you remove it.
 2. **From approvals** — choosing **Always allow…** on an approval creates a rule
-3. **Manually** — add rules directly under **Network access** in **Configure agent**
+3. **Manually** — add rules directly under **Network access** in the agent's settings (**Agent settings** in the agent's menu)
 4. **From a starter kit** — a [starter kit](agents.md#starter-kits) can pick the agent's preset,
    including one that allows everything, and add rules of its own. Creating from the kit shows both in
    a read-only **Network access** section before you create the agent, so check it there. Afterwards
@@ -155,7 +155,7 @@ any are waiting. Identical requests share one card, and **Deny all** denies ever
     An approval you've just answered stays on screen showing what you chose, rather than vanishing as
     you click.
 
-**Activity**, in the left sidebar, lists your sessions from chats, channels and schedules. Two filters
-narrow it: one by status — **All**, **Needs attention**, **In progress**, **Unread** — and one by where
-the session came from — **Chat**, **Slack**, **Telegram**, **Artifact page**, **Schedule**,
-**Terminal**.
+**Sessions**, in the left sidebar, lists your sessions from chats, channels and schedules. Its filter
+narrows the list by **Status** — **All**, **Needs attention**, **In progress**, **Unread** — and by
+**Type**, where the session came from — **Chat**, **Slack**, **Telegram**, **Artifact page**,
+**Schedule**, **Terminal**.

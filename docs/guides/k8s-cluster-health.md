@@ -133,9 +133,9 @@ kubectl get secret dam-agent-token -n health-agent \
 
 ## Setup
 
-1. **Create an agent** — on **Home**, click **Create agent**. It's created at once and opens in its chat. To rename it (e.g. `Cluster Health Monitor`), open **Configure agent** and use the **Rename** icon next to its name.
+1. **Create an agent** — on **Home**, click **Create agent**. It's created at once and opens in its chat. To rename it (e.g. `Cluster Health Monitor`), click its name at the top of the chat and choose **Rename**.
 
-2. **Add and grant the Kubernetes connection** — under **Configure agent → Connections**, click **Add connection**, open the **Apps** tab of the **Connection catalog**, and click **New** on **Kubernetes / OpenShift**. Fill in:
+2. **Add and grant the Kubernetes connection** — click the agent's name at the top of the chat, choose **Agent settings**, open **Connections** and click **Add connection**, open the **Apps** tab of the **Connection catalog**, and click **New** on **Kubernetes / OpenShift**. Fill in:
    - **Name** — a name to identify the connection
    - **API server URL** — the output from `kubectl cluster-info` above (must be a DNS hostname)
    - **Secret value** — the base64-decoded token from above
@@ -143,13 +143,13 @@ kubectl get secret dam-agent-token -n health-agent \
 
    Click **Create**, and make sure the connection is added to this agent.
 
-3. **Create the schedule** — in **Configure agent**, open the **Schedules** panel, and click **Create schedule**.
+3. **Create the schedule** — in the chat, click **+** beside the message box, choose **Schedules**, and click **Create schedule**.
    Set:
    - **Name**: `cluster-health`
    - **Repeat**: **Every N minutes**, with **Every** = `15` (or `5` for a faster demo cadence)
    - **Prompt**: paste the task prompt from [The Artifact](#the-artifact) section below
 
-4. **Fire the first run immediately** — open the schedule card's **⋮** menu and choose **Run now**. You do not need to wait for the next scheduled occurrence.
+4. **Fire the first run immediately** — open the schedule's **⋮** menu and choose **Run now**. You do not need to wait for the next scheduled occurrence.
 
 ## The Artifact
 
@@ -279,7 +279,7 @@ If an artifact named "Cluster Health Report" already exists, update it in
 place (same artifact, new version). Leave it private.
 ```
 
-After the first run, open the **Artifacts** tab in the agent's side panel to find the report.
+After the first run, click the agent's name at the top of the chat and choose **Artifacts** to open its artifacts beside the chat.
 Click it to preview the HTML page inline.
 
 !!! tip "Making the report shareable"

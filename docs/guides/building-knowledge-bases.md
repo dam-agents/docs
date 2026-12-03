@@ -71,8 +71,8 @@ Two separate controls decide what a knowledge base can reach, and both are yours
 
 - **Network access** — the hosts it may reach. A knowledge base starts on **Trusted defaults**
   (GitHub, npm, PyPI, Anthropic and other common hosts) unless its kit sets otherwise; the kit's window
-  shows which, read-only, under **Network access**. Afterwards, under **Configure agent** →
-  **Network access**, you can switch it to **Strict default-deny**, where every new host needs your
+  shows which, read-only, under **Network access**. Afterwards, under **Agent settings** →
+  **Network access** (click the agent's name at the top of its chat), you can switch it to **Strict default-deny**, where every new host needs your
   approval before a request goes through — so you review each one as it comes up — or allow just the
   specific hosts you want and nothing else.
 - **Connections** — the credentials it holds. A knowledge base can only reach a system you've granted
@@ -273,8 +273,10 @@ first line.
 ### Have it read Slack itself
 
 The **Slack Account** card in the connection catalog's **Apps** tab is a different thing from the binding
-above: it connects *your* Slack account, so the base can search, read, post, and react as you. It's
-backed by Slack's own MCP server, so it arrives as a set of tools the agent calls.
+above: it connects *your* Slack account, so the base can search and read Slack as you. It's backed by
+Slack's own MCP server, so it arrives as a set of tools the agent calls. An agent you give it to starts
+**read only**: it can't post or react as you unless you allow that tool by tool, under its **Tool
+access** in the agent's **Agent settings** → **Connections**. Reading is all this step needs.
 
 That means you can point it at channels it isn't bound to, and put it on a cadence:
 
@@ -330,7 +332,7 @@ your issue tracker and have it:
 
 Ask the base for recurring work in plain language and it creates real
 [schedules](../core-concepts/schedules.md) — they run on the platform, survive restarts, wake the agent
-when they fire, and show up in its **Schedules** panel:
+when they fire, and show up in its list of schedules (**+** → **Schedules** in its chat):
 
 > Every weekday morning, check for unfiled feedback and accounts that have gone quiet. Every night,
 > re-read the results repo.

@@ -156,12 +156,15 @@ because they're what makes a folder look wrong when it isn't:
 - The count is **that agent's** artifacts, not the folder's whole contents — the same folder shows
   different numbers beside two different agents, and anything you filed there from elsewhere isn't
   counted.
-- Beside a chat the panel has two tabs, **This agent** and **All**. **This agent** lists only the
-  folders holding that agent's artifacts, and every folder appears while you drag a row, so there's
-  always somewhere to drop it. **All** lists every folder you've made. You can drag an artifact into a
-  folder straight from the chat panel without opening the library.
+- Beside a chat the panel lists only that agent's artifacts, and only the folders holding them; every
+  folder appears while you drag a row, so there's always somewhere to drop it. Your whole library is on
+  the **Artifacts** page. An artifact you upload from the panel is listed there as that agent's. You
+  can drag an artifact into a folder straight from the chat panel without opening the library.
 
-The sections beside a chat — **Files** and **Artifacts** — each remember whether you collapsed them, so the sidebar comes back the way you had it. Where two of them
+The panels beside a chat — **Files** and **Artifacts** — open and close from the agent's menu (click
+the agent's name in the chat), as **File tree** and **Artifacts**. Each agent's chat
+remembers which panels you left open, so it comes back the way you had it; an agent you've never opened
+one for shows only the conversation. Where two of them
 are open, the divider between them can be dragged to change how they share the height, and that's
 remembered too. A panel won't shrink past a readable minimum, and a collapsed panel has no divider.
 
