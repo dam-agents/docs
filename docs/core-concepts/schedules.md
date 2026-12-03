@@ -24,13 +24,16 @@ Schedules let you define automated tasks that fire on a timer:
 </figure>
 
 
-1. Open your agent's **Schedules** panel
+1. In the agent's chat, click **+** beside the message box and choose **Schedules** (or open
+   **Schedules** in the agent's settings)
 2. Click **Create schedule**
 3. Configure:
     - **Name** — what the schedule is called in the panel
     - **Prompt** — what the agent should do when it wakes
     - **Repeat** — Daily, Hourly, Every N minutes, or Custom rule (RRULE). Hourly and Every N minutes ask for the interval; Daily asks for a time, picked in half-hour steps. For all but Custom rule you also pick which days of the week apply (e.g. weekdays only).
     - **Timezone** — defaults to your browser's and can be any IANA zone. Schedules fire at that local wall-clock time year-round, adjusting across daylight saving.
+    - **Runs on** — the harness and model the runs use. Leave it empty and they follow the agent's
+      **Model for schedules**.
     - Under **More options**:
         - **Session type** — Fresh or Continuous (see [Session Modes](#session-modes) below)
         - **Quiet hours** — time windows when the schedule is suppressed. Each window has its own switch, so you can turn one off without deleting it.
@@ -67,12 +70,12 @@ Use **fresh** for independent tasks (each PR review is standalone). Use **contin
 
 Fresh runs can overlap if one is still going when the next fires; continuous runs queue behind each other.
 
-**Starting over** — **Reset session** in a continuous schedule's **⋯** menu makes its next run begin a fresh session. Unlike a fire, a reset doesn't wake the agent — it waits for the next time the agent is up. If the agent stays down for about an hour, the reset lapses and the next run resumes the old session as before.
+**Starting over** — **Reset session** in a continuous schedule's **⋮** menu makes its next run begin a fresh session. Unlike a fire, a reset doesn't wake the agent — it waits for the next time the agent is up. If the agent stays down for about an hour, the reset lapses and the next run resumes the old session as before.
 
 ## Pausing, editing, deleting
 
 Each schedule has a toggle — flip it off to pause it without deleting; its next run then reads
-**Paused**. The **⋯** menu holds **Run now**, **Edit schedule**, **Delete schedule**, and, for a
+**Paused**. The **⋮** menu holds **Run now**, **Edit schedule**, **Delete schedule**, and, for a
 continuous schedule, **Reset session**.
 
 A schedule that is switched on but will never fire again reads **Stopped** instead of a next run —

@@ -25,7 +25,7 @@ Go to **Home** and click **Create agent**. Your agent is created straight away, 
    so. Self-hosting without a shared provider? The chat asks you to **Connect an LLM provider** first.
 2. **Harness and model** — the picker under the message box shows what this chat runs on. To follow
    along with Claude Code, open it and pick **Claude** and a model.
-3. **Connections** *(optional)* — to work against your repos, open **Configure agent** and add
+3. **Connections** *(optional)* — to work against your repos, click the agent's name at the top of the chat, open **Agent settings**, and add
    **GitHub** (for `github.com`) or **GitHub Enterprise** (for an Enterprise host, such as
    `github.ibm.com` for IBMers) under **Connections**, so it can clone, push branches, and open PRs.
 

@@ -48,10 +48,12 @@ The login link expires after about 10 minutes — send `/bind` again if you miss
 
 Send `/unbind` in the chat to release the binding; the bot confirms in the chat.
 
-You can also disconnect from DAM: open the agent, go to **Channels**, and open the chat's **⋯** menu
+You can also disconnect from DAM: open the agent's **Agent settings** (click its name at the top of its
+chat), go to **Channels**, and open the chat's **⋯** menu
 in the Telegram list and choose **Disconnect**. The bot posts a farewell note in the chat before the
 binding goes. The list shows the chats already connected, and **Add Telegram chat** shows the steps
-with a link to the bot — but connecting itself always happens in the chat, with `/bind`.
+with a link to the bot — but connecting itself always happens in the chat, with `/bind`. From the
+CLI, `dam channel telegram bot` prints the bot's `@username` and its `t.me` link.
 
 !!! note "If Telegram isn't listed"
     Channels only shows what your operator has set up. Where Telegram isn't wired up, its card isn't
@@ -114,4 +116,5 @@ it. Unlike Slack, it can't reach a chat it isn't connected to.
 | Bot silent in a group | Make sure you `@mention` it or reply to it, and that the chat is bound — or turn on `/ambient` |
 | The login link didn't work | It expires after ~10 minutes — send `/bind` again |
 | An attached image was ignored | Telegram relays text only. Paste the content instead |
+| "The agent can't run on its model" | The model is gone or its provider refused the key, so retrying won't help. The agent's owner picks another model or checks the provider; the reply links the agent's **Providers** settings |
 | Asked to accept Terms of Use in a DM, or silence in a group | Whoever bound the chat must accept the terms in DAM before any turn runs — turns use that person's consent, not yours. A DM says so; in a group nothing is posted and the bot just stays quiet |

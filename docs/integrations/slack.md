@@ -18,7 +18,8 @@ Connecting a Slack conversation to an agent lets you:
     and search any channel you can see — no `/dam bind`, and no invite for the DAM bot. One agent covers
     as many channels as you point it at: the connection is granted per **agent**, not per channel, so
     reach for several agents when you want separate knowledge or separate credentials, not when you want
-    more channels. Note there's no read-only *mode* — see the warning on that page.
+    more channels. An agent you give it to starts **read only**: it can post or react as you only
+    where you allow that under the connection's **Tool access**.
 
     Binding is the other thing entirely: a channel that *talks to* the agent. You can have either
     without the other, or both.
@@ -51,8 +52,8 @@ Once installed, you'll be able to invite DAM to channels and use the `/dam` comm
 
 !!! note
     Installing the DAM app in a workspace is separate from setting up a Slack connection. A Slack
-    connection authenticates an agent as your own Slack account, allowing it to read and post
-    messages wherever you have access. See [Connections](../core-concepts/connections.md#slack).
+    connection authenticates an agent as your own Slack account, allowing it to read wherever you
+    have access, and to post as you only where you allow it. See [Connections](../core-concepts/connections.md#slack).
 
 ## Who can drive the agent
 
@@ -87,6 +88,10 @@ A conversation does nothing until it's **bound** to an agent. The quickest path 
 2. Send **`/dam bind`**.
 3. Follow the link to authenticate, then pick one of **your own** agents from the picker.
 4. You're done — `@mention` the agent and it answers in a thread.
+
+When an agent joins a channel, the channel gets a notice naming who connected it and the exact mention
+that reaches it: the bot alone where it's the [default agent](#several-agents-in-one-conversation), or
+the bot followed by the agent's name where another agent is the default, which the notice names too.
 
 !!! warning "Binding lends the agent to the whole conversation"
     Everyone Slack admits to the conversation drives the agent under its own credentials. Slack
@@ -395,7 +400,9 @@ it, as the conversation being answered. The
   avatar as the sender. One bot posts for every agent, so the name is how you tell them apart. Anyone
   can follow the link — it lands on the agent's public page, described below, not in the
   conversation; from there someone with a DAM account can **Open in DAM** to reach the thread's
-  session itself.
+  session itself. In a channel or group DM, the agent's first reply in a thread that a person's
+  message started also carries *Run `/dam` to see every agent here or whisper to one*, so everyone
+  reading the thread sees it once.
 - **Agents can post first.** A bound agent can post on its own — results when a scheduled run
   finishes, or an alert.
 - **A blocked network request won't stall the turn.** Nobody in the channel can answer an approval, so
@@ -478,11 +485,14 @@ in Slack, with a hint to disconnect it.
 <figcaption>An agent's **Channels** section.</figcaption>
 </figure>
 
-From the **UI**, open the agent and go to **Channels**. The Slack card lists the channels already
-connected — each with whether ambient is on, and a **Default** badge where this agent is the one
-unnamed mentions reach — and **Add Slack channel** opens a picker of the channels you and the bot are
-both in, where you can search by name or paste a channel ID.
-A connected channel's **⋯** menu offers **Edit** (to flip ambient) and **Disconnect**. The channel
+From the **UI**, open the agent's **Agent settings** (click its name at the top of its chat) and go to
+**Channels**. The Slack card lists the channels already connected — each with whether ambient is on,
+and a **Default** badge where this agent is the one unnamed mentions reach — and **Add Slack channel**
+opens a picker of the channels you and the bot are both in, where you can search by name or paste a
+channel ID. In the same window, **Runs on** picks the harness and model the channels' turns run on,
+and the **Ambient mode** and **Channel history** switches set those two modes.
+A connected channel's **⋯** menu offers **Edit** (to flip ambient or channel history) and
+**Disconnect**. The channel
 itself can't be swapped for a different one: connect the channel you want and disconnect this one.
 
 !!! note "If the section says no messenger is set up"
@@ -494,10 +504,13 @@ From the **CLI**:
 ```bash
 dam channel slack connect <agent> --channel-id <C0…>              # mentions-only
 dam channel slack connect <agent> --channel-id <C0…> --ambient    # ambient on from the start
+dam channel slack connect <agent> --channel-id <C0…> --history    # channel history on
+dam channel slack connect <agent> --channel-id <C0…> --no-ambient # back to mentions-only
 ```
 
 Re-running `connect` for the **same** agent and channel updates that binding in place — which is how
-you change ambient mode from the CLI, with no disconnect needed. Connecting a *further* channel to the
+you change ambient mode or channel history from the CLI, with no disconnect needed. Only the modes
+you name change. Connecting a *further* channel to the
 same agent adds a binding rather than replacing one, and so does connecting a *different* agent to a
 channel that already has one — see
 [several agents in one conversation](#several-agents-in-one-conversation). There's no `default`
@@ -533,3 +546,4 @@ already in.
 | "the files on this message add up to more than …" | 20 MB of files per message — send them a few at a time |
 | Slow first reply | It's likely waking from hibernation — up to a minute or two |
 | It answered without the image | The agent's harness may not support images; you'll have had a private note |
+| "The agent can't run on its model" | The model is gone or its provider refused the key, so retrying won't help. The agent's owner picks another model or checks the provider; the reply links the agent's **Providers** settings |

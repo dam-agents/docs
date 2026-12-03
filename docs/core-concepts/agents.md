@@ -19,7 +19,7 @@ Each agent is independent. You can run several at once, each with a different ha
 |-------|-----------------|
 | **Starting** | The agent is starting up, either new or because something needs it. |
 | **Preparing workspace** | A one-time workspace setup step is still running. The agent is already up, but you can't use it until that finishes. |
-| **Running** | The agent is up. In the agents list and on the agent's own page this shows as **Working** (a turn in flight) or **Idle** (up, with nothing running). |
+| **Running** | The agent is up. In the agents list and in the agent's settings this shows as **Working** (a turn in flight) or **Idle** (up, with nothing running). |
 | **Idle** | Also what an agent shows once it has shut down after a quiet spell. Its workspace and configuration are kept, and it starts again the moment anything needs it. |
 | **Waiting for memory** | There isn't room to start it yet. It starts once room frees up. See [Compute budget](#compute-budget-and-resources). |
 | **Error** | The agent failed to start or hit a fatal issue. A start that was refused, for example because storage is full, reads **Can't start**. |
@@ -124,7 +124,7 @@ There are two ways to start, from **Home** or from the **+** beside **Agents** i
 - **Create agent** on Home, or **Blank agent** under the sidebar **+**: the agent is created straight
   away, on **Trusted defaults** network access, and you land in its chat. Pick its harness and model in
   the picker under the message box. Add connections, channels and everything else afterwards, from
-  **Configure agent** (see [Configure](#configure)). If you haven't connected a model provider yet, the
+  **Agent settings** (see [Agent settings](#agent-settings)). If you haven't connected a model provider yet, the
   chat asks you to **Connect an LLM provider** first.
 - **Browse starter kits** on Home, or **From a starter kit** under the sidebar **+**: start from a
   [starter kit](#starter-kits), which sets most of this up for you.
@@ -167,7 +167,12 @@ a session where the agent walks you through the changes and asks which to take �
 update touches a file you've edited. Your own edits stay as local changes: the agent is told never to
 commit or push them. **Skip this version** hides the offer until the kit moves again, and an update
 you've started but not finished offers **Continue update** or **Start again**. Nothing is offered while
-the agent is still onboarding.
+the agent is still onboarding. While an update runs, the agent carries a **Kit updating** badge; click
+it for **Continue update**, which takes you back into the update's chat.
+
+An agent that has no kit can take one later: from the CLI, `dam kit apply <agent> <kit>` gives it the
+kit's setup, schedules and onboarding, and keeps its history, files and connections (see the
+[CLI reference](../reference/cli.md)).
 
 !!! note "Which kits you see is up to your operator"
     The catalogue is configured per install and can move without a platform release, so treat the list
@@ -183,10 +188,14 @@ To import a kit for yourself from its link, or to contribute a kit to **Starter 
 <figcaption>A kit's detail page, before you create anything.</figcaption>
 </figure>
 
-### Configure
+### Agent settings
 
-**Configure agent** — the wrench icon on the agent's row on Home and in the sidebar, or the button by
-the agent's name in its chat — opens the agent's page. Its left nav has these sections:
+**Agent settings** opens the agent's settings in a window over the page. It's in the agent's **⋮**
+menu on its row in the sidebar and on Home, and in the menu you get by clicking the agent's name at the
+top of its chat. The **⋮** menu also has **Rename**, **Add editors**, **Add to Slack channel**, **Add to
+Telegram chat** and **Delete** (or **Leave**, on an agent someone shared with you). In a chat, the **+**
+beside the message box opens **Skills**, **Schedules** and **Connections** straight away. The settings
+window's left nav has these sections:
 
 - **General** — the agent's description; the ways in (see [below](#ways-in)); its **Model settings**
   where the harness has them; and **Manage**, with **Restart** and **Delete**.
@@ -196,12 +205,15 @@ the agent's name in its chat — opens the agent's page. Its left nav has these 
   [Sessions](sessions.md#model-settings)).
 - **Connections** — link GitHub, API keys, and other credentials
 - **Network access** — which external services it may reach
+- **Browser** — on an agent that drives a browser, controls to clear or restart it
 - **Environment vars** — plain-text configuration variables; keep secrets in Connections
 - **Channels** — connect the agent to Slack channels or Telegram chats (see
   [Slack](../integrations/slack.md) and [Telegram](../integrations/telegram.md))
+- **Interactive chat** — whether the agent may use forms, buttons and fields in the web chat, so you
+  can click instead of type
 - **Skills** — install or remove capabilities
 - **Schedules** — run recurring tasks
-- **Usage** — this agent's model spend, broken down by model and by day. It includes work the agent delegated to other agents.
+- **Usage** — this agent's model spend, broken down by model and by day, and its spend limit. It includes work the agent delegated to other agents.
 
 The image is fixed at creation — the only change to it is the [update](#updating-the-image) below.
 
@@ -213,11 +225,11 @@ The image is fixed at creation — the only change to it is the [update](#updati
 ### Ways in
 
 **Chat is the default way in, and it's one click.** Clicking an agent on Home or in the sidebar opens
-its chat, and starts the agent first if it's asleep. **General** on the agent's page has a **Chat**
-entry back the other way.
+its chat, and starts the agent first if it's asleep. **General** in the agent's settings has a
+**Chat** entry back the other way.
 
 The other ways in sit **under the message box on a new session**, where a session has no messages yet,
-and on the agent's **General** page:
+and on the **General** section of its settings:
 
 | Option | What it does |
 |--------|--------------|
@@ -232,7 +244,7 @@ above instead.
 
 ### Restart
 
-**Restart**, under **Manage** on the agent's **General** page, recreates the agent on its current
+**Restart**, under **Manage** in the **General** section of the agent's settings, recreates the agent on its current
 settings. The workspace survives — see [What Survives Hibernation](#what-survives-hibernation). Reach
 for it when one is wedged. If an agent can't start, its chat says why and offers **Start agent** or
 **Restart agent**; when starting takes longer than usual, it says that too.
@@ -244,8 +256,8 @@ told once per restart, and not afterwards about a restart that happened while yo
 
 ### Updating the image
 
-When the template an agent was created from moves on, an **Update** button appears — in the agent's
-page header, and on its row in the agents list. Hover it to see that an update is available, with a
+When the template an agent was created from moves on, an **Update** button appears — at the top of
+the agent's settings, and on its row in the agents list. Hover it to see that an update is available, with a
 **See what changed** link where the harness publishes release notes; click it to confirm and apply.
 
 Applying changes only the image. An agent that's asleep, or waiting for memory, applies it the
@@ -266,6 +278,6 @@ on and fail.
 
 ### Delete
 
-**Delete**, under **Manage** on the agent's **General** page, permanently removes the agent's workspace, sessions, and configuration. This cannot be undone.
+**Delete**, under **Manage** in the **General** section of the agent's settings (or **Delete** in its **⋮** menu), permanently removes the agent's workspace, sessions, and configuration. This cannot be undone.
 
 !!! warning "Deleting an agent destroys all workspace files. If you have important work, download it or push it to a remote repository first."

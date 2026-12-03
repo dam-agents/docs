@@ -17,15 +17,27 @@ notes on your project you can ask questions about.
 Dammy is an ordinary agent. It's in your agent list, and you can rename it, connect services to it, or
 give it schedules like any other. Once you've used it, signing in takes you to Home.
 
+Dammy also holds your **DAM** connection, so it can use DAM as you: ask it to create an agent, set up a
+schedule, or find out why another of your agents failed. Anyone you let steer Dammy, such as an editor
+or a Slack channel you add it to, can act as you on DAM too.
+
+When something goes wrong on one of your agents (a reply that ends in an error, an agent that crashed,
+a schedule run that failed or was missed), **Ask Dammy** shows beside it. It opens a new chat with
+Dammy with the failure already written in the message box, and nothing is sent until you send it.
+
 ## Start on the home page
 
 **Home** shows your agents, with their memory and storage under **Agents** and **API spend** at a
-glance, and a banner whenever an approval is waiting on you; the banner opens the **Approvals** panel
+glance (DAM's estimate of your agents' model calls on paid API keys, at provider prices; DAM doesn't
+charge it), and a banner whenever an approval is waiting on you; the banner opens the **Approvals** panel
 (the bell icon) — see [where approvals appear](../core-concepts/network-access.md#where-approvals-appear).
-Sessions in progress, and ones with something new, collect under **Activity** in the left sidebar.
+Your recent sessions, newest first, collect under **Sessions** in the left sidebar.
 
 The real map, though, is the **left sidebar** — it's the whole platform, top to bottom. Under the items
-below it lists your **Agents**, each with its sessions, and **Activity**.
+below it lists your **Agents** and your **Sessions**. Click an agent to see only that agent and its
+sessions; **All agents** takes you back. Pin a session from its menu to keep it under **Pinned**, above
+the rest. Each agent's **⋮** menu lets you rename it, open **Agent settings**, add editors, add
+it to Slack or Telegram, or delete it.
 
 <figure class="tour-shot" markdown>
 ![The DAM Home page: an approvals banner, compute and spend cards, and the list of agents](../assets/tour-home.png)
@@ -83,7 +95,8 @@ The agent is created straight away, and you land in its chat:
   harness, such as **Claude**, **Codex**, **Pi** or **Bob**, and a model. Choose **Claude** to follow
   along.
 - **Everything else** — connections, channels, skills, schedules — is added afterwards from
-  **Configure agent**. More on those below.
+  **Agent settings**, or for skills, schedules and connections straight from the **+** in the message
+  box. More on those below.
 
 Network access isn't a step here — a new agent starts on **Trusted defaults**, the right choice for most
 agents, and you tune it afterwards.
