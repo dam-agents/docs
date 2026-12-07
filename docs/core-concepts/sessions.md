@@ -22,7 +22,7 @@ Open your agent in the DAM UI and type a message. A new session is created autom
 - **Slack threads** — each thread maps to one session (see [Slack](../integrations/slack.md)). The
   channel history a Slack session was given when it started or resumed shows as a collapsed
   **Conversation history** block you can open
-- **Messages that arrive mid-turn** — in a Slack or Telegram session, each message that came in while
+- **Messages that arrive mid-turn** — in a Slack session, each message that came in while
   the agent was already working shows as a message of its own
 - **When each message was posted** — a relative time beside the role label, with the exact day and time
   on hover. A conversation that crosses midnight carries a divider at the day boundary, and a scheduled
@@ -55,7 +55,7 @@ working on their own:
 | Pencil icon | You have an unsent **draft** in that session. |
 | Terminal icon | A terminal (PTY) session, which has no agent turn of its own. |
 | Clock icon | A session created by a schedule. |
-| Slack or Telegram icon | A channel session. |
+| Slack icon | A channel session. |
 
 A session with no title yet shows `(no title · <id>)` in muted italics, and stays that way however
 much unread activity it has — the bold-for-unread styling needs a title.
@@ -68,7 +68,7 @@ runs out and are then denied.
 
 An idle chat session waiting on you shows no marker at all. Each agent's row in the sidebar has a
 **Filter sessions** menu, by status (**All**, **Needs attention**, **In progress**, **Unread**) and by
-type (**Chat**, **Slack**, **Telegram**, **Artifact page**, **Schedule**, **Terminal**), and the
+type (**Chat**, **Slack**, **Artifact page**, **Schedule**, **Terminal**), and the
 **New session** icon, which opens a chat session straight away — a terminal starts from the launch
 options under the message box (see [Terminal Sessions](#terminal-sessions)). **Delete session** is in
 a session's row menu, behind a confirm — right-clicking or long-pressing the row offers the same item.
