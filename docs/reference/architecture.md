@@ -9,8 +9,8 @@ DAM is designed so that even a fully compromised agent cannot leak your credenti
   hibernation, restarts and image updates; see [What survives hibernation](../core-concepts/agents.md#what-survives-hibernation).
 - **A credential gateway beside each agent.** All of the agent's outbound traffic goes through it, and
   it is the only place your tokens exist (below).
-- **The control plane.** An API server serves the web UI, the CLI and the Slack and Telegram
-  integrations, relays your chat to the agent, and decides every held network request. A controller
+- **The control plane.** An API server serves the web UI, the CLI and the Slack
+  integration, relays your chat to the agent, and decides every held network request. A controller
   creates and updates the agents and their gateways. Sign-in goes through the deployment's identity
   provider, and records such as channel bindings and schedules are kept in a database.
 
@@ -109,9 +109,7 @@ Binding a conversation to an agent is what authorizes it. There is one access mo
 
 Linking your messenger identity (`/dam login`) is never needed to drive a turn, or to whisper to an agent with `/dam whisper`. It authorizes the in-chat management commands — `/dam unbind`, `/dam ambient on|off`, `/dam history on|off`, `/dam default <agent>`, `/dam whisper <agent> on|off`, `/dam ignore`, `/dam unignore`, and `/dam delete` — and an owner's link is also what lets their agents DM them. An agent starts posts in Slack channels and group DMs only where it is bound, linked or not. The read-only forms, a bare `/dam ambient`, `/dam default` or `/dam ignore`, and `/dam who`, need no link either. (`/dam bind` needs no prior link; the bind flow signs you in as part of connecting the agent.)
 
-Telegram works the same way: with no workspace to anchor per-user identity, consent attaches to the conversation.
-
-Bindings are many-to-many on the Slack side: a conversation can hold several agents, and one agent can be connected to several conversations at once, in any mix of channels, group DMs, and DMs. Each pairing is its own binding, released on its own, and the same agent can't join one conversation twice. A conversation with more than one agent has a **default** — the one a mention with no name reaches. A Telegram chat still binds to a single agent.
+Bindings are many-to-many: a conversation can hold several agents, and one agent can be connected to several conversations at once, in any mix of channels, group DMs, and DMs. Each pairing is its own binding, released on its own, and the same agent can't join one conversation twice. A conversation with more than one agent has a **default** — the one a mention with no name reaches.
 
 ### What This Means for Access
 

@@ -102,7 +102,6 @@ nav:
     - Satellites (experimental): core-concepts/satellites.md
   - Integrations:
     - Slack: integrations/slack.md
-    - Telegram: integrations/telegram.md
     - VS Code/Zed (SSH): integrations/vs-code-zed-ssh.md
   - Reference:
     - Architecture: reference/architecture.md
