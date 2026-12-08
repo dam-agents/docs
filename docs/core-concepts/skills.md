@@ -60,6 +60,7 @@ Two ways to make your own:
 Either way it lands under **Created in this agent**. Each one's **⋯** menu offers:
 
 - **Preview SKILL.md** — read the instructions without leaving the panel.
+- **Publish…** — open a pull request with it; see [Publishing one](#publishing-one).
 - **Download skill** — a single-file skill comes down as one `.md` file, ready to re-upload as-is;
   anything with extra files comes down as a `.zip` of the skill's folder.
 - **Delete skill** — removes it from this agent.
@@ -68,10 +69,10 @@ Either way it lands under **Created in this agent**. Each one's **⋯** menu off
 
 ### Publishing one
 
-**Publish** opens a pull request against a connected GitHub source — it never commits directly. Only
+**Publish…** opens a pull request against a connected GitHub source — it never commits directly. Only
 sources on `github.com` can be published to — a repo on GitHub Enterprise installs fine but can't
 take a pull request this way — so you need at least one `github.com` source connected before the
-button does anything.
+item does anything; until then it's disabled.
 
 The skill then carries a pill naming the source, which links to the pull request. Its label tracks
 what the pull request has actually become, so you can read the state off the page:
@@ -84,7 +85,7 @@ what the pull request has actually become, so you can read the state off the pag
 | **Closed** | Closed without merging |
 | **Submitted** | You published, but the pull request's state isn't known yet |
 
-**Publish again** comes back only in the **Closed** state, where nothing landed upstream. While a
+**Publish again…** comes back only in the **Closed** state, where nothing landed upstream. While a
 pull request is open or in draft there's already one to review, and once it's merged the next step is
 tracking rather than republishing.
 
@@ -192,7 +193,13 @@ active, the button narrows to the matches instead — *Enable 4 matching*.
     **Rescan**.
 
 Each source card's **⋯** menu holds **Rescan** (re-read the repo now — the card shows when its list
-was last scanned), **View on GitHub**, and, for a source you added, **Remove source**.
+was last scanned), **View on GitHub**, **Hide for this agent**, and, for a source you added, **Remove
+source**.
+
+**Hide for this agent** takes a source off this agent's panel — any source, including one you can't
+remove — and leaves it on your other agents. Turn its skills off first: the item stays disabled while
+any are on. Hidden sources are listed under **Hidden for this agent**, each with a **Show** button that
+brings it back.
 
 If you add your own source pointing at a repo the platform already provides, yours takes over the
 listing; remove yours and the platform entry reappears.

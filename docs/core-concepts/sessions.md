@@ -51,7 +51,7 @@ working on their own:
 | Animated dots | Busy. On a chat session, the agent is working the turn; on a terminal session, the program in it produced output in the last second or so. |
 | Slower green dots | The agent has **background work** running in that session — something it kicked off and left going between turns. Hover for what's running. |
 | Solid dot ("Needs your approval") | Blocked waiting for you to approve an action. Takes priority over working. |
-| Dot and bold title | Unread — activity since you last opened it (chat sessions only). |
+| Bold title | Unread — activity since you last opened it (chat sessions only). |
 | Pencil icon | You have an unsent **draft** in that session. |
 | Terminal icon | A terminal (PTY) session, which has no agent turn of its own. |
 | Clock icon | A session created by a schedule. |
@@ -63,13 +63,15 @@ much unread activity it has — the bold-for-unread styling needs a title.
 If the agent asks permission for a tool call and **no session is attached** to receive the prompt, the
 request expires after ten minutes and the agent is told it failed, so the tool call aborts cleanly.
 That's separate from the longer window on
-[network approvals](network-access.md#approvals), which wait for you in Activity until that window
+[network approvals](network-access.md#approvals), which wait for you in **Approvals** until that window
 runs out and are then denied.
 
-An idle chat session waiting on you shows no marker at all. Each agent's row in the sidebar has a
-**Filter sessions** menu, by status (**All**, **Needs attention**, **In progress**, **Unread**) and by
-type (**Chat**, **Slack**, **Artifact page**, **Schedule**, **Terminal**), and the
-**New session** icon, which opens a chat session straight away — a terminal starts from the launch
+An idle chat session waiting on you shows no marker at all. The **Sessions** list in the sidebar shows
+your recent sessions across all your agents; click an agent to list only its sessions, and **All
+agents** to go back. Its **Filter sessions** menu narrows the list by **Status** (**All**, **Needs
+attention**, **In progress**, **Unread**) and by **Type** (**Chat**, **Slack**,
+**Artifact page**, **Schedule**, **Terminal**). **Pin session** in a session's row menu keeps it under
+**Pinned**, above the rest. Each agent's row has the **New session** icon, which opens a chat session straight away — a terminal starts from the launch
 options under the message box (see [Terminal Sessions](#terminal-sessions)). **Delete session** is in
 a session's row menu, behind a confirm — right-clicking or long-pressing the row offers the same item.
 The list starts with an agent's most recent sessions; where there are more, **View more** loads the
@@ -139,7 +141,7 @@ Whether a turn already in flight is disturbed depends on what you changed. **Add
 ### Model settings
 
 A new chat picks its harness and model in the picker under the message box. It starts on the agent's
-**Default model**, which you set under **Providers** on the agent's page, beside **Model for channels**
+**Default model**, which you set under **Providers** in the agent's settings, beside **Model for channels**
 and **Model for schedules**. A session already underway shows its model in the same place: click it to
 switch **this session** to another model, while the agent's default stays as it was. If a switch fails,
 a message says why. **Configure defaults** under a new chat goes straight to **Providers**. While the
@@ -148,7 +150,7 @@ agent is waiting on a permission prompt, chat hides the model line until you've 
 Which other settings appear, and what they're called, depends on the harness. Where a harness offers
 more than one way to approve tool calls, a **Tool approval** picker beside the model sets it for that
 session: **Always ask**, **Auto mode**, or **Bypass**. Settings the harness keeps for the whole agent
-appear under **Model settings** on the agent's **General** page, and some choices are hidden for models
+appear under **Model settings** in the **General** section of the agent's settings, and some choices are hidden for models
 that don't support them. Opening that panel starts the agent if it's asleep, since its settings are read
 from the running agent.
 

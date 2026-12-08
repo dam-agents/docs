@@ -28,7 +28,13 @@ Each agent has an allowlist of external services it can reach.
 **Specificity is ranked, and method outranks path.** An exact host beats a `*.` wildcard, which beats
 `*`; then an exact method beats `*`; then an exact path beats `*`; and among path patterns the longest
 wins. So an allow on `(host, GET, *)` beats a deny on `(host, *, /v1/admin)` — worth knowing before you
-rely on a deny rule to carve out a path.
+rely on a deny rule to carve out a path. Where an allow and a deny rank the same, the **deny** wins.
+
+In a path, `*` is the only wildcard and stands for any run of characters; every other character,
+`%` and `_` included, matches only itself.
+
+A rule for every host (`*`) can't name a method or a path, and DAM refuses one that does: name the
+hosts the rule should cover instead.
 
 !!! note "Narrowing a rule usually restarts the gateway"
     A host-only rule is cheap. Adding a method, a path, or a port other than 443 means the agent's network gateway has
@@ -37,15 +43,14 @@ rely on a deny rule to carve out a path.
     interrupted. DAM asks you to confirm before saving such a rule, and tells you when no restart is
     needed.
 
-    Three cases don't restart it: a **second** narrowed rule on a host already being inspected, a
-    rule that came from a **connection** however narrow it is, and a narrowing on the catch-all `*`
-    host. Removing the last narrowed rule for a host reverses the promotion — which also restarts it.
+    Two cases don't restart it: a **second** narrowed rule on a host already being inspected, and a
+    rule that came from a **connection** however narrow it is. Removing the last narrowed rule for a host reverses the promotion — which also restarts it.
 
 ### How Rules Are Created
 
-1. **From connections** — granting GitHub to an agent allows `api.github.com`, `github.com`, and `raw.githubusercontent.com` there. Granting GitHub Enterprise allows the host you specify plus its `api.<host>`. Creating the connection under Settings writes no rules on its own; they arrive with the grant, and are withdrawn when you remove it.
+1. **From connections** — granting GitHub to an agent allows `api.github.com`, `github.com`, `raw.githubusercontent.com` and `uploads.github.com` there. Granting GitHub Enterprise allows the host you specify plus its `api.<host>`. Creating the connection under Settings writes no rules on its own; they arrive with the grant, and are withdrawn when you remove it.
 2. **From approvals** — choosing **Always allow…** on an approval creates a rule
-3. **Manually** — add rules directly under **Network access** in **Configure agent**
+3. **Manually** — add rules directly under **Network access** in the agent's settings (**Agent settings** in the agent's menu)
 4. **From a starter kit** — a [starter kit](agents.md#starter-kits) can pick the agent's preset,
    including one that allows everything, and add rules of its own. Creating from the kit shows both in
    a read-only **Network access** section before you create the agent, so check it there. Afterwards
@@ -149,13 +154,14 @@ The default is always deny:
 Approvals wait in **Approvals**, the bell icon. It shows a count while
 something needs you, so check it when an agent seems stuck — it may be waiting for you. A new approval
 pops up briefly naming the agent, and clicking it opens Approvals, as does the banner on **Home** while
-any are waiting. Identical requests share one card, and **Deny all** denies every one shown.
+any are waiting. Identical requests share one card, and **Deny all** denies every one shown. **Allow
+once** on a shared card lets one of the waiting requests through; the others are refused.
 
 !!! note
     An approval you've just answered stays on screen showing what you chose, rather than vanishing as
     you click.
 
-**Activity**, in the left sidebar, lists your sessions from chats, channels and schedules. Two filters
-narrow it: one by status — **All**, **Needs attention**, **In progress**, **Unread** — and one by where
-the session came from — **Chat**, **Slack**, **Artifact page**, **Schedule**,
-**Terminal**.
+**Sessions**, in the left sidebar, lists your sessions from chats, channels and schedules. Its filter
+narrows the list by **Status** — **All**, **Needs attention**, **In progress**, **Unread** — and by
+**Type**, where the session came from — **Chat**, **Slack**, **Artifact page**,
+**Schedule**, **Terminal**.

@@ -74,7 +74,7 @@ as a new turn in the conversation, and wakes the agent if it needs to.
 - **Model provider**: any of the providers the agent that started it can use. The model the agent
   gives the sub-agent decides which one; with no model given, it runs on the first of them its harness
   can run on. To use a provider the agent doesn't have yet, for instance to compare the same task on
-  two providers, add it on the agent's **Providers** section (see [Configure](agents.md#configure)).
+  two providers, add it on the agent's **Providers** section (see [Agent settings](agents.md#agent-settings)).
   A harness that can run on none of the agent's providers is refused before anything is created.
 - **Connections**: only the ones the agent passes on, and only from connections already granted to
   it. A sub-agent never gets more than its agent has.

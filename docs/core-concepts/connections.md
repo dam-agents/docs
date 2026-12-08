@@ -148,8 +148,8 @@ Model providers aren't here — they live on the **Providers** tab (see above).
 ### Slack
 
 A **Slack Account** card in the catalogue's **Apps** tab connects your own Slack account, so the agent can
-search, read, post, and react in Slack as you. It's backed by Slack's own MCP server, so it arrives as
-a set of tools the agent calls.
+search and read Slack as you, and post and react as you where you allow it. It's backed by Slack's own
+MCP server, so it arrives as a set of tools the agent calls.
 
 !!! note "This is not how you connect a channel"
     Connecting Slack here lets an agent *act in* Slack under **your** account. Letting a Slack channel
@@ -161,11 +161,13 @@ you can see, with no binding and without inviting the DAM bot. Point one agent a
 like: the connection is granted per **agent**, so more channels needs no more setup, and a second agent
 is for separate knowledge or separate credentials rather than for separate channels.
 
-!!! warning "There's no read-only mode — 'never post' is an instruction"
-    The connection carries posting ability (writing messages, reactions, and canvases) whatever you
-    intend to use it for, and the create form has no scopes field to trim. So an agent that only watches
-    is one you've *told* to only watch, in its instructions — not one DAM restricts. If you need that
-    enforced rather than asked for, narrow the user-token scopes on your own Slack app.
+!!! note "Read only until you let it post"
+    An agent you grant a Slack Account starts **read only**: it can search and read, and every tool
+    that posts, reacts or edits is blocked. To let one agent post, open its **Tool access** for the
+    connection (see [Tool access per agent](#tool-access-per-agent)) and set **Tools that post or
+    change** to **Ask** — each post then waits for your approval, shown as the message itself with
+    **Post** and **Don't post** — or to **Allow**. It's set per agent, so another agent you grant the
+    same connection starts read only again.
 
 Unless your operator registered a Slack app for everyone, you supply an OAuth client id and secret from
 your own app. Enable the user-token scopes the tools need **before** authorizing: a scope you miss shows
@@ -176,6 +178,18 @@ up later as a Slack call that fails, not as an error when you connect.
     otherwise your own — so the workspace you sign in to has to have that app installed. On the shared
     app that's the same install a channel binding needs, and not every workspace has it: see
     [Is DAM in your Slack workspace?](../integrations/slack.md#is-dam-in-your-slack-workspace).
+
+### DAM
+
+The **DAM** card in the catalogue's **Apps** tab is DAM's own connection. An agent you give it can use
+DAM as you, through the `dam` command line, already signed in, so it can create and change your
+agents, schedules and connections. There's nothing to fill in: DAM makes the key itself, and you'll see
+it under **Settings** › **API keys**. Deleting the connection revokes that key. [Dammy](../getting-started/tour.md#meet-dammy-your-first-agent)
+starts with it.
+
+!!! warning "Whoever can steer the agent acts as you on DAM"
+    An editor of the agent, or anyone in a Slack channel it's bound to, can ask it to do
+    anything you could do in DAM. DAM reminds you of this where you add people or a chat to such an agent.
 
 ### Kubernetes / OpenShift
 
@@ -200,7 +214,7 @@ Object Storage connections, the agent's **Connections** panel shows which one it
     The agent can do anything the keys allow. To keep an agent to reading, give it keys that can only
     read.
 
-For a service without a prebuilt template, use the **Custom headers** tab → **New** to inject any header (e.g. `Authorization: Bearer …`) on requests to a host you specify. See [Calling an External Service](../guides/external.md).
+For a service without a prebuilt template, use the **Custom headers** tab → **New** to inject any header (e.g. `Authorization: Bearer …`) on requests to a host you specify, when the request carries the placeholder the connection's environment variable holds. See [Calling an External Service](../guides/external.md).
 
 ## MCP Servers
 
@@ -217,6 +231,27 @@ sign in. There's no URL to enter. Agents then read designs through Figma's own M
 For an MCP server that runs on your own machine rather than at a public URL, run it as a
 [satellite](satellites.md) instead: it connects out to DAM and then appears on this same tab.
 
+### Tool access per agent
+
+What an agent may do with an MCP connection's tools is set per agent. Each tool has one rule:
+**Allow** sends the call, **Ask** holds it for your approval in
+[Approvals](network-access.md#where-approvals-appear), and **Block** refuses it at once, with an error
+the agent can read. Approving a call answers that call only: the agent's
+[network rules](network-access.md#egress-rules) still apply to it, so a deny rule still refuses it. A new grant starts safe: tools that read are allowed and every other tool asks — on
+a Slack Account, every other tool is blocked.
+
+To change it, click **Tool access** on the connection's row in the agent's **Connections** settings, or
+beside the agent's name in the list of agents inside the connection's row under **Settings →
+Connections**. The dialog sets **Tools that read** and **Tools that post or change**, and you can open
+a group to give a single tool its own rule. A tool the server adds later follows **Tools that post or
+change**. A change for one agent never reaches another, and only you, the connection's owner, can make
+it. An MCP server you connected with no sign-in or credential has no tool access to set: every tool is
+allowed.
+
+From the CLI, `dam connection scope <connection> --agent <agent>` with `--read`, `--write` or `--tool`
+sets one agent's access, and `dam connection tools` lists each tool with its rule. `dam connection scope
+--mode` sets one mode for every agent that holds the connection, replacing their own access.
+
 !!! info "Built-in vs. connected tools"
     Every agent already has built-in tools for managing its own skills, channels, and schedules — those need no setup and are noted on each feature's page. MCP server connections are how you add *more* tools on top of those.
 
@@ -231,6 +266,9 @@ For an MCP server that runs on your own machine rather than at a public URL, run
   **Remove from this agent** revokes it there and leaves it available elsewhere. That item is about the
   grant, so it only appears where there is one — you won't find it under Settings.
 - **Delete everywhere** — **⋯** → **Delete this connection** removes it for every agent. DAM confirms first and lists the agents that will lose it.
+  On a GitHub sign-in or app installation card the item reads **Delete this GitHub sign-in** or **Delete
+  this GitHub App installation**, and it deletes every connection made from it too; the confirmation
+  lists those connections and the agents that hold each one.
 - **Per-user** — your connections are yours alone, never shared with teammates.
 - **Granted per agent** — a connection you own reaches an agent only once you grant it there. Connect once under Settings, then grant it to each agent that should use it.
 - **Two accounts of one service** — an agent can hold two connections to the same service as long as
