@@ -270,7 +270,6 @@ dam channel slack connect <agent> --channel-id <C0…>            # Bind the cha
 dam channel slack connect <agent> --channel-id <C0…> --ambient  # Bind with ambient mode on
 dam channel slack disconnect <agent>                        # Unbind (when only one channel is connected)
 dam channel slack disconnect <agent> --channel-id <C0…>     # Unbind one of several connected channels
-dam channel telegram bot                                    # This host's Telegram bot: its @username and t.me link
 ```
 
 - A conversation may hold **several** agents, and an agent may hold **several** Slack bindings at once — the pairing is what's unique, so the same agent can't join one conversation twice. `disconnect` takes `--channel-id` to say which binding to release; it is required once the agent has more than one connected, and optional when it has just one. `disconnect` is idempotent — an agent that isn't connected exits 0.

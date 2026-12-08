@@ -37,7 +37,7 @@ The real map, though, is the **left sidebar** — it's the whole platform, top t
 below it lists your **Agents** and your **Sessions**. Click an agent to see only that agent and its
 sessions; **All agents** takes you back. Pin a session from its menu to keep it under **Pinned**, above
 the rest. Each agent's **⋮** menu lets you rename it, open **Agent settings**, add editors, add
-it to Slack or Telegram, or delete it.
+it to a Slack channel, or delete it.
 
 <figure class="tour-shot" markdown>
 ![The DAM Home page: an approvals banner, compute and spend cards, and the list of agents](../assets/tour-home.png)

@@ -192,8 +192,8 @@ To import a kit for yourself from its link, or to contribute a kit to **Starter 
 
 **Agent settings** opens the agent's settings in a window over the page. It's in the agent's **⋮**
 menu on its row in the sidebar and on Home, and in the menu you get by clicking the agent's name at the
-top of its chat. The **⋮** menu also has **Rename**, **Add editors**, **Add to Slack channel**, **Add to
-Telegram chat** and **Delete** (or **Leave**, on an agent someone shared with you). In a chat, the **+**
+top of its chat. The **⋮** menu also has **Rename**, **Add editors**, **Add to Slack channel** and
+**Delete** (or **Leave**, on an agent someone shared with you). In a chat, the **+**
 beside the message box opens **Skills**, **Schedules** and **Connections** straight away. The settings
 window's left nav has these sections:
 

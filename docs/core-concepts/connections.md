@@ -188,7 +188,7 @@ it under **Settings** › **API keys**. Deleting the connection revokes that key
 starts with it.
 
 !!! warning "Whoever can steer the agent acts as you on DAM"
-    An editor of the agent, or anyone in a Slack or Telegram chat it's bound to, can ask it to do
+    An editor of the agent, or anyone in a Slack channel it's bound to, can ask it to do
     anything you could do in DAM. DAM reminds you of this where you add people or a chat to such an agent.
 
 ### Kubernetes / OpenShift
@@ -214,7 +214,7 @@ Object Storage connections, the agent's **Connections** panel shows which one it
     The agent can do anything the keys allow. To keep an agent to reading, give it keys that can only
     read.
 
-For a service without a prebuilt template, use the **Custom headers** tab → **New** to inject any header (e.g. `Authorization: Bearer …`) on requests to a host you specify. See [Calling an External Service](../guides/external.md).
+For a service without a prebuilt template, use the **Custom headers** tab → **New** to inject any header (e.g. `Authorization: Bearer …`) on requests to a host you specify, when the request carries the placeholder the connection's environment variable holds. See [Calling an External Service](../guides/external.md).
 
 ## MCP Servers
 
@@ -236,7 +236,8 @@ For an MCP server that runs on your own machine rather than at a public URL, run
 What an agent may do with an MCP connection's tools is set per agent. Each tool has one rule:
 **Allow** sends the call, **Ask** holds it for your approval in
 [Approvals](network-access.md#where-approvals-appear), and **Block** refuses it at once, with an error
-the agent can read. A new grant starts safe: tools that read are allowed and every other tool asks — on
+the agent can read. Approving a call answers that call only: the agent's
+[network rules](network-access.md#egress-rules) still apply to it, so a deny rule still refuses it. A new grant starts safe: tools that read are allowed and every other tool asks — on
 a Slack Account, every other tool is blocked.
 
 To change it, click **Tool access** on the connection's row in the agent's **Connections** settings, or
