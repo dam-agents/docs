@@ -79,9 +79,8 @@ running, and which it can resume.
 Phases are long, and the run log only writes between them, so ask the agent for status rather than
 reading the log.
 
-If the agent is connected to a [Slack channel](../integrations/slack.md) or
-[Telegram chat](../integrations/telegram.md) when it launches a campaign, it posts each design and
-findings summary to that channel or chat as a new message, as the campaign reaches it. The summaries
+If the agent is connected to a [Slack channel](../integrations/slack.md) when it launches a
+campaign, it posts each design and findings summary to that channel as a new message, as the campaign reaches it. The summaries
 don't land in the thread where you started the campaign. Delivery is best-effort: a hiccup never
 blocks the run.
 

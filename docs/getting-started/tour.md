@@ -172,12 +172,12 @@ work.
 
 #### Channels — how your team reaches it
 
-A **channel** binds the agent to a place your team already talks — **Slack** or **Telegram**. Bound to a
+A **channel** binds the agent to a place your team already talks — **Slack**. Bound to a
 Slack channel, the agent answers when mentioned; in a DM it treats every message as a prompt. Setup is a
-one-time bind (invite the bot, run **`/dam bind`** in Slack or **`/bind`** in Telegram, authenticate,
+one-time bind (invite the bot, run **`/dam bind`**, authenticate,
 pick the agent), and from then on anyone in the channel can work with it without opening DAM.
 
-→ [Slack](../integrations/slack.md) · [Telegram](../integrations/telegram.md)
+→ [Slack](../integrations/slack.md)
 
 #### Files & artifacts — what it keeps
 

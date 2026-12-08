@@ -104,7 +104,7 @@ resolved, and you're pointed at the agent's network rules to change it there.
 
 If no one responds within **30 minutes** (your operator can change this), the request is automatically denied. The agent can retry or take an alternative approach.
 
-!!! note "A turn driven from Slack or Telegram isn't held"
+!!! note "A turn driven from Slack isn't held"
     Nobody in a channel conversation can answer an approval — the members aren't the agent's owner,
     and the owner may not be around. So when the request comes from a channel turn and **no** chat,
     terminal, or SSH session is attached, it's refused straight away instead of waiting out the
@@ -157,5 +157,5 @@ any are waiting. Identical requests share one card, and **Deny all** denies ever
 
 **Sessions**, in the left sidebar, lists your sessions from chats, channels and schedules. Its filter
 narrows the list by **Status** — **All**, **Needs attention**, **In progress**, **Unread** — and by
-**Type**, where the session came from — **Chat**, **Slack**, **Telegram**, **Artifact page**,
+**Type**, where the session came from — **Chat**, **Slack**, **Artifact page**,
 **Schedule**, **Terminal**.

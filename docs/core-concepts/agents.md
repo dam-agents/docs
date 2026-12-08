@@ -207,8 +207,8 @@ window's left nav has these sections:
 - **Network access** — which external services it may reach
 - **Browser** — on an agent that drives a browser, controls to clear or restart it
 - **Environment vars** — plain-text configuration variables; keep secrets in Connections
-- **Channels** — connect the agent to Slack channels or Telegram chats (see
-  [Slack](../integrations/slack.md) and [Telegram](../integrations/telegram.md))
+- **Channels** — connect the agent to Slack channels (see
+  [Slack](../integrations/slack.md))
 - **Interactive chat** — whether the agent may use forms, buttons and fields in the web chat, so you
   can click instead of type
 - **Skills** — install or remove capabilities
@@ -236,7 +236,7 @@ and on the **General** section of its settings:
 | **Web terminal** | Opens a terminal in the browser, running the harness you pick, or **Shell** for a plain login shell |
 | **CLI and SSH** | Shows copyable `dam chat` and `dam ssh connect` commands for your own terminal |
 | **VS Code and Zed** | Shows copyable `dam ssh connect` commands for either editor — see the [VS Code/Zed (SSH) guide](../integrations/vs-code-zed-ssh.md) |
-| **Slack** / **Telegram** | Shows how to connect the agent to a channel, where a messenger is set up |
+| **Slack** | Shows how to connect the agent to a channel, where a messenger is set up |
 
 Both command dialogs link the CLI quickstart, so a first-time setup is one hop away. The **New session**
 icon on an agent's row in the sidebar opens a chat session directly. Start a terminal from the options

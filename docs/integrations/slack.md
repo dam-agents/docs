@@ -468,7 +468,7 @@ tell an owner from a stranger.
 ## Other ways to bind
 
 You can also connect a channel as you **create** an agent from a starter kit — its **Channels**
-section offers **Slack** and **Telegram**, so an agent can be reachable from
+section offers **Slack**, so an agent can be reachable from
 Slack before you've ever opened its chat. See [Create](../core-concepts/agents.md#create).
 
 Otherwise, connect a **channel** from the DAM UI or the CLI at any time. DMs and group DMs bind in-chat
