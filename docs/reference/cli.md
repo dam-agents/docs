@@ -1,6 +1,6 @@
 # CLI
 
-The `dam` CLI lets you manage agents, attach to terminal sessions, transfer files, wire up connections, and more — all from your local machine.
+The `dam` CLI lets you manage agents, chat with them, transfer files, wire up connections, and more — all from your local machine.
 
 ## Installation
 
@@ -359,23 +359,22 @@ On **`update`**, `--quiet-window` **replaces all** existing windows rather than 
 
 There's no CLI command to fire a schedule on demand. Use **Run now** in the schedule's **⋮** menu, in the chat's **+** → **Schedules** or under **Schedules** in the agent's settings.
 
-### Terminal Sessions
+### Chat Sessions
 
 ```bash
-dam chat <agent>                       # New terminal session
-dam chat <agent> --continue            # Reattach to the most recent terminal session
+dam chat <agent>                       # New chat
+dam chat <agent> --continue            # Continue your most recent chat
 dam chat <agent> --resume <session-id> # Resume a specific session
-dam chat <agent> --reset               # Kill the existing PTY and start fresh
 dam session list <agent>               # List all sessions for an agent (`dam session <agent>` works too)
 dam session show <agent> <session-id>  # A session's messages and tool calls, and whether a turn is running
 dam session show <agent> <session-id> --follow   # ...and keep printing new ones until stopped
 ```
 
-`dam chat` connects your terminal directly to the agent's interactive TUI over WebSocket. Keystrokes (including Ctrl+C) pass through to the remote harness, so to leave, close the terminal. If the connection drops, the CLI reconnects to the same session by itself; when the session ends or it can't reconnect, it prints a `dam chat <agent> --resume <id>` command. It prints that command when it attaches too, and waits a few seconds first — press Enter to connect at once, or pass `--no-pause`. Short flags: `-c` (`--continue`), `-r` (`--resume`).
+`dam chat` is a chat session from your own terminal, the same as one in the web UI: the sessions list shows it, and either side can continue it. A new chat is made on its first prompt. The reply streams in, with one line for each tool call, and a permission request is asked at the prompt. A form the agent draws for the web chat shows as one line that points you there. Ctrl+C stops a running turn, and Ctrl+C at an empty prompt or Ctrl+D leaves without stopping anything. If the connection drops, the CLI reconnects to the same session, shows what the agent did in between, and sends again a prompt the agent never received. `--harness <name>`, `--model <provider>/<model id>` and `--setting id=value` (repeatable) choose what a new chat runs on; a continued or resumed chat keeps its own. Short flags: `-c` (`--continue`), `-r` (`--resume`). See [Chat via CLI](../core-concepts/sessions.md#chat-via-cli).
 
 ### Headless runs
 
-Where `dam chat` gives you an interactive terminal, `dam run` gives you one prompt and one answer on
+Where `dam chat` gives you an interactive chat, `dam run` gives you one prompt and one answer on
 stdout — the shape you want in a script or a pipeline.
 
 ```bash
@@ -425,20 +424,6 @@ result soon after, not as durable history.
     orphan window applies — the request expires, that one tool call fails, and the turn carries on.
     See [Sessions](../core-concepts/sessions.md#status-indicators). If a run needs approvals, stay
     attached, or pre-approve what it will reach.
-
-### SSH access
-
-```bash
-dam ssh connect <agent>                # Open an SSH session to an agent
-dam ssh connect <agent> -x code        # Launch VS Code Remote-SSH against the agent
-dam ssh connect <agent> -x zed         # Launch Zed against the agent
-dam ssh connect <agent> -- -L 8080:localhost:8080 -N   # Pass extra arguments to ssh (ssh mode only)
-dam ssh configure <agent>              # Write SSH host config for an agent (no launch)
-dam ssh configure -a, --all            # Reconcile the active host's agents (prunes every other entry)
-dam ssh configure --clear              # Remove all dam-managed SSH host config
-```
-
-`-x, --exec <bin[:mode]>` selects the client to launch: an executable name or path, optionally suffixed with `:ssh`, `:code`, or `:zed` to force how it's invoked. `dam ssh configure` writes the same host config without launching a client, and takes exactly one of an agent, `--all`, or `--clear`. Because there is a single managed config for all hosts, `--all` prunes entries for agents on your other servers too — see the [SSH guide](../integrations/vs-code-zed-ssh.md#wiring-up-other-tools-scp-sftp-tunnels).
 
 ### File Operations
 
