@@ -48,8 +48,7 @@ it afterwards. Then click **Use this starter kit**.
 
 Like any agent, this one rests after a while with nothing to do and wakes when you next use it, but it
 launches every campaign as work that holds it awake until the campaign ends. A campaign started in the
-background therefore runs to completion on its own — you don't have to keep a session, terminal or SSH
-connection open.
+background therefore runs to completion on its own — you don't have to keep a session open.
 
 ## Your first campaign
 
@@ -117,6 +116,3 @@ thing protecting it.
   above.
 - **A running system instead of a repository**, such as a deployed service or a cluster. Say so in your
   brief, and make sure the agent's network rules let it reach that target.
-
-For a hands-on shell alongside the agent — inspecting a clone, running the target by hand — connect over
-[SSH or VS Code](../integrations/vs-code-zed-ssh.md); `nous` is on the path there.

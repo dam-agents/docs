@@ -115,12 +115,10 @@ it works*. Nothing to set up here — the goal is to understand what each featur
 
 #### Sessions — how you work with it
 
-A **session** is one working thread with the agent, and there are two kinds. A **chat session** is the
-conversation in the web UI — you send a message, it works, you reply; the thread survives restarts and
-hibernation, so you can close the tab and resume days later. A **terminal session** — **Web
-terminal**, offered under the message box on a session you haven't sent anything in yet — drops you
-into the agent's full interactive TUI against the same workspace, when you'd rather drive a real shell.
-Run several at once and resume any from the sidebar.
+A **session** is one working thread with the agent: you send a message, it works, you reply. The
+thread survives restarts and hibernation, so you can close the tab and resume days later, and
+`dam chat` continues the same session from your own terminal. Run several at once and resume any
+from the sidebar.
 
 → [Sessions](../core-concepts/sessions.md)
 
