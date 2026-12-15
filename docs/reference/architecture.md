@@ -100,7 +100,7 @@ From the CLI the same choices are `dam approval approve` / `deny` — note that 
 
 ## Agents in a Channel
 
-Binding a conversation to an agent is what authorizes it. There is one access model, and it is the same on both messengers:
+Binding a conversation to an agent is what authorizes it. There is one access model:
 
 1. The binding itself is the authorization — anyone the messenger admits to the conversation drives the agent, with no login and no allow-list
 2. Every turn runs on the agent under the **agent's own** credentials
