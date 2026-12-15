@@ -102,12 +102,6 @@ dam agent create my-agent --provider "My provider" --harness claude-code --wait
 An unknown, ambiguous or non-provider `--provider` fails **before** any agent is created, so a
 wrong flag costs you nothing but the error.
 
-Or run the interactive setup, which walks you through the name, template selection, and credentials:
-
-```bash
-dam agent create-interactive
-```
-
 ### Step 4: Start Working
 
 Chat with the agent from your terminal:
@@ -116,7 +110,7 @@ Chat with the agent from your terminal:
 dam chat my-agent
 ```
 
-Type a prompt and press Enter: the reply streams in, with one line for each tool call. When the agent asks to run a tool, answer at the prompt. Ctrl+C stops a running turn, and Ctrl+D leaves. The chat is a regular session, so it shows in the web UI too, and either side can continue it.
+Type a prompt and press Enter: the reply streams in, with one line for each tool call. When the agent asks to run a tool, answer at the prompt. Ctrl+C stops a running turn, and Ctrl+D or `/exit` leaves. The chat is a regular session, so it shows in the web UI too, and either side can continue it.
 
 To pick up your most recent chat later:
 
