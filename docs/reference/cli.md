@@ -399,6 +399,8 @@ dam run cancel <agent> <session-id>               # Cancel a run in flight
 - `--timeout <seconds>` bounds only *your* wait, not the run. Defaults to an hour. On expiry the CLI
   says so and names the `dam run get` command to pick the result up later — **the turn keeps going on
   the agent**.
+- `dam run` can't attach a file. Upload it first with `dam import` or `dam file put`, then name its path
+  in the prompt — see [File Operations](#file-operations).
 - `--session <id>` continues a session rather than starting one, so a script can hold a thread across
   several runs.
 - `--harness <name>`, `--model <provider>/<model id>` and `--setting id=value` (repeatable) pick what a
@@ -455,6 +457,21 @@ dam file put <agent> <local> <remote>  # Upload a single file to the agent
 **File list** shows a directory's immediate children; the path defaults to the workspace root. Files and directories are both listed, with a trailing `/` marking a directory. Pass `-R, --recursive` to walk the whole subtree instead — paths come back workspace-relative and sorted, with empty directories included. `--json` emits each entry as `{ path, type }`, the same either way.
 
 **File get/put** operate on single files. `file get` writes to `basename(remote-path)` in the current directory by default; use `-o, --output <path>` to choose the local path, `--stdout` to stream to stdout instead of writing a file, and `--overwrite` to clobber an existing local file. If `-o` names an existing **directory**, the file lands inside it under its remote basename, and `--overwrite` is ignored with `--stdout`. `file put` takes `--overwrite` to clobber an existing remote file.
+
+**There's no delete or move.** `dam file` can't delete, move or rename a file. Do that in the [File Manager](../core-concepts/file-manager.md#key-notes), or ask the agent. In a script, put the cleanup in the same prompt as the work, so it stays one run:
+
+```bash
+dam import <agent> report.pdf -y
+dam run <agent> -p "Extract the text from /home/agent/work/report.pdf, then delete the file"
+```
+
+The agent deletes the file with its own tools, so a run that stops early can leave it behind. To sweep up leftovers, give a [schedule](../core-concepts/schedules.md) a cleanup task and a [Precheck](../core-concepts/schedules.md#prechecks) that lets it run only when there's something to delete:
+
+```sh
+find /home/agent/work -name '*.pdf' -mmin +1440 | grep .
+```
+
+It lists the PDFs older than a day, and the list is added to the prompt. When there are none it exits `1`, and the fire is skipped with no model call.
 
 ### Artifacts
 
