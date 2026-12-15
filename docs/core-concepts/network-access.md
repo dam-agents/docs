@@ -46,6 +46,10 @@ hosts the rule should cover instead.
     Two cases don't restart it: a **second** narrowed rule on a host already being inspected, and a
     rule that came from a **connection** however narrow it is. Removing the last narrowed rule for a host reverses the promotion — which also restarts it.
 
+Revoking a **deny** rule asks first, because the agent can then reach that host wherever another rule
+or your approval allows it: **Revoke a deny rule?**, confirmed with **Revoke rule**. Revoking an allow
+rule asks only when it restarts the gateway.
+
 ### How Rules Are Created
 
 1. **From connections** — granting GitHub to an agent allows `api.github.com`, `github.com`, `raw.githubusercontent.com` and `uploads.github.com` there. Granting GitHub Enterprise allows the host you specify plus its `api.<host>`. Creating the connection under Settings writes no rules on its own; they arrive with the grant, and are withdrawn when you remove it.
@@ -75,7 +79,7 @@ from a connection or a starter kit, are left alone.
 When an agent tries to reach a service not in its allowlist:
 
 1. The request is **held** (paused, not rejected)
-2. The approval appears in **Approvals** — see [Where approvals appear](#where-approvals-appear)
+2. The approval appears in **Notifications** — see [Where approvals appear](#where-approvals-appear)
 3. You choose a verdict:
 
 | Verdict | Effect |
@@ -115,12 +119,12 @@ If no one responds within **30 minutes** (your operator can change this), the re
     attached, it's refused straight away instead of waiting out the
     window. The agent is told to name the host and point at you rather than retry into the same wall.
 
-    The request is still recorded, so it appears in Approvals as usual and allowing it there
+    The request is still recorded, so it appears in Notifications as usual and allowing it there
     permanently writes the rule the agent picks up on its next attempt. If you *do* have a session
     open on that agent, a channel turn holds and resolves normally.
 
 !!! tip "If a prompt timed out"
-    A prompt that timed out leaves Approvals, because the request has already failed. To let the
+    A prompt that timed out leaves Notifications, because the request has already failed. To let the
     agent through next time, **Create rule** under the agent's **Network access**, or find the prompt
     with `dam approval list --status expired` and run a bare `dam approval approve <id>`. That still
     writes the rule, and the agent succeeds on its next attempt.
@@ -138,10 +142,24 @@ The default is always deny:
 !!! info "Some hosts never prompt"
     A small set of platform-provided upstreams — the object store behind the artifact library, for
     instance — is allowed ahead of your rules, so those requests never raise an approval and never
-    appear in Approvals. You don't need a rule for them, and you can't deny them with one. The same goes for the
+    appear in Notifications. You don't need a rule for them, and you can't deny them with one. The same goes for the
     hosts your agent's model-provider connection needs: they're let through even over a deny rule,
     so a rule can't cut an agent off from its own model. Everything else your agent reaches goes
     through the rules and approvals above.
+
+## Web search
+
+**Web search control**, below the rules in the agent's **Network access**, has each web search the
+agent makes wait for your approval before it runs, in the chat and on **Home**. Turning it on or off
+restarts the agent's network gateway, so DAM asks first. A search that a model provider runs inside
+its own reply can't wait for an approval, so it's refused while the control is on: a Codex agent
+starts with its built-in web search off.
+
+Once the control is on, **When the agent searches** sets one rule for every search: **Ask each
+time**, **Always allow** or **Always deny**. With **Ask each time**, a scheduled run and a channel
+turn nobody attends refuse the search instead. With **Always allow**, a query that looks like it
+holds personal data or a secret still asks you. On a waiting search, **Always allow web search** and
+**Always deny web search** under the **⋮** set the same rule.
 
 ## Where approvals appear
 
@@ -151,10 +169,11 @@ The default is always deny:
 </figure>
 
 
-Approvals wait in **Approvals**, the bell icon. It shows a count while
+Approvals wait in **Notifications**, the bell icon. It shows a count while
 something needs you, so check it when an agent seems stuck — it may be waiting for you. A new approval
-pops up briefly naming the agent, and clicking it opens Approvals, as does the banner on **Home** while
-any are waiting. Identical requests share one card, and **Deny all** denies every one shown. **Allow
+pops up briefly naming the agent, and clicking it opens Notifications, as does the banner on **Home** while
+any are waiting. Identical requests share one card, and **Deny &lt;n&gt; requests** at the top denies
+every one shown, once you confirm. **Allow
 once** on a shared card lets one of the waiting requests through; the others are refused.
 
 !!! note
@@ -162,6 +181,6 @@ once** on a shared card lets one of the waiting requests through; the others are
     you click.
 
 **Sessions**, in the left sidebar, lists your sessions from chats, channels and schedules. Its filter
-narrows the list by **Status** — **All**, **Needs attention**, **In progress**, **Unread** — and by
-**Type**, where the session came from — **Chat**, **Slack**, **Artifact page**,
-**Schedule**.
+narrows the list by **Status** — **All**, **In progress**, **Unread** — and by
+**Type**, where the session came from — **Chat**, **Slack**, **Schedule**. A session from an
+artifact page counts as **Chat**.
