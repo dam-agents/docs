@@ -43,7 +43,7 @@ Schedules let you define automated tasks that fire on a timer:
 4. Click **Create**
 
 !!! tip "Your agent can manage schedules itself"
-    The agent has built-in tools to manage its own schedules — `list_schedules`, `create_schedule`, `toggle_schedule`, and `delete_schedule`, plus `schedule_once` for a task that runs one time. These create **persistent** schedules that run on the platform, survive restarts, and show up in this panel — distinct from any in-session timers a harness sets for itself, which vanish when the session ends.
+    The agent manages its own schedules with the `dam schedule` commands of the [CLI](../reference/cli.md) — to list, create, change, switch off and on, and delete them, and `dam schedule create --once` for a task that runs one time. These create **persistent** schedules that run on the platform, survive restarts, and show up in this panel — distinct from any in-session timers a harness sets for itself, which vanish when the session ends.
 
 !!! note "Cron schedules and agent-made schedules"
     Schedules you create in the panel always carry a timezone. Schedules defined with a raw cron
@@ -57,7 +57,7 @@ Schedules let you define automated tasks that fire on a timer:
     chat** button. You can still pause, delete, or [run](#running-one-now) it from the panel, and reset
     the session on a continuous one.
 
-    A task your agent made with `schedule_once` can't be edited in the panel either: **Edit schedule**
+    A one-time task your agent made can't be edited in the panel either: **Edit schedule**
     says *"This schedule runs once"*. To change it, delete it and ask the agent in chat for a new one.
 
 ## Session Modes
@@ -121,8 +121,8 @@ wake — but a fire the Precheck declines doesn't hold the agent awake afterward
 won't stop it hibernating. And the Precheck is a plain shell command in the agent's sandbox: it can't do
 anything the agent couldn't already do itself.
 
-Prechecks are also available from the CLI (`--precheck`, and `--precheck-none` to remove one) and to the
-agent's own schedule tools, so an agent can gate its own schedules. A [starter
+Prechecks are also available from the CLI (`--precheck`, and `--precheck-none` to remove one), which the
+agent uses too, so an agent can gate its own schedules. A [starter
 kit](agents.md#starter-kits) may declare a Precheck on a schedule it registers; you can keep, replace or
 drop it as you create the agent.
 

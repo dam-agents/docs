@@ -85,6 +85,7 @@ Each agent runs one **harness** — the AI software inside the agent:
 | Codex | OpenAI Codex coding agent |
 | Pi | Pi coding agent with multi-LLM support |
 | Bob | Bob shell agent (Anthropic, Mistral, Granite) |
+| Copilot | GitHub Copilot CLI coding agent |
 
 ## Knowledge bases and frameworks
 
@@ -120,8 +121,9 @@ its own: [Run Nous campaigns](../guides/run-nous.md).
 
 There are two ways to start, from **Home** or from the **+** beside **Agents** in the left sidebar:
 
-- **Create agent** on Home, or **Blank agent** under the sidebar **+**: the agent is created straight
-  away, on **Trusted defaults** network access, and you land in its chat. Pick its harness and model in
+- **Create agent** on Home, or **General agent** under the sidebar **+**: the agent is created straight
+  away, on **Trusted defaults** network access, and you land in its chat. It's named `general-agent`
+  (then `general-agent-2`, and so on); rename it whenever you like. Pick its harness and model in
   the picker under the message box. Add connections, channels and everything else afterwards, from
   **Agent settings** (see [Agent settings](#agent-settings)). If you haven't connected a model provider yet, the
   chat asks you to **Connect an LLM provider** first.
@@ -132,10 +134,12 @@ There are two ways to start, from **Home** or from the **+** beside **Agents** i
 
 A **starter kit** is a ready-made agent configuration: a harness, skills, schedules, connections and
 channels bundled together, sometimes with a repository of its own. **Starter kits** in the sidebar
-lists what your install offers, grouped as **Software**, **Knowledge**, **Productivity** and
-**Research**, and searchable. Each kit says who publishes it: **By DAM** with a check mark for the DAM
-team's kits, or **By &lt;name&gt;** for a kit a user contributed. To start with no kit, pick **The
-Generalist**, which needs no setup.
+lists what your install offers, and the **Browse starter kits** dialog shows the same list. The
+**DAM team** tab holds the DAM team's kits and the **Community** tab the kits users contributed; a
+community kit's card names its author. In each tab, kits are grouped as **Software**, **Knowledge**,
+**Productivity**, **Research** and **Other**, and the list is searchable. A card shows only the
+connections you must set up. Above the tabs, a **Featured kits** banner may suggest a kit to start
+with. To start with no kit, create a general agent instead (see [Create](#create)).
 
 Open a kit to see exactly what it brings before you commit. Its window shows the harness and model it
 runs on, the **Repository** it seeds your workspace from, and its skills. You don't pick a provider: the
@@ -152,8 +156,8 @@ rules are marked *from the starter kit*.
 
 A kit usually opens a **first session** as soon as the agent exists, where the agent asks you for the
 handful of things only you can supply and does the rest itself. While that's unfinished the agent
-carries an **Onboarding** badge — **Onboarding 2/5** once it knows how many steps there are — and a bar
-above the message box tracks the same list. **Any schedules the kit registered are held until the agent
+carries an **Onboarding** badge — **Onboarding 2/5** once it knows how many steps there are. Hover the
+badge to see the list. **Any schedules the kit registered are held until the agent
 marks onboarding complete**, so nothing fires against a half-configured agent.
 
 Afterwards it's an ordinary agent, listed on **Home** with the rest, carrying a badge naming the kit it
@@ -175,8 +179,7 @@ kit's setup, schedules and onboarding, and keeps its history, files and connecti
 
 !!! note "Which kits you see is up to your operator"
     The catalogue is configured per install and can move without a platform release, so treat the list
-    on your own **Starter kits** page as the authority. **The Generalist** is always there, even when
-    an install lists no other kits.
+    on your own **Starter kits** page as the authority.
 
 To import a kit for yourself from its link, or to contribute a kit to **Starter kits** for everyone, see
 [Create your own starter kit](../guides/create-starter-kit.md#share-it).
@@ -191,13 +194,13 @@ To import a kit for yourself from its link, or to contribute a kit to **Starter 
 
 **Agent settings** opens the agent's settings in a window over the page. It's in the agent's **⋮**
 menu on its row in the sidebar and on Home, and in the menu you get by clicking the agent's name at the
-top of its chat. The **⋮** menu also has **Rename**, **Add editors**, **Add to Slack channel** and
-**Delete** (or **Leave**, on an agent someone shared with you). In a chat, the **+**
+top of its chat. The **⋮** menu also has **Rename**, **Add editors**, **Add to Slack channel**,
+**Disable** and **Delete** (or **Leave**, on an agent someone shared with you). In a chat, the **+**
 beside the message box opens **Skills**, **Schedules** and **Connections** straight away. The settings
 window's left nav has these sections:
 
 - **General** — the agent's description; the ways in (see [below](#ways-in)); its **Model settings**
-  where the harness has them; and **Manage**, with **Restart** and **Delete**.
+  where the harness has them; and **Manage**, with **Restart**, **Disable** and **Delete**.
 - **People** — the people who can use and change this agent with you. You stay its owner.
 - **Providers** — which of your connected model providers the agent can use, and its **Default
   model**, **Model for channels** and **Model for schedules** (see
@@ -234,8 +237,8 @@ The other ways in sit **under the message box on a new session**, where a sessio
 | **CLI** | Shows a copyable `dam chat` command, to chat with the agent from your own terminal |
 | **Slack** | Shows how to connect the agent to a channel, where a messenger is set up |
 
-The CLI dialog links the CLI quickstart, so a first-time setup is one hop away. The **New session**
-icon on an agent's row in the sidebar opens a chat session directly.
+The CLI dialog links the CLI quickstart, so a first-time setup is one hop away. A click on an agent's
+row in the sidebar starts a new session with it.
 
 ### Restart
 
@@ -270,6 +273,14 @@ carries a **Missing config** warning badge on its row and in its chat header, an
 conversation says which kinds it's running without. Where an image update exists, **Update** is offered
 right there; where none is yet, it tells you that instead, so the warning is never something you can act
 on and fail.
+
+### Disable
+
+**Disable**, in the agent's **⋮** menu or under **Manage** in the **General** section of its settings,
+stops the agent until you enable it again. It won't reply or run schedules. Its sessions, files and
+settings are kept, and nothing is deleted. Your disabled agent moves to **Disabled** on Home. An agent
+someone shared with you stays under **Shared with me** in the sidebar. **Enable**, in the same places,
+brings it back as it was. From the CLI, use `dam agent disable <agent>` and `dam agent enable <agent>`.
 
 ### Delete
 
