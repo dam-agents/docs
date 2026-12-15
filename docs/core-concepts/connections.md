@@ -220,7 +220,8 @@ For a service without a prebuilt template, use the **Custom headers** tab → **
 
 Connect an external MCP server to give your agent **additional tools** beyond the built-in ones. Once a server is connected and granted to an agent, its tools are exposed to the agent automatically — no per-session setup.
 
-Under **Connections → MCP servers**, click **New**, then give the server a name and its URL (e.g.
+In the **Connection catalog** (**Settings → Connections → Add connection**), open the **MCP servers** tab
+and click **New**, then give the server a name and its URL (e.g.
 `https://mcp.acme.internal/sse`). DAM checks the URL and works out whether it needs OAuth — if it
 does, the button becomes **Create + Authorize** and walks you through the server's sign-in. An
 **Advanced configuration** section lets you pin your own OAuth client or a header credential instead.

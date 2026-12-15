@@ -19,7 +19,7 @@ Each agent is independent. You can run several at once, each with a different ha
 |-------|-----------------|
 | **Starting** | The agent is starting up, either new or because something needs it. |
 | **Preparing workspace** | A one-time workspace setup step is still running. The agent is already up, but you can't use it until that finishes. |
-| **Running** | The agent is up. In the agents list and in the agent's settings this shows as **Working** (a turn in flight) or **Idle** (up, with nothing running). |
+| **Running** | The agent is up. In the agents list this shows as **Working** (a turn in flight) or **Idle** (up, with nothing running). |
 | **Idle** | Also what an agent shows once it has shut down after a quiet spell. Its workspace and configuration are kept, and it starts again the moment anything needs it. |
 | **Waiting for memory** | There isn't room to start it yet. It starts once room frees up. See [Compute budget](#compute-budget-and-resources). |
 | **Error** | The agent failed to start or hit a fatal issue. A start that was refused, for example because storage is full, reads **Can't start**. |

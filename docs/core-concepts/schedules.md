@@ -52,10 +52,13 @@ Schedules let you define automated tasks that fire on a timer:
     expression (UTC)**, and offers **Convert to the new format**, which shows the next runs before and
     after so you can check the timing.
 
-    **Any schedule your agent created for itself** can't be *edited* in the panel. **Edit schedule**
+    **Any repeating schedule your agent created for itself** can't be *edited* in the panel. **Edit schedule**
     says *"This schedule is managed by the agent"* — changes belong in chat — and offers an **Open
     chat** button. You can still pause, delete, or [run](#running-one-now) it from the panel, and reset
     the session on a continuous one.
+
+    A task your agent made with `schedule_once` can't be edited in the panel either: **Edit schedule**
+    says *"This schedule runs once"*. To change it, delete it and ask the agent in chat for a new one.
 
 ## Session Modes
 
