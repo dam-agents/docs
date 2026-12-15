@@ -126,12 +126,11 @@ works. Those are collected under **From platform features**, with the descriptio
 platform ships these so a feature works. They are managed for you — you cannot edit or delete them
 here.*
 
-Each row carries a badge naming the feature it belongs to — such as **Schedules**,
-[**Sub-agents**](sub-agents.md), **Model providers**, **GitHub accounts**, or **Object Storage** — so
-it's clear why a skill you didn't ask for is present. Where the feature has a section of its own in the
-left nav, the badge is a shortcut to it: **Schedules** opens the agent's schedules, and **Model
-providers**, **GitHub accounts** and **Object Storage** open its connections. **Sub-agents** is a label
-only.
+Each row carries a badge naming the feature it belongs to — such as **Schedules**, **Model
+providers**, **GitHub accounts**, or **Object Storage** — so it's clear why a skill you didn't ask for
+is present. Where the feature has a section of its own in the left nav, the badge is a shortcut to it:
+**Schedules** opens the agent's schedules, and **Model providers**, **GitHub accounts** and **Object
+Storage** open its connections.
 
 They behave like anything else that came with the image — read-only, no publishing, no delete — and the
 same **Modified** badge appears if the files on disk drift from what shipped. The practical point is
@@ -242,6 +241,7 @@ the path, and the commit it looked at. Skills are found **one level below** the 
 that is itself a skill's folder counts as that skill, so you can point at a single skill too.
 
 !!! tip "Your agent can manage skills itself"
-    Beyond the panel, the agent has built-in tools to discover and install skills mid-task — list
+    Beyond the panel, the agent can discover and install skills mid-task with `dam skill` — list
     sources, list a source's skills, install, uninstall, and publish a skill it authored as a pull
-    request. These are always available; nothing to configure.
+    request. This is on by default: it's the **Install, remove and publish its skills** switch in the
+    agent's **Platform access** (on its **Connections** page, **Change** on the DAM connection).
