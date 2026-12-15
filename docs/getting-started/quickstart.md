@@ -21,8 +21,7 @@ Navigate to [ibm.biz/dam-agents](https://ibm.biz/dam-agents){:target="_blank"} a
 Go to **Home** and click **Create agent**. Your agent is created straight away, and you land in its chat.
 
 1. **Provider** — on the IBM hosted deployment there's nothing to connect: an agent with no provider of
-   its own runs on CurveBender, IBM-hosted open-source models, and a notice above the message box says
-   so. Self-hosting without a shared provider? The chat asks you to **Connect an LLM provider** first.
+   its own runs on CurveBender, IBM-hosted open-source models. Self-hosting without a shared provider? The chat asks you to **Connect an LLM provider** first.
 2. **Harness and model** — the picker under the message box shows what this chat runs on. To follow
    along with Claude Code, open it and pick **Claude** and a model.
 3. **Connections** *(optional)* — to work against your repos, click the agent's name at the top of the chat, open **Agent settings**, and add

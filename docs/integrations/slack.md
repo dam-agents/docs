@@ -19,7 +19,9 @@ Connecting a Slack conversation to an agent lets you:
     as many channels as you point it at: the connection is granted per **agent**, not per channel, so
     reach for several agents when you want separate knowledge or separate credentials, not when you want
     more channels. An agent you give it to starts **read only**: it can post or react as you only
-    where you allow that under the connection's **Tool access**.
+    where you allow that under the connection's **Tool access**. A tool you set to **Ask** waits for you
+    on a card that names what it will do, such as a post and where it goes; answer it with
+    **Allow once** or **Deny**.
 
     Binding is the other thing entirely: a channel that *talks to* the agent. You can have either
     without the other, or both.
@@ -87,7 +89,9 @@ A conversation does nothing until it's **bound** to an agent. The quickest path 
 1. Invite the **DAM** bot to the channel.
 2. Send **`/dam bind`**.
 3. Follow the link to authenticate, then pick one of **your own** agents from the picker.
-4. You're done — `@mention` the agent and it answers in a thread.
+4. In a channel, choose how the agent works there: **Anyone can chat with it**, or **It only posts here**
+   (see [post-only channels](#post-only-channels)).
+5. You're done — `@mention` the agent and it answers in a thread.
 
 When an agent joins a channel, the channel gets a notice naming who connected it and the exact mention
 that reaches it: the bot alone where it's the [default agent](#several-agents-in-one-conversation), or
@@ -106,14 +110,14 @@ private channel and invite the bot there.
 | Command | What it does |
 |---------|--------------|
 | `/dam bind` | Connect one of your agents to this conversation |
-| `/dam who` | List the agents connected here: who owns each, what it's for, what it reads, and how to reach it — only you see it |
+| `/dam who` | List the agents connected here, the default first: who owns each, what it's for, what it reads, and how to reach it — only you see it |
 | `/dam unbind [agent]` | Release a binding — allowed for whoever bound it, or the agent's owner |
 | `/dam default [agent]` | Make an agent the one that unnamed mentions reach — the agent's owner only |
 | `/dam ambient [agent] on\|off` | Turn ambient mode on or off for one agent |
 | `/dam ambient [agent]` | Report whether ambient mode is currently on |
 | `/dam history [agent] on\|off` | Let one agent read this conversation's older messages and threads, or stop it |
 | `/dam history [agent]` | Report whether channel history is on |
-| `/dam whisper [agent] "message"` | Ask an agent something privately — only you see its answer |
+| `/dam whisper [agent] "message"` | Ask an agent something privately, in a thread of your DM with the bot |
 | `/dam whisper [agent]` | Open a private conversation with an agent in your DM with the bot |
 | `/dam whisper [agent] on\|off` | Turn whispers to one of your agents on or off — the agent's owner only |
 | `/dam ignore [message link]` | Stop the agents here from answering one app's or webhook's posts; on its own, list the apps ignored |
@@ -148,7 +152,8 @@ message, and you get a private tip naming the `/dam` form.
 
     Conversations never bleed into each other: threads and sessions belong to the conversation they
     happened in, so a reply can't surface in another one. `/dam unbind` releases only the
-    conversation you run it in, leaving the agent's other bindings alone.
+    conversation you run it in, leaving the agent's other bindings alone. The agent's threads there
+    stop reaching it too: a reply in one of them no longer starts a turn.
 
     A binding is fixed to its conversation — nothing moves one. To reach the same agent from
     somewhere else, bind that conversation too (and unbind this one if you no longer want it).
@@ -175,9 +180,10 @@ again in the same session. In an ambient conversation, an edit gives the agents 
 chance to chime in, and adding a tag of the bot by editing counts as a mention. Replies land in a thread, unless the agent
 chooses Slack's *also send to channel*, which surfaces the post in both places.
 
-Mentioning or DMing an **unbound** conversation gets you a private, sender-only note — in a DM or
-group DM it points you at `/dam bind`; in a channel it just says no agent is connected. A plain,
-un-addressed channel message gets no notice at all.
+Mentioning or DMing an **unbound** conversation gets you a private, sender-only note. In a 1:1 DM with
+the bot it offers **Get started**: sign in to DAM, confirm with **Connect**, and your assistant joins
+the DM, says hello and answers what you wrote. In a channel or group DM, the note's **Connect an agent** button
+works like `/dam bind`. A plain, un-addressed channel message gets no notice at all.
 
 ## Several agents in one conversation
 
@@ -221,9 +227,13 @@ again, and attachments don't travel with it — the receiving agent gets the tex
 Anyone in a connected conversation can reach one of its agents privately with `/dam whisper` — no
 linked account needed.
 
-- **`/dam whisper "message"`** sends one message. The answer appears right there, visible only to you.
-- **`/dam whisper`** on its own opens a thread in your DM with the bot. Reply in that thread to keep
-  talking to the agent; nobody in the original conversation sees it.
+- **`/dam whisper`** opens a thread in your DM with the bot. Reply in that thread to keep talking to the
+  agent; nobody in the original conversation sees it.
+- **`/dam whisper "message"`** does the same, and posts your message in the thread as the first
+  question, so the agent answers it there at once.
+
+Either way, only you get a note in the original conversation — *Whisper with `<agent>` opened in your
+DMs* — with an **Open** button that takes you to the thread.
 
 With no name, the whisper goes to the conversation's [default agent](#several-agents-in-one-conversation);
 put the agent's name first to pick another (`/dam whisper Ops "is staging up?"`). The message has to be
@@ -383,7 +393,7 @@ it, as the conversation being answered. The
   since nobody summoned it. Where Slack offers a **Stop** button on that status, pressing it ends the
   turn — allowed for whoever asked or the agent's owner; anyone else is told they can't.
 - **The first message wakes a sleeping agent.** If it's hibernated, expect a delay of up to a
-  minute or two. The initial heads-up is private to whoever sent the message. Where the agent is slower
+  minute or two. No notice is posted while it wakes: the working status is the only sign. Where the agent is slower
   than that, the turn **keeps waiting** rather than giving up, and the thread says so —
   *the agent is still starting; it'll answer as soon as it's up* — for everyone to see. It does give up
   eventually. A **stopped** agent is different, and so is one whose image won't pull or whose owner is
@@ -408,7 +418,7 @@ it, as the conversation being answered. The
 - **A blocked network request won't stall the turn.** Nobody in the channel can answer an approval, so
   with no chat of your own open on the agent, the request is refused
   straight away — and instead of going quiet, the agent tells you which host it needed. It's still
-  recorded in [Approvals](../core-concepts/network-access.md#where-approvals-appear); allowing it there writes the
+  recorded in [Notifications](../core-concepts/network-access.md#where-approvals-appear), behind the bell; allowing it there writes the
   rule the agent picks up on its next attempt. With a session of your own open, the request holds and
   resolves as usual.
 - **Nobody is there to answer a permission prompt, either.** If the agent's harness is set to ask
@@ -426,8 +436,12 @@ it, as the conversation being answered. The
 
     - It starts posts and threads only in the conversations it's **connected to**, and only those
       are in its list of chats. A channel you or the DAM bot happen to be in isn't enough: the people
-      there never connected the agent, so any other channel or group DM is refused. To have it post
-      somewhere new, bind that conversation to it.
+      there never connected the agent. To have it post somewhere new, bind that conversation to it —
+      as [post-only](#post-only-channels) where it should only announce.
+    - A post of plain text into any other channel waits for its owner's approval in
+      **Notifications**, behind the bell. **Allow once** posts that one message, with a line saying its
+      owner approved it; **Deny** drops it. Its next post there asks again. A post with a file or a
+      card is refused there instead.
     - A DM has its own limit: the agent can message only its owner, the person in a 1:1 DM it's
       connected to, or a member of a channel it's connected to. Anyone else is refused. Messaging
       its owner is checked through your linked Slack account, so run `/dam login` once (or bind a
@@ -444,6 +458,17 @@ it, as the conversation being answered. The
     back the report or chart it just made rather than describing it. The file goes up after the reply
     has already posted, so if the upload fails the answer is still in the thread and the agent is told
     the attachment didn't make it.
+
+## Post-only channels
+
+A channel bound as **post-only** is one the agent only announces in. It can post there and edit its
+posts, and nothing else: it reads nothing in the channel, and nobody there can talk to it. A mention
+that names it gets a private note saying so, and goes to the channel's default agent instead, if
+there is one.
+A post-only agent is never the default, and `/dam who` lists it apart from the others.
+
+Pick **It only posts here** when you `/dam bind` a channel, or turn on **Post only** for the channel in
+the agent's **Channels** settings. A post-only channel has no ambient mode and no channel history.
 
 ## The agent's public page
 
@@ -464,6 +489,18 @@ tell an owner from a stranger.
     Because naming follows the agent's current channels, releasing the last one turns every
     signature link the agent ever posted — going back through the channel's history — into the
     generic page. The links keep working; they just stop naming the agent.
+
+## The app's Home tab
+
+Open the **DAM** app in Slack, and its **Home** tab is a page of your own. Before you've signed in, it
+offers **Get started**, the same sign-in a DM with the bot offers. Once you have, it lists your agents,
+each linked to its page in DAM, with links to **Settings** and **Connections** in the web app.
+
+While an agent answers your DM with the bot, the tab also offers **Disconnect**. Once you confirm, your
+agents stop answering that DM and your Slack account is unlinked in that workspace; agents in channels
+keep working. Press **Get started** in the DM to connect again.
+
+Self-hosting? The tab shows only where your Slack app has its Home tab turned on.
 
 ## Other ways to bind
 
@@ -490,8 +527,8 @@ From the **UI**, open the agent's **Agent settings** (click its name at the top 
 and a **Default** badge where this agent is the one unnamed mentions reach — and **Add Slack channel**
 opens a picker of the channels you and the bot are both in, where you can search by name or paste a
 channel ID. In the same window, **Runs on** picks the harness and model the channels' turns run on,
-and the **Ambient mode** and **Channel history** switches set those two modes.
-A connected channel's **⋯** menu offers **Edit** (to flip ambient or channel history) and
+and the **Post only**, **Ambient mode** and **Channel history** switches set those modes.
+A connected channel's **⋯** menu offers **Edit** (to change those switches) and
 **Disconnect**. The channel
 itself can't be swapped for a different one: connect the channel you want and disconnect this one.
 
@@ -506,6 +543,7 @@ dam channel slack connect <agent> --channel-id <C0…>              # mentions-o
 dam channel slack connect <agent> --channel-id <C0…> --ambient    # ambient on from the start
 dam channel slack connect <agent> --channel-id <C0…> --history    # channel history on
 dam channel slack connect <agent> --channel-id <C0…> --no-ambient # back to mentions-only
+dam channel slack connect <agent> --channel-id <C0…> --post-only  # the agent only posts there
 ```
 
 Re-running `connect` for the **same** agent and channel updates that binding in place — which is how

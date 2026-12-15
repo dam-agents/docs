@@ -4,8 +4,8 @@
 hypothesis-driven experiment **campaigns** against a software system. Its own documentation covers what
 a campaign is and how Nous works. This guide covers running it on DAM.
 
-Nous is offered as a starter kit: open **Starter kits** in the sidebar, pick the **Research** tab, and
-open **Nous**. The kit brings Nous pre-installed on its own image, so you create an agent from the kit
+Nous is offered as a starter kit: open **Starter kits** in the sidebar, and on the **DAM team** tab
+open **Nous**, under **Research**. The kit brings Nous pre-installed on its own image, so you create an agent from the kit
 and give it your brief in a message. That agent is built for campaigns and nothing else — for ordinary
 coding, use a different agent.
 
@@ -42,7 +42,7 @@ it afterwards. Then click **Use this starter kit**.
 
 !!! tip "Allow the target's hosts before a long run"
     If building or exercising the target reaches a host outside the defaults, that request is held for
-    your approval in **Approvals** (the bell icon) and denied if nobody answers in time — which an overnight run will hit.
+    your approval in **Notifications** (the bell icon) and denied if nobody answers in time — which an overnight run will hit.
     Add the rules up front on the agent's **Network access** section instead. See
     [Network & approvals](../core-concepts/network-access.md).
 
