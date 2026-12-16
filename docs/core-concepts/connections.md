@@ -5,7 +5,7 @@ Connect your accounts so your agent can act on your behalf — without ever seei
 ## Providers, Connections & API Keys
 
 <figure class="tour-shot" markdown>
-![Settings → Providers with IBM ETE LiteLLM Proxy, CurveBender, Bob Shell, Anthropic, OpenAI and AWS Bedrock](../assets/settings-providers.png)
+![Settings → Providers: the default model for new agents, then CurveBender, IBM ETE LiteLLM Proxy, Bob Shell, AWS Bedrock, Anthropic and OpenAI](../assets/settings-providers.png)
 <figcaption>**Settings → Providers**.</figcaption>
 </figure>
 
@@ -25,7 +25,7 @@ The rest of this page covers **Connections**. Providers live on the **Providers*
 ## How It Works
 
 <figure class="tour-shot" markdown>
-![An agent's Connections section listing a GitHub, a Slack account and an MCP server connection](../assets/agent-connections.png)
+![An agent's Connections section listing GitHub, the DAM connection, a Slack account and an MCP server](../assets/agent-connections.png)
 <figcaption>The connections one agent holds.</figcaption>
 </figure>
 
