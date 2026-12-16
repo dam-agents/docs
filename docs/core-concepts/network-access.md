@@ -111,8 +111,8 @@ If no one responds within **30 minutes** (your operator can change this), the re
 
 !!! note "A turn driven from Slack isn't held"
     Nobody in a channel conversation can answer an approval — the members aren't the agent's owner,
-    and the owner may not be around. So when the request comes from a channel turn and **no** chat,
-    terminal, or SSH session is attached, it's refused straight away instead of waiting out the
+    and the owner may not be around. So when the request comes from a channel turn and **no** chat is
+    attached, it's refused straight away instead of waiting out the
     window. The agent is told to name the host and point at you rather than retry into the same wall.
 
     The request is still recorded, so it appears in Approvals as usual and allowing it there
@@ -164,4 +164,4 @@ once** on a shared card lets one of the waiting requests through; the others are
 **Sessions**, in the left sidebar, lists your sessions from chats, channels and schedules. Its filter
 narrows the list by **Status** — **All**, **Needs attention**, **In progress**, **Unread** — and by
 **Type**, where the session came from — **Chat**, **Slack**, **Artifact page**,
-**Schedule**, **Terminal**.
+**Schedule**.

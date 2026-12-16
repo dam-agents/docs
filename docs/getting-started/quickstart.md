@@ -55,9 +55,6 @@ Clone github.com/my-org/my-project and give me a summary
 of the codebase architecture.
 ```
 
-Or, on a session with no messages yet, use **Web terminal** under the message box and pick **Claude**
-to launch the full Claude Code interactive TUI.
-
 !!! tip "Want the full tour?"
     This gets you one working agent. To see the rest of the platform — connections, skills, schedules,
     Slack, artifacts, and more — built up one capability at a time, take the **[DAM new user tour](tour.md)**.
@@ -114,29 +111,19 @@ dam agent create-interactive
 
 ### Step 4: Start Working
 
-Attach your terminal to the agent:
+Chat with the agent from your terminal:
 
 ```bash
 dam chat my-agent
 ```
 
-You're now in the Claude Code interactive TUI — the same experience as running `claude` locally, but persistent in the cloud. Use slash commands, approve tool calls, and work as normal.
+Type a prompt and press Enter: the reply streams in, with one line for each tool call. When the agent asks to run a tool, answer at the prompt. Ctrl+C stops a running turn, and Ctrl+D leaves. The chat is a regular session, so it shows in the web UI too, and either side can continue it.
 
-To reattach later:
+To pick up your most recent chat later:
 
 ```bash
 dam chat my-agent --continue
 ```
-
-### Step 5: Open in Your IDE (optional)
-
-Prefer to work in your editor? Open the agent's workspace in **VS Code** or **Zed** over SSH:
-
-```bash
-dam ssh connect my-agent -x code    # or: -x zed
-```
-
-This gives you a Remote-SSH window into the running agent — edit files, run the terminal, and debug with the agent's full environment behind it. See the [VS Code/Zed (SSH) guide](../integrations/vs-code-zed-ssh.md) for prerequisites and details.
 
 ### Other Useful Commands
 

@@ -32,9 +32,8 @@ channel starts it, with the usual short wait.
 Agents automatically hibernate after a period of inactivity (no active sessions, no pending triggers). When you open a chat or send a message from a connected channel, the agent wakes automatically.
 
 An agent stays awake while it is **busy** — working a turn, with prompts queued, or waiting on
-an approval — and also while any chat, terminal, or SSH connection is simply **open**, even with
-nothing running. It only scales down once it's both idle and unconnected, so closing the tab, terminal,
-or editor is what lets it idle down.
+an approval — and also while any chat is simply **open**, even with nothing running. It only scales
+down once it's both idle and unconnected, so closing the tab is what lets it idle down.
 
 There's no per-agent setting for this: every agent sleeps after the same idle timeout.
 
@@ -47,8 +46,8 @@ hold out: an agent with reported work stays up until the work ends.
 
 That covers work the agent's harness supervises, which is the usual case. A job **detached** from the
 harness (`setsid`, `nohup`) is invisible to it, so it isn't holding the agent awake, and hibernation is
-what will eventually end it. For those, **keep a terminal or SSH session open** for the duration. An
-open connection pins the agent awake, and closing the tab or editor is what lets it idle down again.
+what will eventually end it. For those, **keep a chat open** for the duration. An open chat pins the
+agent awake, and closing the tab is what lets it idle down again.
 
 Closing a chat tab doesn't stop a turn either — a running turn keeps the agent awake until it
 finishes.
@@ -59,8 +58,8 @@ finishes.
 |----------|------|
 | Workspace files (`~/work`) | Running processes |
 | Home directory (`$HOME`) | In-memory state |
-| Installed skills | Open terminal sessions |
-| Session history | Files in `/tmp` and `/var/tmp`, emptied at every start |
+| Installed skills | Files in `/tmp` and `/var/tmp`, emptied at every start |
+| Session history | |
 | Connections and egress rules | |
 | Packages installed outside `$HOME` (apt, system-level), until a platform update replaces the system image | |
 
@@ -228,19 +227,15 @@ The image is fixed at creation — the only change to it is the [update](#updati
 its chat, and starts the agent first if it's asleep. **General** in the agent's settings has a
 **Chat** entry back the other way.
 
-The other ways in sit **under the message box on a new session**, where a session has no messages yet,
-and on the **General** section of its settings:
+The other ways in sit **under the message box on a new session**, where a session has no messages yet:
 
 | Option | What it does |
 |--------|--------------|
-| **Web terminal** | Opens a terminal in the browser, running the harness you pick, or **Shell** for a plain login shell |
-| **CLI and SSH** | Shows copyable `dam chat` and `dam ssh connect` commands for your own terminal |
-| **VS Code and Zed** | Shows copyable `dam ssh connect` commands for either editor — see the [VS Code/Zed (SSH) guide](../integrations/vs-code-zed-ssh.md) |
+| **CLI** | Shows a copyable `dam chat` command, to chat with the agent from your own terminal |
 | **Slack** | Shows how to connect the agent to a channel, where a messenger is set up |
 
-Both command dialogs link the CLI quickstart, so a first-time setup is one hop away. The **New session**
-icon on an agent's row in the sidebar opens a chat session directly. Start a terminal from the options
-above instead.
+The CLI dialog links the CLI quickstart, so a first-time setup is one hop away. The **New session**
+icon on an agent's row in the sidebar opens a chat session directly.
 
 ### Restart
 

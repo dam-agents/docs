@@ -1,12 +1,7 @@
 # Sessions
 
-Sessions are persistent conversations with your agent. A session runs in one of two modes — **chat**
-or **terminal**. Resuming a chat session from the CLI's terminal switches its mode — see
-[Terminal via CLI](#terminal-via-cli).
-
-**SSH** is a third way in, but it isn't a session: it has no history, no entry in the sessions list,
-and no harness involvement — just a login shell. See the
-[VS Code/Zed (SSH) guide](../integrations/vs-code-zed-ssh.md).
+Sessions are persistent conversations with your agent. You chat in one from the web UI, or from your
+own terminal with `dam chat` (see [Chat via CLI](#chat-via-cli)).
 
 ## Chat Sessions
 
@@ -32,14 +27,13 @@ Sessions live with the agent's own files, so they survive hibernation, restarts,
 
 A chat session has its **own URL**, so the browser's back and forward buttons move between the sessions
 you've opened, and a link to one can be bookmarked or shared with anyone who can open that agent.
-Terminal sessions aren't addressed this way — the URL stays on the agent.
 
 If a link can't be opened, the conversation says which case it is rather than failing blankly: it may
 have been deleted or belong to someone else; the agent may still list it while no longer holding its
 history, in which case **Delete this session** clears the leftover entry; or the agent simply didn't
 answer, which **Try again** retries once it's awake.
 
-The sessions list is ordered by last activity. A **chat** session tracks the time of its most recent message, and that timestamp is what the list sorts and displays by — not the underlying harness file's modification time. A **terminal** session records no message activity, so its timestamp is the harness file's modification time, which a restart or a redrawing full-screen program can bump without you having typed anything. (Terminal sessions carry no unread state at all either — a terminal row never goes bold, however long you leave it.)
+The sessions list is ordered by last activity. A session tracks the time of its most recent message, and that timestamp is what the list sorts and displays by — not the underlying harness file's modification time.
 
 ### Status Indicators
 
@@ -48,12 +42,11 @@ working on their own:
 
 | Indicator | Meaning |
 |-----------|---------|
-| Animated dots | Busy. On a chat session, the agent is working the turn; on a terminal session, the program in it produced output in the last second or so. |
+| Animated dots | Busy: the agent is working the turn. |
 | Slower green dots | The agent has **background work** running in that session — something it kicked off and left going between turns. Hover for what's running. |
 | Solid dot ("Needs your approval") | Blocked waiting for you to approve an action. Takes priority over working. |
-| Bold title | Unread — activity since you last opened it (chat sessions only). |
+| Bold title | Unread — activity since you last opened it. |
 | Pencil icon | You have an unsent **draft** in that session. |
-| Terminal icon | A terminal (PTY) session, which has no agent turn of its own. |
 | Clock icon | A session created by a schedule. |
 | Slack icon | A channel session. |
 
@@ -70,9 +63,8 @@ An idle chat session waiting on you shows no marker at all. The **Sessions** lis
 your recent sessions across all your agents; click an agent to list only its sessions, and **All
 agents** to go back. Its **Filter sessions** menu narrows the list by **Status** (**All**, **Needs
 attention**, **In progress**, **Unread**) and by **Type** (**Chat**, **Slack**,
-**Artifact page**, **Schedule**, **Terminal**). **Pin session** in a session's row menu keeps it under
-**Pinned**, above the rest. Each agent's row has the **New session** icon, which opens a chat session straight away — a terminal starts from the launch
-options under the message box (see [Terminal Sessions](#terminal-sessions)). **Delete session** is in
+**Artifact page**, **Schedule**). **Pin session** in a session's row menu keeps it under
+**Pinned**, above the rest. Each agent's row has the **New session** icon, which opens a chat session straight away. **Delete session** is in
 a session's row menu, behind a confirm — right-clicking or long-pressing the row offers the same item.
 The list starts with an agent's most recent sessions; where there are more, **View more** loads the
 next batch.
@@ -154,59 +146,23 @@ appear under **Model settings** in the **General** section of the agent's settin
 that don't support them. Opening that panel starts the agent if it's asleep, since its settings are read
 from the running agent.
 
-## Terminal Sessions
+## Chat via CLI
 
-Terminal sessions give you PTY-based shell access to the agent's environment — the same interactive TUI
-you'd get running the harness locally. Start one with **Web terminal**, under the message box on a
-session you haven't sent anything in yet, and pick a harness, or **Shell** for a plain login shell.
-Alongside it, **CLI and SSH** and **VS Code and Zed** hand you a copyable command for your own machine
-instead.
-
-Use terminal for:
-
-- Running commands directly (build, test, deploy)
-- Interactive debugging with the harness TUI
-- Operations that are easier in a shell than in chat
-
-| Behavior | Detail |
-|----------|--------|
-| Single viewer | One viewer at a time per terminal session — no fan-out, unlike chat |
-| Workspace access | Same filesystem as chat sessions (`/home/agent/work`) |
-| Scrollback | The last ~1,000 lines, replayed when you reattach to a live terminal |
-
-### Reconnection
-
-If the connection drops while you're watching, the terminal reconnects to the same session by itself,
-showing **Reconnecting terminal…** with the reason and the attempt; **Stop** gives up. It doesn't retry
-when the agent isn't running or the sign-in is refused, and it does give up eventually.
-
-If you leave (close the tab, lose the network), the terminal isn't killed just because you left:
-
-- Reattach within **~30 seconds** and you always get the session back, scrollback included.
-- Past that, the terminal survives as long as it's still **producing output** — a running build or a
-  streaming response keeps it alive, and you can reattach to it live.
-- It's reaped only once it's both detached past the grace window **and** quiet for five minutes.
-- Workspace files are always unaffected.
-
-### Terminal via CLI
+`dam chat` is a chat session from your own terminal, the same as one in the web UI:
 
 ```bash
-dam chat my-agent               # New terminal session
-dam chat my-agent --continue    # Reattach to your open terminal session
+dam chat my-agent               # New chat
+dam chat my-agent --continue    # Continue your most recent chat
 dam chat my-agent --resume <id> # Resume a specific session by id
-dam chat my-agent --reset       # Kill the PTY and start it fresh
 ```
 
-`--continue` needs exactly one open **terminal** session. With none it tells you to start one; with
-several it lists their ids and asks you to name one with `--resume`. Resuming a *chat* session in the
-terminal switches its mode, so the CLI confirms before it does — declining leaves the session alone.
-On a dropped connection the CLI reconnects to the same session by itself; when the session ends or it
-can't reconnect, it prints a ready-to-paste resume command.
+A new chat is made on its first prompt, so the sessions list shows it with your other chats and
+either side can continue it. The reply streams in, with one line for each tool call. A form the agent
+draws for the web chat shows as one line that points you there. A permission request is asked at the
+prompt. Ctrl+C stops a running turn, and Ctrl+C at an empty prompt or Ctrl+D leaves without stopping
+anything. After a dropped connection the CLI reconnects to the same session, shows what the agent did
+in between, and sends again a prompt the agent never received.
 
-## When to Use Which
+`--harness`, `--model` and `--setting` choose the harness, model and harness settings of a new chat.
+A continued or resumed chat keeps its own.
 
-| Terminal | Chat |
-|----------|------|
-| Running a specific command | Asking the agent to figure out what to do |
-| Interactive debugging | Delegating a multi-step task |
-| Need raw shell access | Wanting explanations alongside actions |

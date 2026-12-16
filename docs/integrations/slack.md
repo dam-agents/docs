@@ -406,7 +406,7 @@ it, as the conversation being answered. The
 - **Agents can post first.** A bound agent can post on its own — results when a scheduled run
   finishes, or an alert.
 - **A blocked network request won't stall the turn.** Nobody in the channel can answer an approval, so
-  with no chat, terminal, or SSH session of your own open on the agent, the request is refused
+  with no chat of your own open on the agent, the request is refused
   straight away — and instead of going quiet, the agent tells you which host it needed. It's still
   recorded in [Approvals](../core-concepts/network-access.md#where-approvals-appear); allowing it there writes the
   rule the agent picks up on its next attempt. With a session of your own open, the request holds and
