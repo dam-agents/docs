@@ -37,9 +37,9 @@ can set a different ceiling.
 
 ## Publishing one
 
-Ask the agent for the output you want and to publish it. It has built-in tools for the whole
-lifecycle — creating, updating, organizing into folders, and setting sharing — so nothing needs
-configuring first. Text content up to **2 MB** is sent inline; anything larger or binary is uploaded
+Ask the agent for the output you want and to publish it. It uses the `dam` command it already has for
+the whole lifecycle — creating, updating, organizing into folders, and setting sharing — so nothing
+needs configuring first. Text content up to **2 MB** is sent inline; anything larger or binary is uploaded
 directly, so big files never pass through the conversation.
 
 Agents can read back what they published, at its current or a past version. An agent sees only its
@@ -53,9 +53,11 @@ own artifacts: another agent's, and anything you uploaded, reads as not found to
 When an agent publishes something, it links it in chat — opening that link previews the artifact
 beside the conversation, so you can read a report or click through a dashboard without leaving the
 session. The panel's top bar keeps the main actions: the version switcher, the sharing button (it shows who can open the artifact: **Private**, **Restricted** or **Public**), **Download** and
-**Open in new tab**, which opens the artifact on a page of its own in the app, private ones included.
+**Open in new tab** (the arrow-out-of-a-box icon), which opens the artifact on a page of its own in the
+app, private ones included.
 The rest are under **⋮**, including **Rename**, **Move**, **Edit source**, **Start a new session**,
-**View source**, **Set expiration** and **Delete artifact**.
+**View source**, **Set expiration** and **Delete artifact**. The X at the end of the bar closes the
+panel.
 
 You can also upload a file yourself with **Upload artifact**, or publish a file straight out of an agent's
 workspace — see [the File Manager](file-manager.md#publishing-a-file-as-an-artifact).
@@ -103,8 +105,8 @@ agent, named after them and the page, so you can see who asked for what. The vie
 page, not the agent's reply, so the agent answers them through the page.
 
 Viewers act through **your** agent and **your** accounts, so only name people you'd trust with them.
-Only you can add viewers, in the Share dialog; the agent and the CLI can remove viewers but never
-add them. Remove someone, or make the page private, and their next click stops working.
+Only you can add viewers, in the Share dialog. `dam artifact share`, signed in as you, can remove
+viewers but never add them, and the agent can't change the list at all. Remove someone, or make the page private, and their next click stops working.
 
 ## Editing one yourself
 
@@ -161,6 +163,9 @@ because they're what makes a folder look wrong when it isn't:
   the **Artifacts** page. An artifact you upload from the panel is listed there as that agent's. You
   can drag an artifact into a folder straight from the chat panel without opening the library.
 
+If you're an editor of someone else's agent, its chat's **Artifacts** panel lists that agent's
+artifacts too, and you can open them there. They show outside any folder.
+
 The panels beside a chat — **Files** and **Artifacts** — open and close from the agent's menu (click
 the agent's name in the chat), as **File tree** and **Artifacts**. Each agent's chat
 remembers which panels you left open, so it comes back the way you had it; an agent you've never opened
@@ -211,8 +216,9 @@ addresses rather than DAM accounts, so you can invite someone who has never sign
 need an account your organization's identity provider admits, since an email on the list doesn't
 create one.
 
-An agent can share an artifact with named people too, when you ask, and add or remove viewers — and so
-can `dam artifact share`. But a restricted artifact stays restricted there: only this dialog makes it
+An agent can make an artifact private or public when you ask, but it can't share with named people,
+and it leaves a **Restricted** artifact as it is. `dam artifact share`, signed in as you, adds and
+removes viewers too. But a restricted artifact stays restricted there: only this dialog makes it
 private or public again.
 
 An **interactive** page — one whose buttons can ask its agent to do something — carries an

@@ -21,8 +21,7 @@ Navigate to [ibm.biz/dam-agents](https://ibm.biz/dam-agents){:target="_blank"} a
 Go to **Home** and click **Create agent**. Your agent is created straight away, and you land in its chat.
 
 1. **Provider** — on the IBM hosted deployment there's nothing to connect: an agent with no provider of
-   its own runs on CurveBender, IBM-hosted open-source models, and a notice above the message box says
-   so. Self-hosting without a shared provider? The chat asks you to **Connect an LLM provider** first.
+   its own runs on CurveBender, IBM-hosted open-source models. Self-hosting without a shared provider? The chat asks you to **Connect an LLM provider** first.
 2. **Harness and model** — the picker under the message box shows what this chat runs on. To follow
    along with Claude Code, open it and pick **Claude** and a model.
 3. **Connections** *(optional)* — to work against your repos, click the agent's name at the top of the chat, open **Agent settings**, and add
@@ -103,12 +102,6 @@ dam agent create my-agent --provider "My provider" --harness claude-code --wait
 An unknown, ambiguous or non-provider `--provider` fails **before** any agent is created, so a
 wrong flag costs you nothing but the error.
 
-Or run the interactive setup, which walks you through the name, template selection, and credentials:
-
-```bash
-dam agent create-interactive
-```
-
 ### Step 4: Start Working
 
 Chat with the agent from your terminal:
@@ -117,7 +110,7 @@ Chat with the agent from your terminal:
 dam chat my-agent
 ```
 
-Type a prompt and press Enter: the reply streams in, with one line for each tool call. When the agent asks to run a tool, answer at the prompt. Ctrl+C stops a running turn, and Ctrl+D leaves. The chat is a regular session, so it shows in the web UI too, and either side can continue it.
+Type a prompt and press Enter: the reply streams in, with one line for each tool call. When the agent asks to run a tool, answer at the prompt. Ctrl+C stops a running turn, and Ctrl+D or `/exit` leaves. The chat is a regular session, so it shows in the web UI too, and either side can continue it.
 
 To pick up your most recent chat later:
 

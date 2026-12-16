@@ -50,7 +50,7 @@ Answer the interview and approve the design. When it finishes, push the reposito
 There are two separate ways to use a kit you built:
 
 - **Import it in the UI, just for you.** Paste the kit's link into **Import from link** on **Starter kits** and create an agent from it. Only you see it. Nothing is added to Starter kits for anyone else, and no review or admin is involved.
-- **Contribute it for everyone, by pull request.** Add the kit to the [dam-agents/dam-starter-kits](https://github.com/dam-agents/dam-starter-kits) catalog, which our deployment reads. Once your pull request is merged, the kit is on everyone's **Starter kits** page, marked **By &lt;your name&gt;** so users can tell it from the DAM team's kits, which read **By DAM**.
+- **Contribute it for everyone, by pull request.** Add the kit to the [dam-agents/dam-starter-kits](https://github.com/dam-agents/dam-starter-kits) catalog, which our deployment reads. Once your pull request is merged, the kit is on everyone's **Starter kits** page, on the **Community** tab, where its card names you. The DAM team's kits are on the **DAM team** tab.
 
 Both need the kit's repository to be **public on github.com**, with `kit.yaml` at its root. If the kit seeds the agent from another repository, that one must be public on github.com too.
 
@@ -58,7 +58,7 @@ Both need the kit's repository to be **public on github.com**, with `kit.yaml` a
 |---|---|---|
 | Who sees it | Only the person who imports the link | Everyone on the deployment, on the **Starter kits** page |
 | Review | None. The person importing it reviews it | The catalog's maintainers review your pull request |
-| Shown as | A kit that's not in a catalog, which nobody on the platform reviewed | A user-contributed kit, **By &lt;your name&gt;** |
+| Shown as | A kit that's not in a catalog, which nobody on the platform reviewed | A community kit, on the **Community** tab, **By &lt;your name&gt;** |
 | Available | Right away | Once your pull request is merged |
 
 Start by importing the kit yourself to try it. Contribute it when it's ready for everyone.
@@ -89,14 +89,14 @@ Besides the DAM team's built-in kits, the **Starter kits** page lists the kits i
     ```
 
     - `url` is your kit's repository. Don't put a branch or a version in it.
-    - `publisher.name` is exactly what users see on the kit's card and in its window, as **By Jane Doe**. Use your full name, or your team's name, so people recognize who built the kit. Write it as plain text, not a GitHub handle: your GitHub profile goes in `publisher.url`. Up to 80 characters.
+    - `publisher.name` is exactly what users see on the kit's card, and in its window as **By Jane Doe**. Use your full name, or your team's name, so people recognize who built the kit. Write it as plain text, not a GitHub handle: your GitHub profile goes in `publisher.url`. Up to 80 characters.
     - `publisher.url` is optional and must start with `https://`. In the kit's window, your name links to it. Your GitHub profile is a good choice.
 
 3. Open a pull request. Say what the kit does and who it's for. CI checks `catalog.yaml` against the catalog's schema.
 4. Once a maintainer merges it, your kit appears on **Starter kits** at the platform's next catalog refresh, within about 10 minutes. No redeploy is needed.
 
 !!! important "Always add `publisher` for your own kit"
-    A catalog entry without `publisher` is shown as a kit from the DAM team. Only the catalog entry sets who published a kit. `kit.yaml` has no field for it, so a kit can't claim to be the team's.
+    A catalog entry without `publisher` is shown as a kit from the DAM team, on the **DAM team** tab. Only the catalog entry sets who published a kit. `kit.yaml` has no field for it, so a kit can't claim to be the team's.
 
 #### Keep it up to date
 

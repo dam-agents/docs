@@ -8,7 +8,7 @@ own terminal with `dam chat` (see [Chat via CLI](#chat-via-cli)).
 Open your agent in the DAM UI and type a message. A new session is created automatically.
 
 - **Resume** — each agent's sessions are listed under it in the left sidebar; click one to continue
-- **New chat session** — the **New session** icon on the agent's row in the sidebar; starts fresh
+- **New chat session** — click the agent's row in the sidebar; starts fresh
   conversation context (workspace files are unchanged)
 - **History** — scroll up to see the conversation including tool calls and file changes. A session
   opens on its most recent stretch and loads older parts as you scroll back. A very long session's
@@ -56,15 +56,15 @@ much unread activity it has — the bold-for-unread styling needs a title.
 If the agent asks permission for a tool call and **no session is attached** to receive the prompt, the
 request expires after ten minutes and the agent is told it failed, so the tool call aborts cleanly.
 That's separate from the longer window on
-[network approvals](network-access.md#approvals), which wait for you in **Approvals** until that window
+[network approvals](network-access.md#approvals), which wait for you in **Notifications** until that window
 runs out and are then denied.
 
 An idle chat session waiting on you shows no marker at all. The **Sessions** list in the sidebar shows
-your recent sessions across all your agents; click an agent to list only its sessions, and **All
-agents** to go back. Its **Filter sessions** menu narrows the list by **Status** (**All**, **Needs
-attention**, **In progress**, **Unread**) and by **Type** (**Chat**, **Slack**,
-**Artifact page**, **Schedule**). **Pin session** in a session's row menu keeps it under
-**Pinned**, above the rest. Each agent's row has the **New session** icon, which opens a chat session straight away. **Delete session** is in
+your recent sessions across all your agents; click an agent to start a new chat session with it and
+list only its sessions, and **All agents** to go back. Its **Filter sessions** menu narrows the list
+by **Status** (**All**, **In progress**, **Unread**) and by **Type** (**Chat**, **Slack**,
+**Schedule**). A session an interactive page's button opened counts as **Chat**. **Pin session** in a session's
+row menu keeps it under **Pinned**, above the rest. **Delete session** is in
 a session's row menu, behind a confirm — right-clicking or long-pressing the row offers the same item.
 The list starts with an agent's most recent sessions; where there are more, **View more** loads the
 next batch.
@@ -159,8 +159,8 @@ dam chat my-agent --resume <id> # Resume a specific session by id
 A new chat is made on its first prompt, so the sessions list shows it with your other chats and
 either side can continue it. The reply streams in, with one line for each tool call. A form the agent
 draws for the web chat shows as one line that points you there. A permission request is asked at the
-prompt. Ctrl+C stops a running turn, and Ctrl+C at an empty prompt or Ctrl+D leaves without stopping
-anything. After a dropped connection the CLI reconnects to the same session, shows what the agent did
+prompt. Ctrl+C stops a running turn, and Ctrl+C at an empty prompt, Ctrl+D or `/exit` leaves without
+stopping anything. After a dropped connection the CLI reconnects to the same session, shows what the agent did
 in between, and sends again a prompt the agent never received.
 
 `--harness`, `--model` and `--setting` choose the harness, model and harness settings of a new chat.

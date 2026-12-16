@@ -1,85 +1,86 @@
 # Sub-agents
 
-An agent can hand a piece of work to a **sub-agent**: a separate agent, in its own sandbox, that runs
-one task, reports one result back, and is then removed. You don't create sub-agents yourself. You ask
-an agent to delegate, and it starts them. The chat calls each one a *temporary agent*.
+A **sub-agent** is an agent made under another agent, its **parent**, to hand work to. It's an
+ordinary agent in a sandbox of its own: it has its own chat, sessions, files and settings, and it
+stays until someone deletes it. Its parent never changes. Sub-agents are one level deep: a sub-agent
+makes none of its own.
 
 ## When an agent uses one
 
-Most harnesses have their own built-in helpers, which work inside the agent's own sandbox, start in
-seconds and use no extra compute. Agents are told to prefer those. A sub-agent is for work that needs
-something only a separate agent gives:
+Most harnesses have their own built-in helpers, which work inside the agent's own sandbox. A
+sub-agent is for work that needs something only a separate agent gives:
 
 - a different harness
-- its own setup: a repository, an install command, environment variables, or skills
-- more disk than the agent has
+- its own setup
 - isolation from the agent's own workspace
-- heavy parallel work
-- a result checked against a fixed shape
 
-The agent decides which to use. If you specifically want separate agents, say so and say why. The
-agent can also choose each sub-agent's harness and model, for instance a cheaper model for a mechanical
-step, or the same task on two models to compare. It can hand work off directly, or write a script that
-fans a lot of work out. Both show up the same way in the chat.
+The agent decides which to use. If you specifically want a separate agent, say so and say why.
 
-A sub-agent can stop on a question for you, when it needs a decision only you can make. Its row then
-reads **Needs your answer**, and you answer in the chat's message box, which names the sub-agent the
-answer goes to. **Later** puts the question aside, and it stays above the message box. Without an
-answer, the sub-agent goes ahead on a default it named. A good request still gives it everything it
-needs up front.
+## How one is made
 
-## What you see
+A new agent can't make sub-agents. To let it, open the agent's **Connections** page, click
+**Change** on its DAM connection, and turn on **Create and delete sub-agents** under **On itself** in
+**Platform access**. From then on the agent makes, renames and deletes its own sub-agents with the
+`dam` CLI, and never any other agent.
 
-The agent's message in the chat carries a block that says how many temporary agents it delegated to,
-and how many are still working or have failed. Each sub-agent gets a row showing the first line of its
-task and its status:
+The switches under **On its sub-agents** say what it may do with them. They're on by default, and
+greyed out while **Create and delete sub-agents** is off:
 
-| Status | Meaning |
-|--------|---------|
-| **Working** | It's running the task. |
-| **Waiting for room** | It's waiting for memory to free up, and starts on its own once there's room. |
-| **Needs your answer** | It asked you a question and waits for your answer. |
-| **Done** | It reported a result. |
-| **Failed** | It ended without a result. The row says why. |
-| **Stopped** | You, or the agent that started it, stopped it. The row says who. |
+| Switch | What the parent may do |
+|--------|------------------------|
+| **Talk to them and run work in them** | Send them prompts and read their answers |
+| **Read and write their files** | Read, upload and change the files on their machines |
+| **Open a terminal in them** | Work inside their machines |
+| **Start, stop and restart them** | Put them to sleep, wake them and restart them |
+| **Manage their schedules** | Make, change and delete their schedules |
+| **Pass its connections on to them** | Give them connections it holds, and take them back |
+| **Copy its network rules to them** | Copy its network rules for a host to them |
+| **Set their spend limits** | Set, change and clear their daily spend limits |
 
-Expand a row to see the **Prompt** it was given, its **Result** once done, and two actions:
+You, and anyone who edits the parent, can make a sub-agent too, with
+`dam agent create <name> --parent <agent>` (see the [CLI reference](../reference/cli.md)). An editor
+of the parent is an editor of its sub-agents.
 
-- **Open conversation** opens the sub-agent's conversation beside the chat, read-only. It's available
-  once the sub-agent has reported. While it's still working, the button is disabled. Occasionally a
-  conversation isn't kept, and the button says so. From a finished one, **Continue in new chat**
-  opens a new chat with the agent that carries the sub-agent's prompt and result into your first
-  message.
-- **Stop** ends a running sub-agent after you confirm, together with every sub-agent it started. It's
-  removed, and the agent gets a failed result. The agent that started a sub-agent can stop it too.
+## Where you see them
 
-A sub-agent that delegates further shows its own sub-agents nested inside its row. The block stays in
-the conversation after the sub-agents are gone, so you can come back to the results later.
+- **In the left nav**, a sub-agent sits under its parent. Open it like any other agent to read its
+  chat and sessions, or to change its settings.
+- **In the chat**, when the parent makes a sub-agent or hands it work, its reply can carry the
+  sub-agent as a card with its name, avatar and state, marked **Sub-agent**. Click the card to open
+  the sub-agent's chat, on the session the work ran in when the card names one.
+- **In its sessions**, a prompt the parent sent names the parent as the sender, or reads
+  **An agent** when you don't see the parent.
+- **On its General page**, a note names the parent and what the parent may do with it.
 
-## Where they run
+A parent can use everything its sub-agents reach, their connections and network rules included,
+and so can anyone who can steer the parent. The **General**, **Connections** and **Network access**
+pages of a parent and of each sub-agent say so.
 
-Each sub-agent is an agent of its own, but it doesn't get a row on **Home**. While any are running, the
-row of the agent that started them says how many temporary agents are running and what they're using.
+## Stopping and deleting
 
-A sub-agent is removed shortly after it reports. It also fails and is removed if it runs past the
-time limit the agent gave it, if a setup step fails, or if it restarts. Deleting the agent that
-started it fails its running sub-agents and removes them.
+A parent can put its sub-agent to sleep, wake it and restart it. If you disable a sub-agent, its
+parent can't enable it again: only a person can.
 
-While an agent has sub-agents running, it doesn't hibernate, even if nobody is chatting with it. If the
-agent handed work off directly and ended its turn before a sub-agent finished, the result arrives later
-as a new turn in the conversation, and wakes the agent if it needs to.
+Deleting an agent deletes its sub-agents too. The confirmation names them before you go ahead, and
+so does `dam agent delete`.
 
 ## What a sub-agent can use
 
-- **Model provider**: any of the providers the agent that started it can use. The model the agent
-  gives the sub-agent decides which one; with no model given, it runs on the first of them its harness
-  can run on. To use a provider the agent doesn't have yet, for instance to compare the same task on
-  two providers, add it on the agent's **Providers** section (see [Agent settings](agents.md#agent-settings)).
-  A harness that can run on none of the agent's providers is refused before anything is created.
-- **Connections**: only the ones the agent passes on, and only from connections already granted to
-  it. A sub-agent never gets more than its agent has.
-- **Network access**: the [network rules](network-access.md) of the agent you asked. A request those
-  rules neither allow nor deny raises an approval for that agent, and allowing it permanently adds the
-  rule there.
-- **Compute**: a sub-agent shares your memory pool with your other agents. One that doesn't fit right
-  away waits for room and starts when it frees.
+A new sub-agent holds a copy of a few things from its parent, taken when it is made. A later change
+to the parent doesn't reach it. The **Providers** and **Network access** pages of a parent and of
+each sub-agent say so.
+
+- **Model provider**: one of the parent's providers that runs its harness and model. It runs on the
+  parent's harness unless the parent picks another. A parent with no provider makes sub-agents with
+  none.
+- **Connections**: the DAM connection, as itself, when the parent holds it, and nothing else. The
+  parent can pass on connections it holds, never more, and take any of them back. Only you grant it
+  a connection its parent doesn't hold. When you remove a connection or a provider from a parent,
+  the confirmation names the sub-agents that hold it too and offers to remove it from them as well.
+- **Network access**: it starts with no [network rules](network-access.md) of its own, and with its
+  parent's web search control. The parent can copy its own rules for one host to it, and writes no
+  other rule for it.
+- **Tool approval**: its parent's setting, copied when it was made.
+- **Spend**: a sub-agent's model calls count toward its parent's spend limits, and the parent's
+  **Usage** page includes them. A sub-agent can also have a daily limit of its own, which its parent
+  can set no higher than its own.

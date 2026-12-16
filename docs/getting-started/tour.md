@@ -5,8 +5,9 @@ together. We'll start with Dammy, then Home, then explore agents and knowledge b
 
 ## Meet Dammy, your first agent
 
-The first time you sign in, you land in a chat with **Dammy**, the personal agent everyone gets. It
-greets you by name and offers a few ideas to try: an **Artifact**, a **Schedule**, a **Knowledge base**,
+The first time you sign in, a short welcome opens first: what DAM is, and that it's free to use with
+CurveBender, IBM-hosted open-source models, with no API key needed. **Let’s go!** closes it, and you
+land in a chat with **Dammy**, the personal agent everyone gets. It greets you by name and offers a few ideas to try: an **Artifact**, a **Schedule**, a **Knowledge base**,
 a **Skill**, and a question about DAM. Clicking an idea only fills in the message box, so nothing runs
 until you send it.
 
@@ -18,8 +19,8 @@ Dammy is an ordinary agent. It's in your agent list, and you can rename it, conn
 give it schedules like any other. Once you've used it, signing in takes you to Home.
 
 Dammy also holds your **DAM** connection, so it can use DAM as you: ask it to create an agent, set up a
-schedule, or find out why another of your agents failed. Anyone you let steer Dammy, such as an editor
-or a Slack channel you add it to, can act as you on DAM too.
+schedule, or find out why another of your agents failed. Because it acts as you, Dammy can't have
+Agent Editors. Anyone in a Slack channel you add it to can act as you on DAM too.
 
 When something goes wrong on one of your agents (a reply that ends in an error, an agent that crashed,
 a schedule run that failed or was missed), **Ask Dammy** shows beside it. It opens a new chat with
@@ -29,7 +30,7 @@ Dammy with the failure already written in the message box, and nothing is sent u
 
 **Home** shows your agents, with their memory and storage under **Agents** and **API spend** at a
 glance (DAM's estimate of your agents' model calls on paid API keys, at provider prices; DAM doesn't
-charge it), and a banner whenever an approval is waiting on you; the banner opens the **Approvals** panel
+charge it), and a banner whenever an approval is waiting on you; the banner opens **Notifications**
 (the bell icon) — see [where approvals appear](../core-concepts/network-access.md#where-approvals-appear).
 Your recent sessions, newest first, collect under **Sessions** in the left sidebar.
 
@@ -49,7 +50,7 @@ it to a Slack channel, or delete it.
 - **Home** <span>Where you are — your agents, their memory, storage and spend, and where you create a new one. Where this tour starts.</span>
 - **Artifacts** <span>The kept, shareable outputs your agents publish — reports, dashboards, reviews.</span>
 - **Starter kits** <span>Ready-made agent configurations — a code reviewer, a knowledge base, a personal assistant.</span>
-- **Documentation** <span>This site, opened in a new tab — the same pages you're reading now.</span>
+- **Help** <span>A menu that opens **Documentation**: this site, in a new tab — the same pages you're reading now.</span>
 - **Settings** <span>Providers, connections, and account-wide configuration your agents draw on.</span>
 
 </div>
@@ -142,8 +143,8 @@ should use it.
 Every agent runs inside a network boundary, and you pick how tight it is. **Strict default-deny** allows only what
 you've explicitly permitted; **Trusted defaults** (where new agents start) allows a sensible baseline
 and holds anything else for review; **Allow everything** opens egress fully. Whenever an agent on
-Trusted defaults reaches for something outside its allowlist, that request waits for you in the
-**Approvals** panel — you approve or deny it, just this once or as a standing rule. So an agent can reach the services it
+Trusted defaults reaches for something outside its allowlist, that request waits for you in
+**Notifications** (the bell icon) — you approve or deny it, just this once or as a standing rule. So an agent can reach the services it
 needs, but can't quietly phone home somewhere you didn't intend.
 
 → [Network & approvals](../core-concepts/network-access.md)
@@ -194,15 +195,16 @@ Everything above was a choice you made yourself. A **starter kit** makes most of
 it's a ready-made agent configuration — a harness, skills, schedules, connections and channels bundled
 together — that you create an agent from in one step.
 
-**Starter kits** in the sidebar lists what your install offers, on shelves: **Software**,
-**Knowledge**, **Productivity** and **Research**. Open one to see exactly what it brings before you
+**Starter kits** in the sidebar lists what your install offers on two tabs: **DAM team**, and
+**Community** for kits other users publish, each card naming its author. Each tab groups its kits under
+**Software**, **Knowledge**, **Productivity**, **Research** and **Other**. Open one to see exactly what it brings before you
 commit — which connections it needs, which schedules it will register, what it seeds your workspace
 with — then **Use this starter kit**.
 
 What you get is an ordinary agent. The difference is the start: instead of an empty chat, the kit opens
 a **first session** where the agent asks you for the handful of things only you can supply — which
-repository to review, who it's assisting — and does the rest itself. An **Onboarding** badge and a bar
-above the message box track what's left, and any schedules the kit registered are held until the agent
+repository to review, who it's assisting — and does the rest itself. An **Onboarding** badge tracks
+what's left, and any schedules the kit registered are held until the agent
 says setup is done.
 
 The knowledge bases in the next section are two of these kits. So is a code reviewer that reviews every

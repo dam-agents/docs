@@ -135,7 +135,7 @@ kubectl get secret dam-agent-token -n health-agent \
 
 1. **Create an agent** — on **Home**, click **Create agent**. It's created at once and opens in its chat. To rename it (e.g. `Cluster Health Monitor`), click its name at the top of the chat and choose **Rename**.
 
-2. **Add and grant the Kubernetes connection** — click the agent's name at the top of the chat, choose **Agent settings**, open **Connections** and click **Add connection**, open the **Apps** tab of the **Connection catalog**, and click **New** on **Kubernetes / OpenShift**. Fill in:
+2. **Add and grant the Kubernetes connection** — click the agent's name at the top of the chat, choose **Agent settings**, open **Connections** and click **Add connection**, open the **Services** tab of the **Connection catalog**, and click **New** on **Kubernetes / OpenShift**. Fill in:
    - **Name** — a name to identify the connection
    - **API server URL** — the output from `kubectl cluster-info` above (must be a DNS hostname)
    - **Secret value** — the base64-decoded token from above

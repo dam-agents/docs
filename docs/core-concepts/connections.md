@@ -43,7 +43,7 @@ client secret you supplied yourself is the one part that stays yours to replace 
 ### GitHub
 
 <figure class="tour-shot" markdown>
-![The Connection catalog, with GitHub, GitHub Enterprise and other apps on the Apps tab](../assets/connections-catalogue.png)
+![The Connection catalog, with GitHub, GitHub Enterprise and other services on the Services tab](../assets/connections-catalogue.png)
 <figcaption>The Connection catalog, opened from Settings → Connections.</figcaption>
 </figure>
 
@@ -52,7 +52,7 @@ DAM integrates with GitHub.com and with any GitHub Enterprise host you supply, a
 to connect either one:
 
 1. Go to **Settings → Connections** and click **Add connection** to open the **Connection catalog**
-2. On the **Apps** tab, click **New** on the **GitHub** card (or **GitHub Enterprise**). One pane —
+2. On the **Services** tab, click **New** on the **GitHub** card (or **GitHub Enterprise**). One pane —
    **Connect GitHub** (or **Connect GitHub Enterprise**) — offers all three methods together; pick one and its fields appear below it
 3. Fill them in and submit: **Continue to GitHub** hands off to GitHub's own sign-in, while **Connect**
    (for a token) and **Connect app** save without leaving DAM
@@ -83,19 +83,20 @@ complete it.
     Where there's no install to do, use a **personal access token** or **your own GitHub App** for
     private repos instead.
 
-#### Choosing what a connection reaches
+#### Choosing what an agent reaches
 
-A GitHub sign-in or app installation isn't itself something an agent holds. Right after you make one,
-DAM asks **What should this connection reach?**:
+You add a GitHub sign-in or app installation to an agent itself, and choose what that agent reaches
+through it as you add it. Each agent gets its own reach, so two agents can hold the same sign-in with
+different repositories. The choice is **What &lt;agent&gt; reaches on GitHub**:
 
 - **Choose account, repositories and permissions** (for an app installation, **Choose repositories and
   permissions**) narrows it. This is the default.
 - **Full access** reaches everything the sign-in or installation can.
-- **Don't make a connection yet** keeps the sign-in or installation on its own, so you make each
-  connection from it when an agent needs one.
 
-Then click **Create connection**. In **Settings → Connections**, each sign-in or installation is a card,
-and **New connection** on it makes another connection with its own reach, for a different agent.
+Then click **Add to agent**. Sign in from an agent's own page and DAM asks at once, for that agent.
+Sign in from **Settings → Connections** and DAM only tells you the sign-in is there, so you add it to
+an agent from the agent's **Connections**. **Change** on the sign-in's row there opens the same choice
+again.
 
 Once that's in place, your agent can clone private repos, push branches, create PRs, and use the `gh` CLI with no login of its own.
 
@@ -110,14 +111,12 @@ Then give DAM the app's **App ID**, **Installation ID**, and **Private key (PEM)
 including the BEGIN/END lines, or its base64 encoding. The key is verified by minting an installation
 token before anything is stored, so a wrong one is refused rather than saved.
 
-Narrowing is the default: **Read installation** lists what the installation actually holds, and you
-choose the repositories and permissions this connection should have from it. A permission can't be set
-higher than the installation holds it, so this only ever narrows. Where the installation has more
-repositories than can be listed, you name them instead. Reaching everything is a separate **Full
+When you add the installation to an agent, DAM reads what the installation actually holds, and you
+choose the repositories and permissions that agent gets from it. A permission can't be set higher than
+the installation holds it, so this only ever narrows. Reaching everything is a separate **Full
 access** choice, never what you get by ticking nothing.
 
-Afterwards, **Edit repositories & permissions** in the connection's **⋯** menu revisits that scope, and
-**Update private key** rotates the key.
+Afterwards, **Update private key** in the installation's **⋯** menu rotates the key.
 
 When you sign in with **GitHub.com**, commits the agent makes are attributed to that account — DAM writes your GitHub display name and email into the agent's git config (`user.name` / `user.email`). If your GitHub profile email is private, a `users.noreply.github.com` address is used instead, so your primary email never lands in commit history. Other GitHub connection types, including GitHub Enterprise, don't set this — configure git yourself there.
 
@@ -140,14 +139,14 @@ commits are attributed to whichever one the agent acts as by default.
 
 For services that use a static API key rather than OAuth, connect a prebuilt template:
 
-1. Go to **Settings → Connections** → **Add connection** to open the **Connection catalog**, then on the **Apps** tab pick the service (e.g. **Modal**)
+1. Go to **Settings → Connections** → **Add connection** to open the **Connection catalog**, then on the **Services** tab pick the service (e.g. **Modal**)
 2. Fill in the fields the service asks for — the key, plus anything else on the form (Modal also wants its **Token ID**) — and click **Create**
 
 Model providers aren't here — they live on the **Providers** tab (see above).
 
 ### Slack
 
-A **Slack Account** card in the catalogue's **Apps** tab connects your own Slack account, so the agent can
+A **Slack Account** card in the catalogue's **Services** tab connects your own Slack account, so the agent can
 search and read Slack as you, and post and react as you where you allow it. It's backed by Slack's own
 MCP server, so it arrives as a set of tools the agent calls.
 
@@ -181,15 +180,27 @@ up later as a Slack call that fails, not as an error when you connect.
 
 ### DAM
 
-The **DAM** card in the catalogue's **Apps** tab is DAM's own connection. An agent you give it can use
-DAM as you, through the `dam` command line, already signed in, so it can create and change your
-agents, schedules and connections. There's nothing to fill in: DAM makes the key itself, and you'll see
-it under **Settings** › **API keys**. Deleting the connection revokes that key. [Dammy](../getting-started/tour.md#meet-dammy-your-first-agent)
-starts with it.
+The **DAM** card in the catalogue's **Services** tab is DAM's own connection. Every agent you create
+holds it, and uses DAM through the `dam` command line, already signed in. The agent acts **as
+itself**, with an API key of its own: it works on itself and on its sub-agents, never on the rest of
+your account. There's nothing to fill in: DAM makes the keys itself, and you'll see them under
+**Settings** › **API keys**. Deleting the connection revokes them.
 
-!!! warning "Whoever can steer the agent acts as you on DAM"
-    An editor of the agent, or anyone in a Slack channel it's bound to, can ask it to do
-    anything you could do in DAM. DAM reminds you of this where you add people or a chat to such an agent.
+You choose what the agent may do. In the agent's **Connections**, the DAM row reads **Acts as itself
+on DAM**, and **Change** opens **Platform access**: switches **On itself**, such as **Manage its
+schedules** and **Make and share artifacts**, and **On its sub-agents**. Reading is always on. A new
+agent starts with **Create and delete sub-agents** off, and the sub-agent switches stay greyed out
+until you turn it on. When the agent tries something a switch leaves off, DAM refuses it and names
+the switch, so the agent can ask you for it. From the CLI, `dam connection scope <connection> --agent
+<agent>` with `--switch-on` or `--switch-off` changes them.
+
+!!! warning "An agent that acts as you"
+    [Dammy](../getting-started/tour.md#meet-dammy-your-first-agent) acts **as you** on DAM instead,
+    so it can create and change your agents, schedules and connections; its row reads **Acts as you
+    on DAM**. Whoever can steer such an agent, such as anyone in a Slack channel it's bound to, can
+    ask it to do anything you could do in DAM. So it can't have Agent Editors, and DAM reminds you
+    where you bind it to a chat. From the CLI, `--as-owner` on `dam connection scope` makes another
+    agent act as you, and `--as-itself` turns it back.
 
 ### Kubernetes / OpenShift
 
@@ -200,7 +211,7 @@ they compose.
 
 ### Object Storage
 
-An **Object Storage** card on the **Apps** tab connects any S3-compatible bucket store with an HMAC key
+An **Object Storage** card on the **Services** tab connects any S3-compatible bucket store with an HMAC key
 pair: give it the **Endpoint URL** (an `https://` address, host only), the **Access key ID** and
 **Secret access key**, and optionally a **Signing region** and a **Bucket** to confine it to one bucket.
 DAM checks the keys against the endpoint before saving, and **Update keys** in the connection's **⋯**
@@ -236,7 +247,7 @@ For an MCP server that runs on your own machine rather than at a public URL, run
 
 What an agent may do with an MCP connection's tools is set per agent. Each tool has one rule:
 **Allow** sends the call, **Ask** holds it for your approval in
-[Approvals](network-access.md#where-approvals-appear), and **Block** refuses it at once, with an error
+[Notifications](network-access.md#where-approvals-appear), and **Block** refuses it at once, with an error
 the agent can read. Approving a call answers that call only: the agent's
 [network rules](network-access.md#egress-rules) still apply to it, so a deny rule still refuses it. A new grant starts safe: tools that read are allowed and every other tool asks — on
 a Slack Account, every other tool is blocked.
@@ -254,7 +265,7 @@ sets one agent's access, and `dam connection tools` lists each tool with its rul
 --mode` sets one mode for every agent that holds the connection, replacing their own access.
 
 !!! info "Built-in vs. connected tools"
-    Every agent already has built-in tools for managing its own skills, channels, and schedules — those need no setup and are noted on each feature's page. MCP server connections are how you add *more* tools on top of those.
+    Every agent already has built-in tools for its channels, and manages its own skills and schedules with the `dam` command line through the [DAM connection](#dam) — those need no setup and are noted on each feature's page. MCP server connections are how you add *more* tools on top of those.
 
 ## Managing Connections
 
@@ -268,8 +279,7 @@ sets one agent's access, and `dam connection tools` lists each tool with its rul
   grant, so it only appears where there is one — you won't find it under Settings.
 - **Delete everywhere** — **⋯** → **Delete this connection** removes it for every agent. DAM confirms first and lists the agents that will lose it.
   On a GitHub sign-in or app installation card the item reads **Delete this GitHub sign-in** or **Delete
-  this GitHub App installation**, and it deletes every connection made from it too; the confirmation
-  lists those connections and the agents that hold each one.
+  this GitHub App installation**, and it takes the sign-in or installation from every agent that holds it.
 - **Per-user** — your connections are yours alone, never shared with teammates.
 - **Granted per agent** — a connection you own reaches an agent only once you grant it there. Connect once under Settings, then grant it to each agent that should use it.
 - **Two accounts of one service** — an agent can hold two connections to the same service as long as
@@ -292,7 +302,7 @@ sets one agent's access, and `dam connection tools` lists each tool with its rul
 - **GitHub cards** — a GitHub sign-in shows its state on its card: **Expired** with **Sign in again**,
   or **Not finished** with **Sign in**. An app installation whose key no longer works offers **Add a new
   key**. When GitHub refuses one connection but its sign-in still works, that row reads **GitHub refused
-  this access** and offers **Choose access again**.
+  this access** and offers **Change**, to choose that agent's access again.
 - **Which repair you get** — **Re-authenticate** is the OAuth repair; there is no login to re-run for a
   key, so an API-key or custom-header connection offers **Update credential** instead. In practice a
   plain API-key connection doesn't go stale on its own: DAM has no expiry to read for one, so it stays

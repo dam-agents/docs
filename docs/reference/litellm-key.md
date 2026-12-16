@@ -54,6 +54,8 @@ The key looks like `sk-...`.
 
 The key is saved once and reused by every agent you give it to. You can update or remove it any time on the same tab.
 
+If the proxy rejects the key — wrong, revoked or expired — the agent's reply says so straight away and points you to **Settings → Providers**. Replace the key there and send the message again: agents use the new key at once.
+
 ## Video Walkthrough
 
 Prefer to watch? This covers the whole process end to end.

@@ -89,7 +89,7 @@ nothing else. See [network access](../core-concepts/network-access.md) for how r
 
 ## 1. Create the base
 
-Open **Starter kits** and pick the **Knowledge** tab. Two kits build a knowledge base — **LLM Wiki**
+Open **Starter kits** and look under **Knowledge**. Two kits build a knowledge base — **LLM Wiki**
 and **Plain Wiki** — and which you choose is the one decision you can't undo later, so it's worth
 knowing what each actually installs.
 
@@ -272,7 +272,7 @@ first line.
 
 ### Have it read Slack itself
 
-The **Slack Account** card in the connection catalog's **Apps** tab is a different thing from the binding
+The **Slack Account** card in the connection catalog's **Services** tab is a different thing from the binding
 above: it connects *your* Slack account, so the base can search and read Slack as you. It's backed by
 Slack's own MCP server, so it arrives as a set of tools the agent calls. An agent you give it to starts
 **read only**: it can't post or react as you unless you allow that tool by tool, under its **Tool

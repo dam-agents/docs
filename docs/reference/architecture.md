@@ -54,7 +54,7 @@ Every agent reaches the internet only through a **credential gateway** — a sep
 - **Per-user:** Your credentials are yours alone — no other team member can read them or reuse them directly. Note that binding an agent to a channel lets everyone in that conversation drive the agent *using* those credentials; see [Agents in a Channel](#agents-in-a-channel).
 - **Per-service:** Each connected service (GitHub, Anthropic, etc.) is stored separately.
 - **All your agents:** Any agent you own can be granted your connected credentials.
-- **Sub-agents:** A sub-agent runs on one of its parent's model providers. By default that's the only connection it holds; the parent can also give it all of its own connections, or a chosen few, when it starts the sub-agent. Like any agent, it never sees the raw credentials.
+- **Sub-agents:** A [sub-agent](../core-concepts/sub-agents.md) starts with one of its parent's model providers, plus the DAM connection as itself when its parent holds it, and nothing else. The parent can pass on connections it holds, never more; only you grant it anything beyond that. Like any agent, it never sees the raw credentials.
 
 ### Token Management
 
@@ -91,7 +91,7 @@ When your agent tries to reach a service for the first time:
 
 1. The request hits the gateway
 2. The gateway checks if there's a matching egress rule
-3. If no rule exists, the request is **held** and the approval appears under **Approvals** (the bell icon) — unless the turn came from a channel with no session of yours attached, in which case it's refused straight away and recorded there instead (see [Network & Approvals](../core-concepts/network-access.md#approvals))
+3. If no rule exists, the request is **held** and the approval appears under **Notifications** (the bell icon) — unless the turn came from a channel with no session of yours attached, in which case it's refused straight away and recorded there instead (see [Network & Approvals](../core-concepts/network-access.md#approvals))
 4. You decide: **Allow once** (releases just this call), **Always allow…** (a lasting rule for that host/method/path), **Allow all of &lt;host&gt;** (a host-level rule), **Deny** (refuses just this call), or **Always deny…**.
 
 From the CLI the same choices are `dam approval approve` / `deny` — note that the **bare** verb is durable and writes a permanent rule, while `--once` actions only the held call. See the [CLI reference](cli.md#approvals).
@@ -100,14 +100,14 @@ From the CLI the same choices are `dam approval approve` / `deny` — note that 
 
 ## Agents in a Channel
 
-Binding a conversation to an agent is what authorizes it. There is one access model, and it is the same on both messengers:
+Binding a conversation to an agent is what authorizes it. There is one access model:
 
 1. The binding itself is the authorization — anyone the messenger admits to the conversation drives the agent, with no login and no allow-list
 2. Every turn runs on the agent under the **agent's own** credentials
 3. The sender is recorded by Slack user id and labelled in the prompt, so a multi-person conversation stays attributable (a 1:1 DM isn't labelled — there's only one human in it)
 4. The **binding owner's** Terms of Use acceptance gates every turn — the terms bind the party whose credentials run the work, not whoever typed
 
-Linking your messenger identity (`/dam login`) is never needed to drive a turn, or to whisper to an agent with `/dam whisper`. It authorizes the in-chat management commands — `/dam unbind`, `/dam ambient on|off`, `/dam history on|off`, `/dam default <agent>`, `/dam whisper <agent> on|off`, `/dam ignore`, `/dam unignore`, and `/dam delete` — and an owner's link is also what lets their agents DM them. An agent starts posts in Slack channels and group DMs only where it is bound, linked or not. The read-only forms, a bare `/dam ambient`, `/dam default` or `/dam ignore`, and `/dam who`, need no link either. (`/dam bind` needs no prior link; the bind flow signs you in as part of connecting the agent.)
+Linking your messenger identity (`/dam login`) is never needed to drive a turn, or to whisper to an agent with `/dam whisper`. It authorizes the in-chat management commands — `/dam unbind`, `/dam ambient on|off`, `/dam history on|off`, `/dam default <agent>`, `/dam whisper <agent> on|off`, `/dam ignore`, `/dam unignore`, and `/dam delete` — and an owner's link is also what lets their agents DM them. An agent starts posts in Slack channels and group DMs only where it is bound, linked or not; a post anywhere else waits for its owner to approve it under **Notifications**, and then goes out once. The read-only forms, a bare `/dam ambient`, `/dam default` or `/dam ignore`, and `/dam who`, need no link either. (`/dam bind` needs no prior link; the bind flow signs you in as part of connecting the agent.)
 
 Bindings are many-to-many: a conversation can hold several agents, and one agent can be connected to several conversations at once, in any mix of channels, group DMs, and DMs. Each pairing is its own binding, released on its own, and the same agent can't join one conversation twice. A conversation with more than one agent has a **default** — the one a mention with no name reaches.
 

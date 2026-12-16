@@ -32,7 +32,7 @@ Precedence: CLI flag > environment variable > config file.
 **Global flags:**
 
 - `--server <url>` — override the configured server URL for a single call. Available on every networked command **except `dam auth status` and the `dam auth token` subcommands**, which use the configured active host.
-- `--json` — emit machine-readable JSON instead of the default table/summary. Available on most read and mutate commands; handy for scripting. Not available on `auth login`, `auth logout`, `auth token revoke`, `ping`, `dam ssh`, `chat`, `file get`, `file put`, `config set`, `agent create-interactive`, `satellite mcp`, `satellite shell`, or `satellite files`. (`file list` does have it.)
+- `--json` — emit machine-readable JSON instead of the default table/summary. Available on most read and mutate commands; handy for scripting. Not available on `auth login`, `auth logout`, `auth switch`, `auth token revoke`, `ping`, `chat`, `file get`, `file put`, `config set`, `artifact delete`, `artifact download`, `telemetry export`, `satellite mcp`, `satellite shell`, or `satellite files`. (`file list` does have it.)
 
 Precedence for the server URL is flag > `DAM_SERVER` > config file > **error** — there is no default server.
 
@@ -61,13 +61,14 @@ For CI/headless use, set `DAM_TOKEN=<bearer>` instead of logging in. There is no
 For headless/CI use you can mint long-lived API keys:
 
 ```bash
-dam auth token create --name ci-key                 # mint a key; plaintext printed ONCE on stderr
-dam auth token create --name ci --scope agents:operate --agent agent-123 --expires 2026-12-31T00:00:00Z
+dam auth token create --name ci-key --scope agents:read   # mint a key; plaintext printed ONCE on stderr
+dam auth token create --name ci --scope sessions:manage --agent agent-123 --expires 2026-12-31T00:00:00Z
 dam auth token list                                 # list your keys (plaintext never shown again)
 dam auth token revoke key-abcdef12                  # revoke a key; rejected on the next request
 ```
 
-- `--name <name>` is required. `--scope <scope...>` and `--agent <agent-id...>` each take several values after one flag (`--scope agents:read agents:operate`), and repeating the flag works too — both forms add up. Omit `--scope` and you get `agents:operate` alone; a key always carries at least one scope. The valid values are `agents:read`, `agents:operate`, `agents:manage`, `credentials:read`, `credentials:manage`, and `satellites:serve`. `--agent` defaults to every agent you own.
+- `--name <name>` and `--scope <permission...>` are required. Each scope is a permission the key holds, such as `agents:read` or `sessions:manage`. `--scope` takes several after one flag (`--scope agents:read sessions:read`), and repeating the flag works too — both forms add up. A permission to manage something includes reading it. An unknown name is refused with the list of permissions a key may hold, and the server refuses a key that names one it may not hold.
+- Without `--agent`, the key acts as you: it holds its permissions on your account and all your agents. `--agent <agent-id>` makes it act as that one agent instead: it holds `--scope` on that agent, and `--sub-agent-scope <permission...>` on its sub-agents. `dam auth token list` shows what each key acts as.
 - `--expires <iso>` takes an ISO 8601 timestamp.
 - The plaintext token is shown only at creation — copy it immediately, it cannot be recovered.
 - Minted keys carry a **`pk_`** prefix and can be used directly as `DAM_TOKEN`. API-key principals cannot mint further keys.
@@ -82,20 +83,27 @@ dam agent get <name-or-id>                        # Show one agent's details
 dam agent create <name>                          # Create an agent
 dam agent create <name> --provider <id-or-name> --wait  # Start it on one provider; block until it reaches running
 dam agent create <name> --kit <kit>              # Create it from a starter kit (see Starter kits below)
-dam agent create-interactive                     # Interactive setup: name + template + credentials (TTY-only)
+dam agent create <name> --parent <agent>         # Create a sub-agent of one of your agents
 dam agent delete <name-or-id>                     # Delete an agent and all its persistent data (confirms)
 dam agent delete <name-or-id> --yes               # Delete without confirmation
 dam agent restart <name-or-id>                    # Restart the agent (its home survives)
+dam agent sleep <name-or-id>                      # Put the agent to sleep; its next use wakes it
+dam agent wake <name-or-id>                       # Wake a sleeping agent
+dam agent disable <name-or-id>                    # Stop the agent; nothing starts it until you enable it
+dam agent enable <name-or-id>                     # Enable a disabled agent; it wakes on its next use
 dam agent update <name-or-id> --harness <name> --model <provider>/<model>  # Set its default harness and model
 dam agent models <name-or-id>                     # List the models its providers offer
 ```
 
 - `create` flags: `--template <id>` (defaults to the install's default template), `--provider <id-or-name>`, `--harness <name>`, `--model <provider>/<model id>`, `--setting id=value` (repeatable; needs `--model`), `--description <text>`, `--env KEY=VAL` (repeatable), `--wait`, `--timeout <seconds>` (default 120), `--json`. The output names the provider it granted and what the agent starts on.
 - A named `--provider` is the only provider the agent is granted, and it starts on a harness that provider runs. Without one, it gets your preferred provider, the one `dam connection list --providers` marks `preferred`.
-- `--provider` names a **model-provider connection**, by connection id or by a name unique among your providers — `dam connection list` shows both. An unknown, ambiguous, non-provider or inactive `--provider` is refused **before** the agent is created, so a wrong flag costs nothing. Resolving a *name* reads your connections, which needs `credentials:read`; pass a connection id to create with `agents:manage` alone. `dam agent create-interactive` collects the provider for you and needs neither flag.
+- `--provider` names a **model-provider connection**, by connection id or by a name unique among your providers — `dam connection list` shows both. An unknown, ambiguous, non-provider or inactive `--provider` is refused **before** the agent is created, so a wrong flag costs nothing. Resolving a *name* reads your connections, which needs `credentials:read`; pass a connection id to create with `agents:manage` alone.
 - `update` sets the agent's defaults: `--harness`, `--model` (named the way `dam agent models` lists them), `--setting id=value` (repeatable), `--profile <name-or-id>` to run the chat default on one of your profiles, and `--kind chat|channel|scheduled` to say which default you're setting (default `chat`). `--name` renames the agent. It also grants or removes providers with `--provider` / `--remove-provider`; removing one that a default used moves that default and says so. `--tool-approval ask|auto|bypass` sets how every session of the agent approves tool calls unless the session picked its own (`bypass` runs every tool unasked); `--tool-approval default` removes it.
+- `--parent <agent>` makes a sub-agent of that agent, by name or ID. It runs on its parent's template and starts with one model provider its parent holds. The flags that would give it a template, kit, provider, connection, setting or environment variable are refused with it. A sub-agent has no sub-agents of its own. See [Sub-agents](../core-concepts/sub-agents.md).
+- `dam agent list` adds a `PARENT` column when one of the agents is a sub-agent. Deleting an agent deletes its sub-agents too, and `dam agent delete` names them when it asks.
+- `disable` stops the agent, and nothing starts it — no chat, channel message or schedule — until it is enabled. Its settings, schedules, channels and sessions stay as they are. `wake` doesn't enable a disabled agent. The owner and the agent's editors can run `disable` and `enable`; an agent can't.
 - `--wait` is available on `create` and `restart`; pair with `--timeout` to change the 120s default.
-- `--json` on `list`, `get`, `delete`, and `restart` for machine-readable output.
+- `--json` on `list`, `get`, `delete`, `restart`, `sleep`, `wake`, `disable` and `enable` for machine-readable output.
 
 ### Templates
 
@@ -136,7 +144,7 @@ dam connection disconnect <id-or-name>            # Remove a connection (deletes
 dam connection grant <agent> --connection <id>    # Grant one or more connections to an agent (repeatable; at least one)
 dam connection revoke <agent> --connection <id>   # Revoke connections from an agent (repeatable; at least one; idempotent)
 dam connection default <agent> --connection <id-or-name>  # Which of an agent's accounts on one host it acts as by default
-dam connection scope <id-or-name>                 # Show or limit what a GitHub connection reaches, or an MCP connection's tool access
+dam connection scope <id-or-name>                 # Show or limit what a GitHub connection reaches, an MCP connection's tool access, or what an agent may do on DAM
 dam connection tools <id-or-name>                 # List an MCP connection's tools, split into tools that read and tools that write
 ```
 
@@ -155,6 +163,8 @@ When an agent holds several GitHub accounts on one host, or several Object Stora
 - `--from <sign-in>` — make another connection from a GitHub sign-in or GitHub App installation you already have, with its own scope flags.
 
 **Tool access on MCP connections.** Each agent you grant an MCP connection has its own tool access: a rule of `allow`, `ask` (the call waits for your approval) or `block` for the tools that read, one for every other tool, and optionally one per tool. A new grant starts safe: on a Slack Account the agent reads and can't write; on another MCP server it reads and asks before anything else. It never starts looser than the connection's mode. `dam connection grant` prints what the agent starts with. Change it with `dam connection scope <connection> --agent <agent>` and `--read <rule>`, `--write <rule>`, `--tool <name>=<rule>` (repeatable) or `--reset-tool <name>`; `dam connection tools <connection> --agent <agent>` shows each tool's rule. `dam connection scope <connection> --mode <mode>` sets the mode for every agent that holds the connection now, in place of their own tool access.
+
+**What an agent may do on DAM.** On the **DAM** connection, `dam connection scope <connection> --agent <agent>` shows what that agent may do there. `--as-itself` makes the agent use DAM as itself, with a key of its own, and `--as-owner` makes it act as you again; an agent that has Agent Editors can't act as you. An agent that acts as itself has a switch for each kind of thing its key may do, such as managing its schedules or its sub-agents, and the command lists them by name. `--switch-off <switches>` and `--switch-on <switches>` (comma-separated, repeatable) change them, and `--all-switches-on` turns every one on.
 
 Provider templates also declare their own required inputs, each exposed as its own flag — e.g. `--host`/`--url`, `--client-id`/`--client-secret`, `--header-name`/`--value`/`--value-format`/`--env-name`, `--ca-data`, or **Object Storage**'s `--endpoint`/`--bucket`/`--access-key-id`/`--secret-access-key`. Run `dam connection connect <provider> --help` for the set that applies. Leave a secret off and the command opens a DAM web page where you enter it (sign in as the same user; the link works once), then waits for it to be saved; other missing inputs are prompted for.
 
@@ -219,6 +229,7 @@ dam network list <agent>                               # List network access rul
 dam network create <agent> --host api.example.com      # Add a rule (default method/path '*', verdict allow)
 dam network update <rule-id>                           # Update an existing rule
 dam network revoke <rule-id>                           # Remove a rule
+dam network copy <sub-agent> --host api.example.com    # Copy its parent's rules for one host to a sub-agent
 dam network preset <agent>                             # Show the agent's effective preset
 dam network apply-preset <agent> --preset <none|trusted|all> [-y]  # Apply a network preset ('all' needs -y when scripting)
 dam network trusted-hosts                              # Platform-wide hosts seeded by the 'trusted' preset
@@ -227,6 +238,8 @@ dam network trusted-hosts                              # Platform-wide hosts see
 `network create` flags: `--host <h>` (required), `--method <m>` (default `*`), `--path <p>` (default `*`), `--verdict allow|deny` (default `allow`), `-y, --yes` (skip the path-level restart confirmation), `--json`. A rule for a service that isn't on port 443 can't be created from the CLI — add it under **Network access** in the agent's settings, where the host field takes `host:port`.
 
 `network update` flags: `--method <m>`, `--path <p>`, `--verdict allow|deny`, `-y, --yes`, `--json` — partial, so pass only the fields you want to change. Updating a rule marks it manual.
+
+`network copy` copies the parent's allow and deny rules for one host to the sub-agent; a wildcard host is refused. The sub-agent's own rules stay as they are, and a copy that would change one of them, or lift a deny there, is refused. It takes `-y, --yes` (skip the restart confirmation) and `--json`.
 
 `apply-preset` replaces only the rules the **preset** put there — rules you created by hand and rules derived from connections are preserved. The CLI prints that reminder before applying.
 
@@ -275,9 +288,9 @@ dam channel slack disconnect <agent> --channel-id <C0…>     # Unbind one of se
 - A conversation may hold **several** agents, and an agent may hold **several** Slack bindings at once — the pairing is what's unique, so the same agent can't join one conversation twice. `disconnect` takes `--channel-id` to say which binding to release; it is required once the agent has more than one connected, and optional when it has just one. `disconnect` is idempotent — an agent that isn't connected exits 0.
 - **The binding is the authorization**: anyone Slack admits to the conversation drives the agent, and every turn runs under the **agent's own** credentials. There is no per-person mode and no allow-list. See [Who can drive the agent](../integrations/slack.md#who-can-drive-the-agent).
 - `--ambient` starts the binding in [ambient mode](../integrations/slack.md#ambient-mode) — the agent reads along and may reply without being mentioned. Omit it and a new binding starts with ambient **off**. Against a server too old to understand ambient, the connect **fails loudly** rather than silently landing mentions-only.
-- **Re-running `connect` for the same agent and channel updates that binding in place**, which is how you change its modes from the CLI — no disconnect needed. It changes only the modes you name — `--ambient`/`--no-ambient`, and `--history`/`--no-history`, which lets the agent read the channel's older messages and threads — and a mode you leave out keeps its setting. Connecting a *further* channel to the same agent adds a binding instead of replacing one, and so does connecting a *different* agent to a channel that already has one — a conversation can hold several agents (see [Slack](../integrations/slack.md#several-agents-in-one-conversation)). Note the in-chat `/dam bind` is stricter: it refuses an agent already connected to that conversation rather than updating it.
+- **Re-running `connect` for the same agent and channel updates that binding in place**, which is how you change its modes from the CLI — no disconnect needed. It changes only the modes you name — `--ambient`/`--no-ambient`, `--history`/`--no-history`, which lets the agent read the channel's older messages and threads, and `--post-only`/`--no-post-only`, which lets the agent post and edit its posts there while nobody in the channel can talk to it and it reads nothing — and a mode you leave out keeps its setting. Connecting a *further* channel to the same agent adds a binding instead of replacing one, and so does connecting a *different* agent to a channel that already has one — a conversation can hold several agents (see [Slack](../integrations/slack.md#several-agents-in-one-conversation)). Note the in-chat `/dam bind` is stricter: it refuses an agent already connected to that conversation rather than updating it.
 - **There's no `default` subcommand.** Which agent unnamed mentions reach is set in-chat with `/dam default <agent>`.
-- `dam channel list` prints `TYPE`, `IDENTIFIER`, `AMBIENT`, and `HISTORY`.
+- `dam channel list` prints `TYPE`, `IDENTIFIER`, `AMBIENT`, `HISTORY`, and `POST ONLY`.
 - **A new binding needs your Slack account linked, and you and the bot both in the channel.** The CLI doesn't link it for you: run `/dam login` once in Slack. **Binding from the CLI doesn't link your Slack identity**, which the in-chat `/dam unbind`, `/dam ambient on|off`, `/dam default <agent>`, `/dam whisper <agent> on|off`, `/dam ignore`, `/dam unignore`, and `/dam delete` all require. Run `/dam login` once in the channel. Driving the agent itself never needs a link. Your agent needs it, though, to DM you on its own.
 
 ### Approvals
@@ -296,7 +309,7 @@ dam approval deny <id> --once                           # Deny only this held ca
 
 - `list` flags: `--status pending|resolved|expired|all` (default `pending`), `--limit <n>` (1–500).
 - `--once` and `--entire-host` are mutually exclusive.
-- The web UI offers the same choices under **Approvals** (the bell icon) with other names: `--once` is
+- The web UI offers the same choices under **Notifications** (the bell icon) with other names: `--once` is
   **Allow once**, bare `approve` is **Always allow…**, `--entire-host` is **Allow all of &lt;host&gt;**,
   `deny --once` is **Deny**, and bare `deny` is **Always deny…**.
 
@@ -336,8 +349,11 @@ dam schedule reset-session <schedule-id>   # Reset the session a continuous sche
 - `--daily <HH:MM>` — run daily at a 24-hour time
 - `--every <interval>` — run every N minutes (`Nm`) or hours (`Nh`)
 - `--rrule <body>` — a raw RFC 5545 RRULE body (e.g. `FREQ=WEEKLY;BYDAY=MO;BYHOUR=7;BYMINUTE=0`)
+- `--cron <expr>` — legacy: a five-field cron expression, always in UTC. It takes none of `--weekdays`, `--timezone` or `--quiet-window`, and the schedule it makes can't be edited later
 
-Or pass `--once` with `--at "YYYY-MM-DD HH:MM"` (in `--timezone`) or `--now` for a task that runs one time, in a fresh session. A one-time task takes none of the recurrence, quiet-window, session-mode or precheck flags.
+Or pass `--once` with `--at "YYYY-MM-DD HH:MM"` (in `--timezone`) or `--now` for a task that runs one time, in a fresh session. A one-time task takes none of the recurrence, quiet-window, session-mode or precheck flags. `--in-session continue` runs it as a new turn in an existing session instead, and `--in-session report` runs it fresh and hands the result back to that session. `--session <id>` names the session; run from inside an agent's session, it defaults to that one.
+
+`create` also takes `--session-title <title>`, the title of the sessions the schedule opens.
 
 Additional flags (on both `create` and `update`):
 
@@ -366,11 +382,15 @@ dam chat <agent>                       # New chat
 dam chat <agent> --continue            # Continue your most recent chat
 dam chat <agent> --resume <session-id> # Resume a specific session
 dam session list <agent>               # List all sessions for an agent (`dam session <agent>` works too)
+dam session list <agent> --running     # Only the sessions with a turn running now
+dam session rename <agent> <session-id> --title "Nightly report"   # Set a session's title (--clear drops it)
 dam session show <agent> <session-id>  # A session's messages and tool calls, and whether a turn is running
 dam session show <agent> <session-id> --follow   # ...and keep printing new ones until stopped
 ```
 
-`dam chat` is a chat session from your own terminal, the same as one in the web UI: the sessions list shows it, and either side can continue it. A new chat is made on its first prompt. The reply streams in, with one line for each tool call, and a permission request is asked at the prompt. A form the agent draws for the web chat shows as one line that points you there. Ctrl+C stops a running turn, and Ctrl+C at an empty prompt or Ctrl+D leaves without stopping anything. If the connection drops, the CLI reconnects to the same session, shows what the agent did in between, and sends again a prompt the agent never received. `--harness <name>`, `--model <provider>/<model id>` and `--setting id=value` (repeatable) choose what a new chat runs on; a continued or resumed chat keeps its own. Short flags: `-c` (`--continue`), `-r` (`--resume`). See [Chat via CLI](../core-concepts/sessions.md#chat-via-cli).
+`dam chat` is a chat session from your own terminal, the same as one in the web UI: the sessions list shows it, and either side can continue it. A new chat is made on its first prompt. The reply streams in, with one line for each tool call, and a permission request is asked at the prompt. A form the agent draws for the web chat shows as one line that points you there. Ctrl+C stops a running turn, and Ctrl+C at an empty prompt, Ctrl+D or `/exit` leaves without stopping anything. If the connection drops, the CLI reconnects to the same session, shows what the agent did in between, and sends again a prompt the agent never received. `--harness <name>`, `--model <provider>/<model id>` and `--setting id=value` (repeatable) choose what a new chat runs on; a continued or resumed chat keeps its own. Short flags: `-c` (`--continue`), `-r` (`--resume`). See [Chat via CLI](../core-concepts/sessions.md#chat-via-cli).
+
+Run from inside an agent's own session, a few `dam session` commands work on that session by default: `dam session current` prints its id, `dam session list` marks it with `*`, and `dam session rename <agent>` without a session id renames it. `dam session send <agent> <session-id> <message>` lets an agent send a message from its session into another of its own chat sessions; a running session takes it during its current turn, and an idle one starts a turn with it.
 
 ### Headless runs
 
@@ -443,16 +463,26 @@ dam file put <agent> <local> <remote>  # Upload a single file to the agent
 
 ### Artifacts
 
-See and change who can open an [artifact](../core-concepts/artifacts.md) you own.
+Publish, read, share and delete [artifacts](../core-concepts/artifacts.md).
 
 ```bash
+dam artifact list                                    # Your artifacts (--agent, --folder, --search to narrow)
+dam artifact get <artifact-id>                       # An artifact's details
+dam artifact download <artifact-id> -o report.pdf    # Save its file (--version <n> for an older one)
+dam artifact create <file> --title "Weekly report" --agent <agent>   # Publish a file; it starts private
+dam artifact update <artifact-id> [<file>]           # Publish a new version, or change its title, icon or folder
+dam artifact delete <artifact-id>                    # Delete it: every version and its share link
+dam artifact folder list                             # Your folders (also create, rename, delete)
 dam artifact share <artifact-id>                     # Show who can open it
 dam artifact share <artifact-id> --add ada@example.com   # Share it with a named person (repeatable)
 dam artifact share <artifact-id> --remove ada@example.com   # Take someone off the list (repeatable)
 dam artifact share <artifact-id> --private           # Make a public artifact private
+dam artifact share <artifact-id> --public            # Let anyone with the link open it
 ```
 
-Adding a person makes the artifact restricted to its viewers. Only the web app's Share dialog turns a restricted artifact private or public again. On an interactive page you can only remove viewers here; add them in the Share dialog.
+`update` keeps the share link. A file of another kind is a new artifact, so publish it with `create`. `dam artifact data` reads and writes the page data of an interactive page. `create` and `share` take `--expires-in-hours <hours>` to delete the artifact for good that many hours from now; on `share`, `0` removes the date.
+
+Adding a person makes the artifact restricted to its viewers. Only the web app's Share dialog turns a restricted artifact private or public again. On an interactive page you can only remove viewers here; add them, or make the page public, in the Share dialog. Only a person signed in with `dam auth login` adds and removes viewers: an API key, an agent's own included, can make an artifact private or public, and leaves a restricted one alone.
 
 ### Usage metrics
 
@@ -463,6 +493,22 @@ dam metrics <agent> --since 168 --json  # Last 7 days, machine-readable
 ```
 
 - `--since <hours>` is the lookback window (max 720; defaults to all time), `--limit <n>` caps how many recent calls are included (default 100, max 1000).
+- The report shows spend by model, by sub-agent and by session.
+
+### Telemetry
+
+```bash
+dam telemetry <agent> --session <id>          # The turns a session ran, with the cost DAM measured
+dam telemetry export <agent> --session <id>   # A session's logs as newline-delimited JSON (--signal spans for spans)
+```
+
+Both take `--since <hours>` for the lookback window. A turn's cost counts the agent's own calls, not its sub-agents'.
+
+### Outages
+
+```bash
+dam outage list    # Model provider outages and your outage alerts, as the bell shows them
+```
 
 ### Spend
 
@@ -474,7 +520,7 @@ dam spend limit set --me --usd 50        # One daily limit for all your agents t
 dam spend limit clear <agent>            # Remove an agent's limit (--me: yours)
 ```
 
-A limit can also sit on one connection: `--connection <id-or-name> --amount <n>`, for one agent or, with `--me`, all of them, in that connection's own unit. The Claude subscription and Bob count only in a connection limit. Days are UTC days.
+A limit can also sit on one connection: `--connection <id-or-name> --amount <n>`, for one agent or, with `--me`, all of them, in that connection's own unit. The Claude subscription and Bob count only in a connection limit. Days are UTC days. A sub-agent's spend also counts against its parent's limits, and `dam spend status <sub-agent>` shows those too.
 
 ### Terms of Use
 
