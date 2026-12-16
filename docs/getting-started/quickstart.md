@@ -43,7 +43,7 @@ Everything else can be left as it is and changed later.
 
 <figure class="tour-shot" markdown>
 ![An agent chat: your message, the steps the agent took, and its reply](../assets/quickstart-chat.png)
-<figcaption>The chat. Each step the agent takes shows as a line you can expand.</figcaption>
+<figcaption>The chat. The agent's steps fold into one line: open it to see each step.</figcaption>
 </figure>
 
 

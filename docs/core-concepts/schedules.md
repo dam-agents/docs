@@ -19,7 +19,7 @@ Schedules let you define automated tasks that fire on a timer:
 ## Creating a Schedule
 
 <figure class="tour-shot" markdown>
-![The schedule form: name, repeat, time, days, timezone, quiet hours and prompt](../assets/schedule-form.png)
+![The schedule form: name, repeat, time, days, timezone, prompt and the model it runs on, with More options folded below](../assets/schedule-form.png)
 <figcaption>The schedule form.</figcaption>
 </figure>
 
