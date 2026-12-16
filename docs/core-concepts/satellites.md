@@ -57,7 +57,9 @@ under `/mnt/sat` shortly after you add it, and each session that starts after th
 ## What the agent can do
 
 The agent sees each of the satellite's tools. A call that finishes quickly returns its result straight
-away. A longer one keeps running on the machine, and its outcome comes back to the agent when it's done.
+away. A longer one keeps running on the machine, and when it's done its outcome comes back in the session
+that made the call, after any reply already in progress there. Only if that session is gone does the
+outcome open a new one.
 A call to a satellite that's offline or shutting down is refused rather than queued, and so is one that
 would take it over its limit of jobs at once.
 
