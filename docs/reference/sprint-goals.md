@@ -1,92 +1,60 @@
-<div class="welcome-hero" markdown>
-
-<p class="welcome-eyebrow">Updated every two weeks</p>
-
 # Sprint goals
 
-<p class="welcome-lead">What the DAM team is working on in the next two weeks, one level below the <a href="../roadmap/">roadmap</a>.</p>
-
-</div>
+What the DAM team is working on in each two-week sprint, one level below the [roadmap](roadmap.md). Every sprint ends with a release.
 
 <div class="sprint-picker">
   <label for="sprint-select">Sprint</label>
   <select id="sprint-select">
-    <option value="2026-12-02" selected>December 2 – December 16 (current)</option>
+    <option value="2026-12-30">December 30 – January 13 (next)</option>
+    <option value="2026-12-16" selected>December 16 – December 30 (current)</option>
+    <option value="2026-12-02">December 2 – December 16</option>
   </select>
+</div>
+
+<div class="sprint" data-sprint="2026-12-16" markdown>
+
+<p class="sprint-when">In progress · ships as the December 30 release</p>
+
+**Cleanup over the holidays**
+
+With much of the team away, this sprint is for cleanup: fixing bugs, smoothing rough edges and finishing work already under way, rather than starting big new features.
+
+</div>
+
+<div class="sprint" data-sprint="2026-12-30" markdown>
+
+<p class="sprint-when">Planned · ships as the January 13 release</p>
+
+**1. Share an agent read-only**
+
+Let other people, and their agents, ask your agent questions without being able to change it. It works without Slack, you see who asked what, and you can take the access back. Tracked in [#7636](https://github.com/dam-agents/dam/issues/7636){:target="_blank"}.
+
+**2. Speak to an agent instead of typing**
+
+Talk to your agent in the web chat, or send it a voice message in Slack, and it gets what you said as a prompt. You can fix what was heard before it's sent, and your audio stays within the limits DAM already keeps for your data. Tracked in [#7635](https://github.com/dam-agents/dam/issues/7635){:target="_blank"}.
+
+*If there's time:* decide where the built-in assistant lives in DAM and how you see it act for you. Tracked in [#6564](https://github.com/dam-agents/dam/issues/6564){:target="_blank"}.
+
 </div>
 
 <div class="sprint" data-sprint="2026-12-02" markdown>
 
-<p class="sprint-status">In progress · ships as the next release</p>
+<p class="sprint-when">Ended with the <a href="https://github.com/dam-agents/dam/releases/tag/v0.3.7" target="_blank">v0.3.7 release</a></p>
 
-<div class="grid cards sprint-goals" markdown>
+**1. Owners stay in control of what their agent can do and share**
 
-- :material-shield-account:{ .lg } **1. Owners stay in control of what their agent can do and share**
+Give each agent only the access it needs, work out what people other than the owner can do through an agent in Slack, and let an owner tell whether an agent is safe to trust with sensitive data.
 
-    ---
+**2. Everything works from Slack, without leaving it**
 
-    When an agent is shared, or answers people in a Slack channel, its owner should decide what it can reach and who can act through it.
+Let a new user create their DAM account and first agent without leaving Slack.
 
-    **Working on**
+**3. New users understand DAM**
 
-    - Giving each agent **only the access it needs**, set per agent for each connection, including a connection's MCP tools, GitHub and DAM itself
-    - Working out **what people other than the owner can do** through an agent they talk to in Slack, such as using the owner's connections or changing who sees the owner's artifacts
-    - Letting an owner **tell whether an agent is safe** to trust with sensitive data
-
-    <span class="sprint-roadmap" markdown>:material-map-marker-path: Roadmap: *Each agent gets only the access it needs* · *Owners decide what other people can do through their agent in Slack*</span>
-
-- :material-slack:{ .lg } **2. Everything works from Slack, without leaving it**
-
-    ---
-
-    Slack is one of the main places people use DAM.
-
-    **Working on**
-
-    - Letting a new user **create their DAM account and first agent without leaving Slack**
-
-    <span class="sprint-extra" markdown>If there's time: smaller fixes to how agents behave in threads.</span>
-
-    <span class="sprint-roadmap" markdown>:material-map-marker-path: Roadmap: *Slack is a first-class place to work with DAM*</span>
-
-- :material-account-star:{ .lg } **3. New users understand DAM**
-
-    ---
-
-    New users, especially people who aren't technical, should know what DAM is for them from the first screen.
-
-    **Working on**
-
-    - A **short welcome** that says what DAM is, what data they may use with it, and what it costs
-
-    <span class="sprint-extra" markdown>If there's time: polish the starter kits page and an agent's landing page.</span>
-
-    <span class="sprint-roadmap" markdown>:material-map-marker-path: Roadmap: *A new user gets a first useful result in their first session*</span>
-
-</div>
+A short welcome that says what DAM is, what data you may use with it, and what it costs.
 
 </div>
 
 ## How sprint goals work
 
-<div class="grid cards sprint-how" markdown>
-
-- :material-map-outline: **Roadmap vs. sprint**
-
-    ---
-
-    The [roadmap](roadmap.md) shows the broad direction, *Now, Next and Later*. Each sprint picks **two or three goals** that move those items forward.
-
-- :material-compass-outline: **Themes, not promises**
-
-    ---
-
-    Goals say what we're trying to get done, not exactly which changes ship. A goal can **carry over** or change halfway through as we learn.
-
-- :material-text-box-check-outline: **What actually shipped**
-
-    ---
-
-    Each sprint ends with a release. When it does, you can still pick it from the **Sprint** menu, with a link to the [release notes](https://github.com/dam-agents/dam/releases){:target="_blank"}.
-
-</div>
+Each sprint picks two or three goals that move the [roadmap](roadmap.md) forward. Goals say what we're trying to get done, not exactly what ships: a goal can carry over or change as we learn. Past sprints stay in the **Sprint** menu, and the [release notes](https://github.com/dam-agents/dam/releases){:target="_blank"} say what shipped.
