@@ -33,6 +33,10 @@ Let other people, and their agents, ask your agent questions without being able 
 
 Talk to your agent in the web chat, or send it a voice message in Slack, and it gets what you said as a prompt. You can fix what was heard before it's sent, and your audio stays within the limits DAM already keeps for your data. Tracked in [#7635](https://github.com/dam-agents/dam/issues/7635){:target="_blank"}.
 
+**3. Owners decide what their agents can reach and use**
+
+Your agent asks you only about the network requests that matter: new agents can reach the sites most owners allow, known ad and tracker sites are blocked, and DAM decides about sites no rule covers without asking you. You can also hold an agent to the models you pick, so it never switches to another model on its own. Tracked in [#7691](https://github.com/dam-agents/dam/issues/7691){:target="_blank"} and [#7689](https://github.com/dam-agents/dam/issues/7689){:target="_blank"}.
+
 *If there's time:* decide where the built-in assistant lives in DAM and how you see it act for you. Tracked in [#6564](https://github.com/dam-agents/dam/issues/6564){:target="_blank"}.
 
 </div>
