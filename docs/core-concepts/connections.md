@@ -32,7 +32,7 @@ The rest of this page covers **Connections**. Providers live on the **Providers*
 
 Connection credentials (OAuth tokens and API keys) are stored outside your agent and injected onto outbound requests by a paired gateway that sits between the agent and the internet. The agent never holds the raw token — even if compromised, it can't leak your keys.
 
-Every credential your agent uses on the wire — provider API keys, GitHub tokens, custom headers — is a Connection. (Private-registry credentials are the one exception; you set those on the agent itself.)
+Every credential your agent uses on the wire — provider API keys, GitHub tokens, custom headers — is a Connection.
 
 ## OAuth Connections
 

@@ -2,18 +2,11 @@
 
 Allowing your agent to call an external service.
 
-The key idea: **you never put the real API key in your image.** You give DAM the key once, and it injects it securely at request time so the key never actually sits inside the running agent.
-
-There are two pieces.
-
-### 1. Your image
-
-Your Dockerfile needs no key and no placeholder for it. Don't set the key's variable there: the
-connection below sets it.
+The key idea: **you never give the real API key to your agent.** You give DAM the key once, and it injects it securely at request time so the key never actually sits inside the running agent.
 
 DAM makes its CA available to your tools at startup, so common HTTP clients — Python's `requests`/`httpx`, Go, Node — trust the network automatically. No extra certificate configuration is needed.
 
-### 2. A credential, created in the UI
+### A credential, created in the UI
 
 On the **Connections** page click **Add connection**, open the **Custom headers** tab, and click **New** on the card:
 

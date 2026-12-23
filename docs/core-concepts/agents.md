@@ -63,10 +63,10 @@ finishes.
 | Connections and egress rules | |
 | Packages installed outside `$HOME` (apt, system-level), until a platform update replaces the system image | |
 
-!!! tip "Bake long-term dependencies into an image"
-    Anything your agent needs permanently — system packages, tools installed at runtime — should go
-    into a custom image or under `$HOME`. System packages survive hibernation, but a platform update
-    that replaces the system image starts them over.
+!!! tip "Keep long-term dependencies in your home directory"
+    Anything your agent needs permanently, such as tools it installs at runtime, belongs under
+    `$HOME`. System packages survive hibernation, but a platform update that replaces the system image
+    starts them over.
 
 ## Compute budget and resources
 
@@ -265,7 +265,7 @@ confirmation tells you which case you're in.
 If you don't apply it, DAM moves an agent made from a template onto the template's current image by
 itself, without interrupting it: a sleeping agent at once, a running one once it next goes idle. If the
 agent won't start on the new image, DAM moves it back and doesn't try that image again. An agent made
-from a custom image or a starter kit is never moved.
+from a starter kit that brings its own image is never moved.
 
 An agent can also be behind in a way that costs it something silently. Where its runtime is too old to
 accept configuration you granted it — network access, credentials, files, MCP servers, skills — it
