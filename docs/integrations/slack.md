@@ -572,7 +572,7 @@ already in.
 |---------|----------|
 | There's no **DAM** app to invite, or `/dam` isn't a command here | The app isn't installed in this workspace — [request it](#is-dam-in-your-slack-workspace) |
 | Bot doesn't respond in a channel | Make sure you **`@mention`** it, and that the conversation is bound (`/dam bind`) |
-| "This conversation isn't connected" / "No instance connected to this channel" | Run `/dam bind` to connect one of your agents |
+| "No agent is connected to this channel yet" / "This channel isn't connected to an agent" | Click **Connect an agent** in the note, or run `/dam bind`, to connect one of your agents |
 | Binding refused as already connected | That **same** agent is already connected here — binding a *different* one is allowed and adds it |
 | A mention with no name reached nobody | The conversation has no [default agent](#several-agents-in-one-conversation) — its owner can set one with `/dam default <agent>` |
 | The wrong agent answered | Start the message with the agent's name; an unknown or ambiguous name falls back to the default |

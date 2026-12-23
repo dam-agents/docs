@@ -7,7 +7,7 @@ own terminal with `dam chat` (see [Chat via CLI](#chat-via-cli)).
 
 Open your agent in the DAM UI and type a message. A new session is created automatically.
 
-- **Resume** — each agent's sessions are listed under it in the left sidebar; click one to continue
+- **Resume** — the **Sessions** list in the left sidebar shows your recent sessions; click one to continue
 - **New chat session** — click the agent's row in the sidebar; starts fresh
   conversation context (workspace files are unchanged)
 - **History** — scroll up to see the conversation including tool calls and file changes. A session
@@ -80,14 +80,7 @@ next batch.
     closing the tab — doesn't lose it. Anything you'd **attached** doesn't survive a reload: the draft
     comes back as text, with a note naming the attachments you'll need to add again.
 
-!!! note "An older agent shows polled data"
-    Sessions and files normally update live. An agent still running an image from before that shipped
-    can't push updates, so DAM falls back to polling. Where an update for the agent's image is
-    available, a notice above the conversation says so — *This agent's version is too old for live
-    updates, so the session list and files can take a few seconds to update.* — and offers **Update**.
-    Everything still works, just less promptly.
-
-!!! note "An older agent may also be missing configuration"
+!!! note "An older agent may be missing configuration"
     Where an agent's runtime is too old to accept something you granted it — network access, credentials,
     files, MCP servers, skills — a notice above the conversation says which kinds it's **running
     without**, and its row and chat header carry a **Missing config** badge. The notice offers

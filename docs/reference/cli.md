@@ -295,7 +295,7 @@ dam channel slack disconnect <agent> --channel-id <C0…>     # Unbind one of se
 
 ### Approvals
 
-The human-in-the-loop inbox — requests your agents are waiting on (held tool calls, network prompts).
+The requests your agents are waiting on you for: held tool calls and network prompts.
 
 ```bash
 dam approval list                                      # Pending requests across all your agents
