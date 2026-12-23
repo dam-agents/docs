@@ -164,8 +164,8 @@ is for separate knowledge or separate credentials rather than for separate chann
     An agent you grant a Slack Account starts **read only**: it can search and read, and every tool
     that posts, reacts or edits is blocked. To let one agent post, open its **Tool access** for the
     connection (see [Tool access per agent](#tool-access-per-agent)) and set **Tools that post or
-    change** to **Ask** — each post then waits for your approval, shown as the message itself with
-    **Post** and **Don't post** — or to **Allow**. It's set per agent, so another agent you grant the
+    change** to **Ask** — each post then waits for your approval, shown as the message itself under a
+    title that says where it goes, with **Allow once** and **Deny** — or to **Allow**. It's set per agent, so another agent you grant the
     same connection starts read only again.
 
 Unless your operator registered a Slack app for everyone, you supply an OAuth client id and secret from
