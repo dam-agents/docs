@@ -76,4 +76,4 @@ disabled and says so.
     Everything under `/home/agent` — your work, `$HOME`, installed language packages — comes back
     after a sleep. Software installed *outside* your home directory (system packages, `/usr/local`)
     survives a sleep too, but a platform update that replaces the system image starts it over, and
-    `/tmp` is emptied at every start. Bake what you need for good into a custom image.
+    `/tmp` is emptied at every start. Keep what you need for good under your home directory.
