@@ -163,9 +163,9 @@ is for separate knowledge or separate credentials rather than for separate chann
 !!! note "Read only until you let it post"
     An agent you grant a Slack Account starts **read only**: it can search and read, and every tool
     that posts, reacts or edits is blocked. To let one agent post, open its **Tool access** for the
-    connection (see [Tool access per agent](#tool-access-per-agent)) and set **Tools that post or
-    change** to **Ask** — each post then waits for your approval, shown as the message itself under a
-    title that says where it goes, with **Allow once** and **Deny** — or to **Allow**. It's set per agent, so another agent you grant the
+    connection (see [Tool access per agent](#tool-access-per-agent)) and pick **Ask before changes** —
+    each post then waits for your approval, shown as the message itself under a title that says where it
+    goes, with **Allow once** and **Deny** — or **Allow everything**. It's set per agent, so another agent you grant the
     same connection starts read only again.
 
 Unless your operator registered a Slack app for everyone, you supply an OAuth client id and secret from
@@ -254,9 +254,11 @@ a Slack Account, every other tool is blocked.
 
 To change it, click **Tool access** on the connection's row in the agent's **Connections** settings, or
 beside the agent's name in the list of agents inside the connection's row under **Settings →
-Connections**. The dialog sets **Tools that read** and **Tools that post or change**, and you can open
-a group to give a single tool its own rule. A tool the server adds later follows **Tools that post or
-change**. A change for one agent never reaches another, and only you, the connection's owner, can make
+Connections**. The dialog asks one choice: **Read only** (it reads, and every other tool is blocked),
+**Ask before changes** (it reads freely and asks you before it posts or changes anything), **Allow
+everything** (it never asks), or **Custom**, which lists the tools under **Reads** and **Posts or
+changes** so you can give each one **Allow**, **Ask** or **Block**. The first three reset every tool. A
+tool the server adds later counts as one that posts or changes. A change for one agent never reaches another, and only you, the connection's owner, can make
 it. An MCP server you connected with no sign-in or credential has no tool access to set: every tool is
 allowed.
 

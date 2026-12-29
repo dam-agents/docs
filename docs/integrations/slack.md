@@ -326,8 +326,8 @@ Images and other files travel by different routes, so they have separate rules.
 **Everything else** is saved into the agent's workspace and handed over as a file path, so the agent
 can open it with ordinary tools rather than having to read it as a picture:
 
-- **Up to 20 MB per file, and 20 MB per message.** Over either and the file is left out with a
-  reason; send them a few at a time.
+- **Up to 20 MB per file, and 20 MB per message, arrive with the message.** A bigger file isn't left
+  out: the agent is told it's there and fetches it into its workspace when your request needs it.
 - The agent is given each file's name and where it landed. A document too dull to read as an image —
   a log, a spreadsheet export, a PDF — is now something it can actually work with.
 
@@ -464,7 +464,8 @@ it, as the conversation being answered. The
 A channel bound as **post-only** is one the agent only announces in. It can post there and edit its
 posts, and nothing else: it reads nothing in the channel, and nobody there can talk to it. A mention
 that names it gets a private note saying so, and goes to the channel's default agent instead, if
-there is one.
+there is one. Where every agent in the conversation only posts, a mention gets a note naming them and
+saying nobody here can talk to them, so connect an agent people can talk to if you want one.
 A post-only agent is never the default, and `/dam who` lists it apart from the others.
 
 Pick **It only posts here** when you `/dam bind` a channel, or turn on **Post only** for the channel in
@@ -573,6 +574,7 @@ already in.
 | There's no **DAM** app to invite, or `/dam` isn't a command here | The app isn't installed in this workspace — [request it](#is-dam-in-your-slack-workspace) |
 | Bot doesn't respond in a channel | Make sure you **`@mention`** it, and that the conversation is bound (`/dam bind`) |
 | "No agent is connected to this channel yet" / "This channel isn't connected to an agent" | Click **Connect an agent** in the note, or run `/dam bind`, to connect one of your agents |
+| "I'm not in this channel yet …" after `/dam bind` | The bot isn't in the channel, so an agent bound there couldn't hear a mention or post. Invite it (`/invite @DAM`), then run `/dam bind` again |
 | Binding refused as already connected | That **same** agent is already connected here — binding a *different* one is allowed and adds it |
 | A mention with no name reached nobody | The conversation has no [default agent](#several-agents-in-one-conversation) — its owner can set one with `/dam default <agent>` |
 | The wrong agent answered | Start the message with the agent's name; an unknown or ambiguous name falls back to the default |
@@ -581,7 +583,6 @@ already in.
 | Agent replies to things nobody asked it | Ambient mode is on — `/dam ambient off` for mentions-only |
 | An attached file was ignored | You'll have had a private note saying why — usually over a size cap, or a picture format the agent can't read |
 | "they total … over the 30 MB of images" | 30 MB of images per message — send fewer or smaller |
-| "the files on this message add up to more than …" | 20 MB of files per message — send them a few at a time |
 | Slow first reply | It's likely waking from hibernation — up to a minute or two |
 | It answered without the image | The agent's harness may not support images; you'll have had a private note |
 | "The agent can't run on its model" | The model is gone or its provider refused the key, so retrying won't help. The agent's owner picks another model or checks the provider; the reply links the agent's **Providers** settings |
