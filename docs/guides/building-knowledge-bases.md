@@ -266,8 +266,9 @@ first line.
 
 !!! tip "Attach the file, don't paste it"
     Drop a transcript, spreadsheet, or PDF straight into the Slack message. Non-image files are saved
-    into the agent's workspace and handed over as a path, so it opens them with ordinary tools —
-    up to **20 MB per file** and 20 MB per message. Images are read directly (PNG, JPEG, GIF, WebP,
+    into the agent's workspace and handed over as a path, so it opens them with ordinary tools. Up to
+    **20 MB per file** and 20 MB per message arrive with the message; the agent fetches a bigger file
+    when it needs it. Images are read directly (PNG, JPEG, GIF, WebP,
     up to 30 MB per message). Anything left out is named to you privately, so you're never guessing.
 
 ### Have it read Slack itself

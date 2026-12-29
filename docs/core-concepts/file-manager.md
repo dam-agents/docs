@@ -56,7 +56,7 @@ disabled and says so.
 | Limit | Value |
 |-------|-------|
 | Max previewable file size | 50 MB |
-| Max download / transfer size | 50 MB |
+| Max download size | No limit: the file streams from the agent's disk |
 | Max upload file size | 5 GiB per file, and no more than the agent's free disk |
 | Max import bundle size | 5 GiB (your operator can lower this — and should, if your agent's disk is smaller) |
 | Supported formats | Text files with syntax highlighting; images, PDF, SVG, Markdown and HTML render as previews; other binary files open as a hex dump of the first kilobyte |

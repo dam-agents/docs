@@ -46,7 +46,6 @@ working on their own:
 | Slower green dots | The agent has **background work** running in that session — something it kicked off and left going between turns. Hover for what's running. |
 | Solid dot ("Needs your approval") | Blocked waiting for you to approve an action. Takes priority over working. |
 | Bold title | Unread — activity since you last opened it. |
-| Pencil icon | You have an unsent **draft** in that session. |
 | Clock icon | A session created by a schedule. |
 | Slack icon | A channel session. |
 
@@ -102,7 +101,8 @@ monitor to watch; it's there so a session between turns doesn't look dead.
 A prompt that never reached the agent isn't lost and isn't silently dropped. It stays in the
 conversation marked **not delivered**, with a note saying why where the cause is known — a rejected
 credential, a rate limit, a full queue — and its **⋯** menu offers **Retry**, **Copy text**, and
-**Delete**.
+**Delete**. A retried message keeps its place: the agent gets it before anything you sent after it, and
+the chat shows that order.
 
 That survives a reload. The message is kept with the agent, and your browser keeps its own copy of the
 text while the agent is unreachable, handing it back the next time the session loads. So closing the tab

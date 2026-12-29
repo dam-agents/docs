@@ -44,7 +44,9 @@ of the parent is an editor of its sub-agents.
 ## Where you see them
 
 - **In the left nav**, a sub-agent sits under its parent. Open it like any other agent to read its
-  chat and sessions, or to change its settings.
+  chat and sessions, or to change its settings. While you're in the parent or one of its sub-agents,
+  the left nav keeps the whole family in view, the parent with its sub-agents under it, so you can
+  move between them.
 - **In the chat**, when the parent makes a sub-agent or hands it work, its reply can carry the
   sub-agent as a card with its name, avatar and state, marked **Sub-agent**. Click the card to open
   the sub-agent's chat, on the session the work ran in when the card names one.
@@ -66,20 +68,23 @@ so does `dam agent delete`.
 
 ## What a sub-agent can use
 
-A new sub-agent holds a copy of a few things from its parent, taken when it is made. A later change
-to the parent doesn't reach it. The **Providers** and **Network access** pages of a parent and of
-each sub-agent say so.
+A sub-agent never gets more than its parent has. The **Providers**, **Connections** and **Network
+access** pages of a parent and of each sub-agent say how.
 
-- **Model provider**: one of the parent's providers that runs its harness and model. It runs on the
-  parent's harness unless the parent picks another. A parent with no provider makes sub-agents with
-  none.
-- **Connections**: the DAM connection, as itself, when the parent holds it, and nothing else. The
-  parent can pass on connections it holds, never more, and take any of them back. Only you grant it
-  a connection its parent doesn't hold. When you remove a connection or a provider from a parent,
-  the confirmation names the sub-agents that hold it too and offers to remove it from them as well.
-- **Network access**: it starts with no [network rules](network-access.md) of its own, and with its
-  parent's web search control. The parent can copy its own rules for one host to it, and writes no
-  other rule for it.
+- **Model provider**: it holds only providers its parent holds, and loses a provider when its parent
+  does. It runs on the parent's harness unless the parent picks another. A parent with no provider
+  makes sub-agents with none.
+- **Connections**: it holds each connection as its parent holds it. The parent can pass on
+  connections it holds, never more, and take any of them back, and nobody can give a sub-agent a
+  connection its parent doesn't hold. What a connection reaches and its tool access are set on the
+  parent, and the sub-agent follows at once. When you remove a connection from a parent, its
+  sub-agents lose it too, and the confirmation names them. The DAM connection is each agent's own.
+- **Network access**: it has [network rules](network-access.md) of its own, none to start with, and
+  it reaches only what its parent's rules allow too. A request its parent isn't allowed either asks
+  you once, for both: **Always allow** writes the rule for both, and a host the parent denies is
+  refused without asking. The parent can copy its own rules for one host to it, and writes no other
+  rule for it. Web search control holds on it while it's on for the parent, and the parent's web
+  search rule holds too.
 - **Tool approval**: its parent's setting, copied when it was made.
 - **Spend**: a sub-agent's model calls count toward its parent's spend limits, and the parent's
   **Usage** page includes them. A sub-agent can also have a daily limit of its own, which its parent

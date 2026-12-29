@@ -32,8 +32,8 @@ aren't separate kinds, just things you author as HTML, JSX, or markdown.
 
 Non-binary artifacts — text, code, markdown, HTML and JSX — over **10 MB** aren't rendered; they're
 offered as a download instead. Of the binary kinds, only images preview inline, and a shared image
-streams at any size. Publishing itself is capped at **50 MB** per artifact by default; your operator
-can set a different ceiling.
+streams at any size. Publishing itself is capped at **1 GiB** per artifact by default, and an
+interactive page at **50 MB**; your operator can set a different ceiling, up to 5 GiB.
 
 ## Publishing one
 
@@ -93,9 +93,16 @@ Only the latest version of a page can send prompts or requests; older versions c
 
 ### Sharing an interactive page with your team
 
-Share an interactive page **Restricted** and name the people who may use it — it can never be public.
-They sign in to open the link, then use the page just as you do: its buttons send your agent prompts,
-and it reads and changes your agent's data. Anyone not on the list can't open it.
+Share an interactive page **Restricted** and name the people who may use it. They sign in to open the
+link, then use the page just as you do: its buttons send your agent prompts, and it reads and changes
+your agent's data. Anyone not on the list can't open it.
+
+Make it **Public** and anyone else with the link gets a **snapshot** instead: the page and its page data
+as they were when DAM last took one, with every button and request switched off. The share page says
+it's a snapshot and when it was taken. Before you share, the Share dialog tries the snapshot's controls
+and shows what stays empty. DAM takes a new snapshot shortly after the agent publishes a version or
+changes the page's data. People on your viewer list still get the live page, and while the agent is
+disabled or deleted, everyone gets the snapshot, you included.
 
 **Your agent always knows who is using the page.** Every call the page makes tells the agent's server
 whether it's you or a viewer, with the person's identity and email. So one page can serve a whole
@@ -105,7 +112,7 @@ agent, named after them and the page, so you can see who asked for what. The vie
 page, not the agent's reply, so the agent answers them through the page.
 
 Viewers act through **your** agent and **your** accounts, so only name people you'd trust with them.
-Only you can add viewers, in the Share dialog. `dam artifact share`, signed in as you, can remove
+Only you, or an editor of the agent, can add viewers, in the Share dialog. `dam artifact share`, signed in as you, can remove
 viewers but never add them, and the agent can't change the list at all. Remove someone, or make the page private, and their next click stops working.
 
 ## Editing one yourself
@@ -163,8 +170,10 @@ because they're what makes a folder look wrong when it isn't:
   the **Artifacts** page. An artifact you upload from the panel is listed there as that agent's. You
   can drag an artifact into a folder straight from the chat panel without opening the library.
 
-If you're an editor of someone else's agent, its chat's **Artifacts** panel lists that agent's
-artifacts too, and you can open them there. They show outside any folder.
+If you're an editor of someone else's agent, its artifacts are on your own **Artifacts** page too, and
+in its chat's **Artifacts** panel. You work with them as its owner does: open them, share them, upload,
+and use an interactive page's buttons, which start a session of your own that names you. They show
+outside any folder, though, because folders are the owner's, and you can't file them into one.
 
 The panels beside a chat — **Files** and **Artifacts** — open and close from the agent's menu (click
 the agent's name in the chat), as **File tree** and **Artifacts**. Each agent's chat
@@ -222,10 +231,11 @@ removes viewers too. But a restricted artifact stays restricted there: only this
 private or public again.
 
 An **interactive** page — one whose buttons can ask its agent to do something — carries an
-**Interactive** badge and can **never be public**. Share it **Restricted**, and the people you name can
+**Interactive** badge. Share it **Restricted**, and the people you name can
 use its buttons too, acting through your agent and your accounts; your agent knows which of them is
 calling. The dialog warns you that viewers can read and change the agent's data and that the agent
-sees their email. See [Sharing an interactive page with your team](#sharing-an-interactive-page-with-your-team).
+sees their email. Share it **Public**, and anyone else with the link gets a snapshot with its controls
+switched off. See [Sharing an interactive page with your team](#sharing-an-interactive-page-with-your-team).
 
 !!! warning "A public link is the access control"
     A **public** share URL contains an unguessable random token, and **that token is the only thing
